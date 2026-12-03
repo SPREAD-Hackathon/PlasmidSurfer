@@ -100,6 +100,10 @@ def main() -> None:
             years[comm][sp][int(y)] += 1
 
     # ---- community_countries.js -------------------------------------------
+    # The website directory always exists, but --out-dir pointed at a fresh
+    # directory fails on write_text() with a bare FileNotFoundError that reads
+    # like a missing input rather than a missing output folder.
+    a.out_dir.mkdir(parents=True, exist_ok=True)
     cc = {k: dict(v.most_common()) for k, v in countries.items()}
     (a.out_dir / "community_countries.js").write_text(
         "// Plasmids per country for EVERY member of each PLING community (all of PLSDB, not only\n"

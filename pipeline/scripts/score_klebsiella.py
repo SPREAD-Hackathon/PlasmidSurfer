@@ -34,6 +34,7 @@ the AMR score is the only part that changes.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -141,14 +142,24 @@ def main() -> None:
     # canonical set is 10,116 -- K. pneumoniae only, and only those PLING
     # actually processed. Both are defensible; having two is not.
     if args.ids and args.ids.exists():
-        raw = pd.read_csv(args.ids, sep=None, engine="python", dtype=str,
-                          header=None, nrows=1)
-        first = str(raw.iloc[0, 0]).strip().lower()
-        has_header = first in {"plasmid", "plasmid_id", "nuccore_acc", "id",
-                               "accession", "hub_plasmids"}
-        ids = pd.read_csv(args.ids, sep=None, engine="python", dtype=str,
-                          header=0 if has_header else None)
-        wanted = set(ids.iloc[:, 0].astype(str).str.strip())
+        # Parsed by hand rather than with pandas' sep=None sniffer. The id
+        # list is one column, and the sniffer has no delimiter to find, so it
+        # invents one from the letters it sees: on a file whose first line is
+        # "plasmid" it settles on "s", which silently truncates
+        # 'FX_TIER_ges_1.1' to 'FX_TIER_ge' and drops that plasmid from the
+        # run. Splitting on real delimiters only is both simpler and safe.
+        _HEADERS = {"plasmid", "plasmid_id", "nuccore_acc", "id",
+                    "accession", "hub_plasmids"}
+        wanted = []
+        with open(args.ids) as fh:
+            for i, line in enumerate(fh):
+                tok = re.split(r"[\t,;]", line.strip())[0].strip().strip('"')
+                if not tok:
+                    continue
+                if i == 0 and tok.lower() in _HEADERS:
+                    continue
+                wanted.append(tok)
+        wanted = set(wanted)
         before = len(typing)
         typing = typing[typing.NUCCORE_ACC.isin(wanted)]
         log(f"  --ids list               : {len(wanted):,} requested, "
