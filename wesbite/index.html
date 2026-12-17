@@ -481,14 +481,42 @@
       background: #d6332f;
     }
 
-    html[data-theme="dark"] .st-finished { background: rgba(27, 175, 122, 0.16); color: #6ee7b7; border-color: rgba(27, 175, 122, 0.36); }
-    html[data-theme="dark"] .st-running { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.38); }
-    html[data-theme="dark"] .st-partial { background: rgba(237, 161, 0, 0.16); color: #fcd34d; border-color: rgba(237, 161, 0, 0.38); }
-    html[data-theme="dark"] .st-failed { background: rgba(214, 51, 47, 0.18); color: #fca5a5; border-color: rgba(214, 51, 47, 0.42); }
+    html[data-theme="dark"] .st-finished {
+      background: rgba(27, 175, 122, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(27, 175, 122, 0.36);
+    }
+
+    html[data-theme="dark"] .st-running {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.38);
+    }
+
+    html[data-theme="dark"] .st-partial {
+      background: rgba(237, 161, 0, 0.16);
+      color: #fcd34d;
+      border-color: rgba(237, 161, 0, 0.38);
+    }
+
+    html[data-theme="dark"] .st-failed {
+      background: rgba(214, 51, 47, 0.18);
+      color: #fca5a5;
+      border-color: rgba(214, 51, 47, 0.42);
+    }
 
     @keyframes psPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+      }
     }
 
     .batch-strip {
@@ -1292,24 +1320,73 @@
       font-size: 12px;
     }
 
-    .v-low { background: #eef8f3; }
-    .v-low .dot { background: #1baf7a; }
-    .v-mod { background: #fdf5e7; }
-    .v-mod .dot { background: #eda100; }
-    .v-high { background: #fdefe8; }
-    .v-high .dot { background: #eb6834; }
-    .v-severe { background: #fcebeb; }
-    .v-severe .dot { background: #d6332f; }
+    .v-low {
+      background: #eef8f3;
+    }
 
-    html[data-cbsafe="1"] .v-low .dot { background: #009e73; }
-    html[data-cbsafe="1"] .v-mod .dot { background: #56b4e9; }
-    html[data-cbsafe="1"] .v-high .dot { background: #e69f00; }
-    html[data-cbsafe="1"] .v-severe .dot { background: #d55e00; }
+    .v-low .dot {
+      background: #1baf7a;
+    }
 
-    html[data-theme="dark"] .v-low { background: rgba(27, 175, 122, 0.14); border-color: rgba(27, 175, 122, 0.35); }
-    html[data-theme="dark"] .v-mod { background: rgba(237, 161, 0, 0.14); border-color: rgba(237, 161, 0, 0.35); }
-    html[data-theme="dark"] .v-high { background: rgba(235, 104, 52, 0.16); border-color: rgba(235, 104, 52, 0.38); }
-    html[data-theme="dark"] .v-severe { background: rgba(214, 51, 47, 0.18); border-color: rgba(214, 51, 47, 0.42); }
+    .v-mod {
+      background: #fdf5e7;
+    }
+
+    .v-mod .dot {
+      background: #eda100;
+    }
+
+    .v-high {
+      background: #fdefe8;
+    }
+
+    .v-high .dot {
+      background: #eb6834;
+    }
+
+    .v-severe {
+      background: #fcebeb;
+    }
+
+    .v-severe .dot {
+      background: #d6332f;
+    }
+
+    html[data-cbsafe="1"] .v-low .dot {
+      background: #009e73;
+    }
+
+    html[data-cbsafe="1"] .v-mod .dot {
+      background: #56b4e9;
+    }
+
+    html[data-cbsafe="1"] .v-high .dot {
+      background: #e69f00;
+    }
+
+    html[data-cbsafe="1"] .v-severe .dot {
+      background: #d55e00;
+    }
+
+    html[data-theme="dark"] .v-low {
+      background: rgba(27, 175, 122, 0.14);
+      border-color: rgba(27, 175, 122, 0.35);
+    }
+
+    html[data-theme="dark"] .v-mod {
+      background: rgba(237, 161, 0, 0.14);
+      border-color: rgba(237, 161, 0, 0.35);
+    }
+
+    html[data-theme="dark"] .v-high {
+      background: rgba(235, 104, 52, 0.16);
+      border-color: rgba(235, 104, 52, 0.38);
+    }
+
+    html[data-theme="dark"] .v-severe {
+      background: rgba(214, 51, 47, 0.18);
+      border-color: rgba(214, 51, 47, 0.42);
+    }
 
     .v-pill {
       display: inline-flex;
@@ -1330,24 +1407,69 @@
       flex: none;
     }
 
-    .v-pill.v-low { color: #0f6b49; }
-    .v-pill.v-low .v-dot { background: #1baf7a; }
-    .v-pill.v-mod { color: #8a5b00; }
-    .v-pill.v-mod .v-dot { background: #eda100; }
-    .v-pill.v-high { color: #9c3b14; }
-    .v-pill.v-high .v-dot { background: #eb6834; }
-    .v-pill.v-severe { color: #991b1b; }
-    .v-pill.v-severe .v-dot { background: #d6332f; }
+    .v-pill.v-low {
+      color: #0f6b49;
+    }
 
-    html[data-cbsafe="1"] .v-pill.v-low .v-dot { background: #009e73; }
-    html[data-cbsafe="1"] .v-pill.v-mod .v-dot { background: #56b4e9; }
-    html[data-cbsafe="1"] .v-pill.v-high .v-dot { background: #e69f00; }
-    html[data-cbsafe="1"] .v-pill.v-severe .v-dot { background: #d55e00; }
+    .v-pill.v-low .v-dot {
+      background: #1baf7a;
+    }
 
-    html[data-theme="dark"] .v-pill.v-low { color: #6ee7b7; }
-    html[data-theme="dark"] .v-pill.v-mod { color: #fcd34d; }
-    html[data-theme="dark"] .v-pill.v-high { color: #fdba74; }
-    html[data-theme="dark"] .v-pill.v-severe { color: #fca5a5; }
+    .v-pill.v-mod {
+      color: #8a5b00;
+    }
+
+    .v-pill.v-mod .v-dot {
+      background: #eda100;
+    }
+
+    .v-pill.v-high {
+      color: #9c3b14;
+    }
+
+    .v-pill.v-high .v-dot {
+      background: #eb6834;
+    }
+
+    .v-pill.v-severe {
+      color: #991b1b;
+    }
+
+    .v-pill.v-severe .v-dot {
+      background: #d6332f;
+    }
+
+    html[data-cbsafe="1"] .v-pill.v-low .v-dot {
+      background: #009e73;
+    }
+
+    html[data-cbsafe="1"] .v-pill.v-mod .v-dot {
+      background: #56b4e9;
+    }
+
+    html[data-cbsafe="1"] .v-pill.v-high .v-dot {
+      background: #e69f00;
+    }
+
+    html[data-cbsafe="1"] .v-pill.v-severe .v-dot {
+      background: #d55e00;
+    }
+
+    html[data-theme="dark"] .v-pill.v-low {
+      color: #6ee7b7;
+    }
+
+    html[data-theme="dark"] .v-pill.v-mod {
+      color: #fcd34d;
+    }
+
+    html[data-theme="dark"] .v-pill.v-high {
+      color: #fdba74;
+    }
+
+    html[data-theme="dark"] .v-pill.v-severe {
+      color: #fca5a5;
+    }
 
     .bars {
       margin: 10px 0 4px;
@@ -1630,15 +1752,45 @@
       font-size: 13px;
     }
 
-    .family-banner.v-low { background: #eef8f3; border-color: #cdebd9; }
-    .family-banner.v-mod { background: #fdf5e7; border-color: #f4dfB2; }
-    .family-banner.v-high { background: #fdefe8; border-color: #f6cebc; }
-    .family-banner.v-severe { background: #fcebeb; border-color: #f3c9c7; }
+    .family-banner.v-low {
+      background: #eef8f3;
+      border-color: #cdebd9;
+    }
 
-    html[data-theme="dark"] .family-banner.v-low { background: rgba(27, 175, 122, 0.14); border-color: rgba(27, 175, 122, 0.35); }
-    html[data-theme="dark"] .family-banner.v-mod { background: rgba(237, 161, 0, 0.14); border-color: rgba(237, 161, 0, 0.35); }
-    html[data-theme="dark"] .family-banner.v-high { background: rgba(235, 104, 52, 0.16); border-color: rgba(235, 104, 52, 0.38); }
-    html[data-theme="dark"] .family-banner.v-severe { background: rgba(214, 51, 47, 0.18); border-color: rgba(214, 51, 47, 0.42); }
+    .family-banner.v-mod {
+      background: #fdf5e7;
+      border-color: #f4dfB2;
+    }
+
+    .family-banner.v-high {
+      background: #fdefe8;
+      border-color: #f6cebc;
+    }
+
+    .family-banner.v-severe {
+      background: #fcebeb;
+      border-color: #f3c9c7;
+    }
+
+    html[data-theme="dark"] .family-banner.v-low {
+      background: rgba(27, 175, 122, 0.14);
+      border-color: rgba(27, 175, 122, 0.35);
+    }
+
+    html[data-theme="dark"] .family-banner.v-mod {
+      background: rgba(237, 161, 0, 0.14);
+      border-color: rgba(237, 161, 0, 0.35);
+    }
+
+    html[data-theme="dark"] .family-banner.v-high {
+      background: rgba(235, 104, 52, 0.16);
+      border-color: rgba(235, 104, 52, 0.38);
+    }
+
+    html[data-theme="dark"] .family-banner.v-severe {
+      background: rgba(214, 51, 47, 0.18);
+      border-color: rgba(214, 51, 47, 0.42);
+    }
 
     .family-banner .fb-top {
       display: flex;
@@ -1663,10 +1815,21 @@
       flex: none;
     }
 
-    .family-banner.v-low .fb-dot { background: #1baf7a; }
-    .family-banner.v-mod .fb-dot { background: #eda100; }
-    .family-banner.v-high .fb-dot { background: #eb6834; }
-    .family-banner.v-severe .fb-dot { background: #d6332f; }
+    .family-banner.v-low .fb-dot {
+      background: #1baf7a;
+    }
+
+    .family-banner.v-mod .fb-dot {
+      background: #eda100;
+    }
+
+    .family-banner.v-high .fb-dot {
+      background: #eb6834;
+    }
+
+    .family-banner.v-severe .fb-dot {
+      background: #d6332f;
+    }
 
     .family-banner .fb-meta {
       margin-top: 6px;
@@ -2287,14 +2450,17 @@
     </a>
     <nav class="main-nav" aria-label="Primary navigation">
       <a id="navTabSubmit" class="nav-tab active" href="#/submit" data-tab="submit">Submit</a>
-      <a id="navTabJobs" class="nav-tab" href="#/jobs" data-tab="jobs">Jobs<span id="navJobsBadge" class="badge-cnt" hidden>0</span></a>
+      <a id="navTabJobs" class="nav-tab" href="#/jobs" data-tab="jobs">Jobs<span id="navJobsBadge" class="badge-cnt"
+          hidden>0</span></a>
       <a id="navTabGraph" class="nav-tab" href="#/graph" data-tab="graph">Graph</a>
       <a id="navTabHelp" class="nav-tab" href="#/help" data-tab="help">Help</a>
       <a id="navTabAbout" class="nav-tab" href="#/about" data-tab="about">About</a>
     </nav>
     <div class="hdr-right">
-      <button id="cbPaletteBtn" class="btn ghost sm" type="button" aria-pressed="false" title="Toggle colorblind-safe palettes (Okabe–Ito &amp; Viridis)">CB-safe</button>
-      <button id="themeToggle" class="btn ghost sm" type="button" aria-pressed="false" title="Toggle light/dark mode (d)">Dark</button>
+      <button id="cbPaletteBtn" class="btn ghost sm" type="button" aria-pressed="false"
+        title="Toggle colorblind-safe palettes (Okabe–Ito &amp; Viridis)">CB-safe</button>
+      <button id="themeToggle" class="btn ghost sm" type="button" aria-pressed="false"
+        title="Toggle light/dark mode (d)">Dark</button>
     </div>
   </header>
 
@@ -2303,8 +2469,10 @@
     <div class="page-container">
       <div class="submit-hero">
         <div>
-          <h2>Submit Plasmid Sequences for Surveillance Triage</h2>
-          <p class="hint" style="margin:0">Upload one or multiple FASTA files (or paste sequences) to query <b>PLSDB</b> via Mash or BLASTn, map relatives into the 10,114-plasmid <i class="sp">K. pneumoniae</i> PLING network, and triage epidemic risk.</p>
+          <h2>Submit Plasmid Sequences</h2>
+          <p class="hint" style="margin:0">Upload one or multiple FASTA files (or paste sequences) to query <b>PLSDB</b>
+            via Mash or BLASTn, map relatives into the 10,114-plasmid <i class="sp">K. pneumoniae</i> PLING network, and
+            epidemic risk.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn ghost" href="#/jobs">View Your Jobs</a>
@@ -2316,10 +2484,12 @@
         <div class="submit-top-row">
           <label style="color:var(--muted);font-size:13px;flex:1 1 280px;display:flex;align-items:center;gap:8px">
             <span>Job label</span>
-            <input id="submitJobLabel" type="text" placeholder="Optional batch label (e.g., Ward B outbreak isolates)" style="flex:1;min-width:180px">
+            <input id="submitJobLabel" type="text" placeholder="Optional batch label (e.g., Ward B outbreak isolates)"
+              style="flex:1;min-width:180px">
           </label>
           <span id="blastExampleGroup" hidden style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">
-            <select id="blastExamplePreset" aria-label="Example sequence preset" title="Select a clinical example sequence or multi-file batch">
+            <select id="blastExamplePreset" aria-label="Example sequence preset"
+              title="Select a clinical example sequence or multi-file batch">
               <option value="plasmid">pOXA-48 plasmid (65.5 kb · Mash)</option>
               <option value="noamr">pOXA-48 backbone, no AMR (59.9 kb · wave demo)</option>
               <option value="gene">blaOXA-48 gene (798 bp · BLASTn)</option>
@@ -2332,12 +2502,15 @@
 
         <div id="blastDropzone" class="dropzone-wrap">
           <div class="dropzone-hint">
-            <span><b>Drag &amp; drop one or more FASTA files</b>, pick multiple files below, or paste DNA FASTA directly</span>
+            <span><b>Drag &amp; drop one or more FASTA files</b>, pick multiple files below, or paste DNA FASTA
+              directly</span>
             <span class="hint">.fa .fasta .fna .fas .txt</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 6px 8px">
             <input type="file" id="blastFile" accept=".fa,.fasta,.fna,.fas,.txt,.seq" multiple>
-            <button class="btn ghost sm" id="queuePasteBtn" type="button" title="Add pasted FASTA text as a separate file in the batch queue">+ Add pasted sequence to file queue</button>
+            <button class="btn ghost sm" id="queuePasteBtn" type="button"
+              title="Add pasted FASTA text as a separate file in the batch queue">+ Add pasted sequence to file
+              queue</button>
             <button class="btn ghost sm" id="clearPasteBtn" type="button">Clear text</button>
           </div>
           <textarea id="blastSeq" spellcheck="false"
@@ -2380,7 +2553,8 @@
             <input id="blastMinId" type="number" min="0" max="100" step="0.5" value="0" style="width:64px"> %</label>
           <label>Min query cover
             <input id="blastMinCov" type="number" min="0" max="100" step="1" value="0" style="width:64px"> %</label>
-          <label title="Hub plasmids are linked to many PLING communities and can crowd out the family your query belongs to">
+          <label
+            title="Hub plasmids are linked to many PLING communities and can crowd out the family your query belongs to">
             <input id="blastNoHub" type="checkbox"> Hide hub plasmids</label>
           <label title="Filter out PLSDB hits that are not present in the PlasmidSurfer database">
             <input id="blastInDbOnly" type="checkbox"> Exclude hits not in DB</label>
@@ -2388,7 +2562,8 @@
 
         <div class="submit-actions">
           <div>
-            <div id="submitBatchHint" class="hint" style="font-size:12.5px">Add FASTA files or paste a sequence above to start a PLSDB search job.</div>
+            <div id="submitBatchHint" class="hint" style="font-size:12.5px">Add FASTA files or paste a sequence above to
+              start a PLSDB search job.</div>
             <div id="blastStatus" class="hint"></div>
           </div>
           <button class="btn" id="blastRun" type="button">Submit PLSDB Job</button>
@@ -2399,7 +2574,8 @@
     </div>
     <footer class="site-footer">
       <div class="footer-inner">
-        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i>
+          plasmids · SPREAD Hackathon 2026 Winner</span>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="#/submit">Submit</a>
           <a href="#/jobs">Jobs</a>
@@ -2421,7 +2597,8 @@
         <div class="submit-hero">
           <div>
             <h2>Your Jobs</h2>
-            <p class="hint" style="margin:0">Batch and single-plasmid PLSDB searches are persisted locally in your browser (<span class="mono">localStorage</span>). Running isolates continue polling automatically.</p>
+            <p class="hint" style="margin:0">Batch and single-plasmid PLSDB searches are persisted locally in your
+              browser (<span class="mono">localStorage</span>). Running isolates continue polling automatically.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a class="btn" href="#/submit">+ New Submission</a>
@@ -2431,9 +2608,11 @@
 
         <div id="plsdbLookupCard" class="page-card">
           <h3>Retrieve an Existing PLSDB Job</h3>
-          <p class="hint" style="margin:0 0 10px">Paste a PLSDB <span class="mono">job_id</span> from an earlier run or external submission to fetch and inspect its hits.</p>
+          <p class="hint" style="margin:0 0 10px">Paste a PLSDB <span class="mono">job_id</span> from an earlier run or
+            external submission to fetch and inspect its hits.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-            <input id="plsdbLookupInput" type="text" placeholder="PLSDB job_id (e.g., 550e8400-e29b-41d4-a716-446655440000)" style="flex:1 1 260px">
+            <input id="plsdbLookupInput" type="text"
+              placeholder="PLSDB job_id (e.g., 550e8400-e29b-41d4-a716-446655440000)" style="flex:1 1 260px">
             <select id="plsdbLookupMethod" aria-label="Lookup method">
               <option value="auto" selected>Auto-detect method</option>
               <option value="mash_dist">Mash dist</option>
@@ -2460,7 +2639,8 @@
     </div>
     <footer class="site-footer">
       <div class="footer-inner">
-        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i>
+          plasmids · SPREAD Hackathon 2026 Winner</span>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="#/submit">Submit</a>
           <a href="#/jobs">Jobs</a>
@@ -2482,16 +2662,19 @@
       <datalist id="plasmid-list"></datalist>
       <button id="filterToggle" class="btn ghost" type="button" aria-expanded="false"
         aria-controls="filterBar">Filters<span id="filterBadge" class="badge-cnt" hidden>0</span></button>
-      <button id="commExplorerBtn" class="btn ghost" type="button" title="Browse and rank all PLING communities (c)">Communities</button>
+      <button id="commExplorerBtn" class="btn ghost" type="button"
+        title="Browse and rank all PLING communities (c)">Communities</button>
       <div class="seg-group" role="group" aria-label="Visualization mode">
         <button id="viewNetworkBtn" class="seg-btn on" type="button">Network</button>
-        <button id="viewScatterBtn" class="seg-btn" type="button" title="AMR vs Mobility 2D risk plot (v)">2D Risk Plot</button>
+        <button id="viewScatterBtn" class="seg-btn" type="button" title="AMR vs Mobility 2D risk plot (v)">2D Risk
+          Plot</button>
       </div>
       <span id="graphActiveJobPill" class="flt-chip" hidden></span>
       <div class="hdr-right">
         <label>Colour by <select id="colorBy"></select></label>
         <label id="geneWrap" hidden>gene <select id="gene"></select></label>
-        <button id="tourBtn" class="btn ghost sm" type="button" title="Guided clinical surveillance walkthrough">Tour</button>
+        <button id="tourBtn" class="btn ghost sm" type="button"
+          title="Guided clinical surveillance walkthrough">Tour</button>
       </div>
     </div>
 
@@ -2553,9 +2736,11 @@
           <span>–</span>
           <input id="fltLenMax" type="number" placeholder="max" min="0" step="1">
         </label>
-        <label title="Only show plasmids carrying the rare-event potential wave flag"><input id="fltWave" type="checkbox">
+        <label title="Only show plasmids carrying the rare-event potential wave flag"><input id="fltWave"
+            type="checkbox">
           potential wave</label>
-        <label title="Only show PLING communities seen across 2 or more host genera"><input id="fltCrossGenera" type="checkbox">
+        <label title="Only show PLING communities seen across 2 or more host genera"><input id="fltCrossGenera"
+            type="checkbox">
           crosses genera</label>
         <label title="Exclude PLING hub plasmids"><input id="fltNoHub" type="checkbox"> hide hubs</label>
         <div class="flt-actions">
@@ -2574,18 +2759,23 @@
         <div id="canvasTools" aria-label="Canvas controls">
           <button id="graphZoomIn" class="icon-btn" type="button" title="Zoom in (+)">+</button>
           <button id="graphZoomOut" class="icon-btn" type="button" title="Zoom out (-)">−</button>
-          <button id="resetView" class="icon-btn" type="button" title="Zoom out to fit the full plasmid map (r)">Reset view</button>
+          <button id="resetView" class="icon-btn" type="button" title="Zoom out to fit the full plasmid map (r)">Reset
+            view</button>
           <span class="tool-sep" aria-hidden="true"></span>
-          <button id="dcjPopoverBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="canvasDisplayPopover"
-            title="Adjust DCJ edge threshold, node labels, and cross-community links">Edges: DCJ ≤ <b id="dcjChipVal">4</b> ▾</button>
+          <button id="dcjPopoverBtn" class="icon-btn" type="button" aria-expanded="false"
+            aria-controls="canvasDisplayPopover"
+            title="Adjust DCJ edge threshold, node labels, and cross-community links">Edges: DCJ ≤ <b
+              id="dcjChipVal">4</b> ▾</button>
           <span class="tool-sep" aria-hidden="true"></span>
           <button id="exportGraphPng" class="icon-btn" type="button" title="Export current view as PNG">PNG</button>
           <button id="exportGraphSvg" class="icon-btn" type="button" title="Export current view as SVG">SVG</button>
-          <button id="asideToggle" class="icon-btn" type="button" aria-expanded="true" title="Collapse or expand inspector sidebar">⇥</button>
+          <button id="asideToggle" class="icon-btn" type="button" aria-expanded="true"
+            title="Collapse or expand inspector sidebar">⇥</button>
         </div>
 
         <div id="canvasDisplayPopover" hidden>
-          <label>Max DCJ distance <input id="dcj" type="range" min="0" max="10" step="1" value="4"> <b id="dcjVal">4</b></label>
+          <label>Max DCJ distance <input id="dcj" type="range" min="0" max="10" step="1" value="4"> <b
+              id="dcjVal">4</b></label>
           <label><input id="labels" type="checkbox"> all labels</label>
           <label><input id="crossEdges" type="checkbox"> links between communities</label>
         </div>
@@ -2614,7 +2804,8 @@
                 <option value="length_log">Length (log10 bp)</option>
               </select>
             </label>
-            <label title="Spread overlapping percentile points slightly"><input id="scatterJitter" type="checkbox" checked> jitter ties</label>
+            <label title="Spread overlapping percentile points slightly"><input id="scatterJitter" type="checkbox"
+                checked> jitter ties</label>
             <span class="hint">Click a dot to inspect · Shift+Click to compare</span>
           </div>
           <canvas id="scatterCanvas"></canvas>
@@ -2624,12 +2815,14 @@
         <div id="legend"></div>
       </div>
 
-      <div id="asideResizer" role="separator" aria-orientation="vertical" title="Drag to resize inspector (double-click to reset)"></div>
+      <div id="asideResizer" role="separator" aria-orientation="vertical"
+        title="Drag to resize inspector (double-click to reset)"></div>
 
       <aside id="info">
         <img id="splash" src="logo.png" alt="PlasmidSurfer" onerror="this.remove()">
         <h2>Dataset overview</h2>
-        <p class="hint">Click a plasmid in the graph (or <b>Shift+Click</b> two plasmids to compare), use Find, or open Filters.</p>
+        <p class="hint">Click a plasmid in the graph (or <b>Shift+Click</b> two plasmids to compare), use Find, or open
+          Filters.</p>
         <div id="summary"></div>
       </aside>
     </main>
@@ -2642,7 +2835,8 @@
         <div class="submit-top-row" style="margin-bottom:6px">
           <div>
             <h2>Help, Methods &amp; Surveillance Guide</h2>
-            <p class="hint" style="margin:0">PlasmidSurfer uses a transparent, rule-based triage rubric across 10,114 <i class="sp">Klebsiella pneumoniae</i> plasmids from PLSDB clustered by PLING.</p>
+            <p class="hint" style="margin:0">PlasmidSurfer uses a transparent, rule-based scoring system across 10,114
+              <i class="sp">Klebsiella pneumoniae</i> plasmids from PLSDB clustered by PLING.</p>
           </div>
           <button class="btn" id="helpStartTourBtn" type="button">Start Guided Tour →</button>
         </div>
@@ -2650,19 +2844,27 @@
         <div class="workflow-grid">
           <div class="wf-card">
             <h3><span class="wf-step">1</span>Submit</h3>
-            <p class="hint" style="margin:0">Upload one or multiple FASTA files (or paste sequences) in the <a href="#/submit">Submit</a> tab. Live QC checks record count, length, GC%, and suggests Mash vs. BLASTn.</p>
+            <p class="hint" style="margin:0">Upload one or multiple FASTA files (or paste sequences) in the <a
+                href="#/submit">Submit</a> tab. Live QC checks record count, length, GC%, and suggests Mash vs. BLASTn.
+            </p>
           </div>
           <div class="wf-card">
             <h3><span class="wf-step">2</span>Jobs</h3>
-            <p class="hint" style="margin:0">All isolates from one submission are grouped into a single persistent batch job in <a href="#/jobs">Jobs</a>. Switch between uploaded FASTAs with the Isolate Switcher, filter hits, and export TSVs.</p>
+            <p class="hint" style="margin:0">All isolates from one submission are grouped into a single persistent batch
+              job in <a href="#/jobs">Jobs</a>. Switch between uploaded FASTAs with the Isolate Switcher, filter hits,
+              and export TSVs.</p>
           </div>
           <div class="wf-card">
             <h3><span class="wf-step">3</span>Graph</h3>
-            <p class="hint" style="margin:0">Jump into the <a href="#/graph">Graph</a> to inspect matched PLING lineages, community epidemiology maps, host-species timelines, 2D risk plots, and side-by-side comparisons.</p>
+            <p class="hint" style="margin:0">Jump into the <a href="#/graph">Graph</a> to inspect matched PLING
+              lineages, community epidemiology maps, host-species timelines, 2D risk plots, and side-by-side
+              comparisons.</p>
           </div>
           <div class="wf-card">
             <h3><span class="wf-step">4</span>On-demand PLING</h3>
-            <p class="hint" style="margin:0">Whole-plasmid Mash jobs can optionally compare query FASTAs against top Mash hits via pairwise DCJ-Indel structural rearrangement analysis (inversions, translocations, and indels).</p>
+            <p class="hint" style="margin:0">Whole-plasmid Mash jobs can optionally compare query FASTAs against top
+              Mash hits via pairwise DCJ-Indel structural rearrangement analysis (inversions, translocations, and
+              indels).</p>
           </div>
         </div>
       </div>
@@ -2671,19 +2873,26 @@
         <h3>Mash vs. BLASTn — Choosing the Right Search Method</h3>
         <table class="help-tbl">
           <thead>
-            <tr><th>Method</th><th>Best for</th><th>Input limits &amp; options</th><th>Primary output</th></tr>
+            <tr>
+              <th>Method</th>
+              <th>Best for</th>
+              <th>Input limits &amp; options</th>
+              <th>Primary output</th>
+            </tr>
           </thead>
           <tbody>
             <tr>
               <td><b>Mash dist</b></td>
               <td>Complete or near-complete plasmid sequences (&gt; 5 kb)</td>
-              <td>Whole plasmids or contigs; toggle <span class="mono">Per-record (-i)</span> to sketch each FASTA record separately instead of pooling.</td>
+              <td>Whole plasmids or contigs; toggle <span class="mono">Per-record (-i)</span> to sketch each FASTA
+                record separately instead of pooling.</td>
               <td>Mash distance, estimated nucleotide identity, shared hashes, P-value</td>
             </tr>
             <tr>
               <td><b>Mash screen</b></td>
               <td>Draft assemblies, multi-contig bins, or mixed plasmids</td>
-              <td>Containment search; toggle <span class="mono">Winner-takes-all (-w)</span> to deconvolve redundant shared hashes across plasmids.</td>
+              <td>Containment search; toggle <span class="mono">Winner-takes-all (-w)</span> to deconvolve redundant
+                shared hashes across plasmids.</td>
               <td>Containment identity, shared hashes, P-value</td>
             </tr>
             <tr>
@@ -2698,54 +2907,119 @@
 
       <div class="page-card">
         <h3>Rule-Based Risk Verdict &amp; Potential Wave Rubric</h3>
-        <p class="hint" style="margin:0 0 10px">Every score is computed on a 0–1 scale, converted to a <b>percentile (0–100)</b> across all 10,114 <i class="sp">K. pneumoniae</i> plasmids in the set, and combined linearly with zero black-box ML:</p>
-        <p class="mono" style="margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--panel-alt);border:1px solid var(--border);font-size:12.5px">overall = 0.45 × AMR + 0.35 × Mobility + 0.20 × Spread &nbsp;&nbsp;(0–100; missing axes re-normalized)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 15 if the "potential wave" flag fires (capped at 100)</p>
+        <p class="hint" style="margin:0 0 10px">Every score is computed on a 0–1 scale, converted to a <b>percentile
+            (0–100)</b> across all 10,114 <i class="sp">K. pneumoniae</i> plasmids in the set, and combined linearly
+          with zero black-box ML:</p>
+        <p class="mono"
+          style="margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--panel-alt);border:1px solid var(--border);font-size:12.5px">
+          overall = 0.45 × AMR + 0.35 × Mobility + 0.20 × Spread &nbsp;&nbsp;(0–100; missing axes
+          re-normalized)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 15 if the "potential wave" flag fires
+          (capped at 100)</p>
 
         <div class="methods-grid">
           <div class="methods-card">
             <h3>Verdict Bands</h3>
             <table>
-              <tr><th>Verdict band</th><td>Overall range</td><td>Set count</td></tr>
-              <tr><td><span class="v-pill v-low"><span class="v-dot"></span>Low concern</span></td><td class="mono">&lt; 30</td><td class="mono">2,009</td></tr>
-              <tr><td><span class="v-pill v-mod"><span class="v-dot"></span>Monitor</span></td><td class="mono">30 – 54.9</td><td class="mono">3,831</td></tr>
-              <tr><td><span class="v-pill v-high"><span class="v-dot"></span>Concerning</span></td><td class="mono">55 – 74.9</td><td class="mono">2,683</td></tr>
-              <tr><td><span class="v-pill v-severe"><span class="v-dot"></span>High concern</span></td><td class="mono">≥ 75</td><td class="mono">1,591</td></tr>
+              <tr>
+                <th>Verdict band</th>
+                <td>Overall range</td>
+                <td>Set count</td>
+              </tr>
+              <tr>
+                <td><span class="v-pill v-low"><span class="v-dot"></span>Low concern</span></td>
+                <td class="mono">&lt; 30</td>
+                <td class="mono">2,009</td>
+              </tr>
+              <tr>
+                <td><span class="v-pill v-mod"><span class="v-dot"></span>Monitor</span></td>
+                <td class="mono">30 – 54.9</td>
+                <td class="mono">3,831</td>
+              </tr>
+              <tr>
+                <td><span class="v-pill v-high"><span class="v-dot"></span>Concerning</span></td>
+                <td class="mono">55 – 74.9</td>
+                <td class="mono">2,683</td>
+              </tr>
+              <tr>
+                <td><span class="v-pill v-severe"><span class="v-dot"></span>High concern</span></td>
+                <td class="mono">≥ 75</td>
+                <td class="mono">1,591</td>
+              </tr>
             </table>
           </div>
 
           <div class="methods-card">
             <h3>Axis 1 — AMR Cargo (weight 0.45)</h3>
-            <p class="hint" style="margin:0 0 6px">AMRFinderPlus AMR hits only (stress/virulence ignored); worst tier decides:</p>
+            <p class="hint" style="margin:0 0 6px">AMRFinderPlus AMR hits only (stress/virulence ignored); worst tier
+              decides:</p>
             <table>
-              <tr><td>2+ distinct carbapenemases</td><td class="mono">1.00</td></tr>
-              <tr><td>Metallo-carbapenemase (NDM, IMP, VIM)</td><td class="mono">0.95</td></tr>
-              <tr><td>Serine carbapenemase (KPC, OXA-48-like, GES/IMI)</td><td class="mono">0.90</td></tr>
-              <tr><td>Colistin (<i class="sp">mcr</i>)</td><td class="mono">0.85</td></tr>
-              <tr><td>ESBL (CTX-M, ESBL SHV/TEM, PER, VEB)</td><td class="mono">0.70</td></tr>
-              <tr><td>Plasmid-borne AmpC (CMY, DHA, FOX, ACC)</td><td class="mono">0.60</td></tr>
-              <tr><td>Quinolone (<i class="sp">qnr</i>, <i class="sp">aac(6')-Ib-cr</i>, <i class="sp">oqxAB</i>)</td><td class="mono">0.45</td></tr>
-              <tr><td>Other beta-lactam (TEM-1, SHV-1/-11, OXA-1/-10)</td><td class="mono">0.30</td></tr>
-              <tr><td>Any other AMR gene / None detected</td><td class="mono">0.15 / 0.00</td></tr>
+              <tr>
+                <td>2+ distinct carbapenemases</td>
+                <td class="mono">1.00</td>
+              </tr>
+              <tr>
+                <td>Metallo-carbapenemase (NDM, IMP, VIM)</td>
+                <td class="mono">0.95</td>
+              </tr>
+              <tr>
+                <td>Serine carbapenemase (KPC, OXA-48-like, GES/IMI)</td>
+                <td class="mono">0.90</td>
+              </tr>
+              <tr>
+                <td>Colistin (<i class="sp">mcr</i>)</td>
+                <td class="mono">0.85</td>
+              </tr>
+              <tr>
+                <td>ESBL (CTX-M, ESBL SHV/TEM, PER, VEB)</td>
+                <td class="mono">0.70</td>
+              </tr>
+              <tr>
+                <td>Plasmid-borne AmpC (CMY, DHA, FOX, ACC)</td>
+                <td class="mono">0.60</td>
+              </tr>
+              <tr>
+                <td>Quinolone (<i class="sp">qnr</i>, <i class="sp">aac(6')-Ib-cr</i>, <i class="sp">oqxAB</i>)</td>
+                <td class="mono">0.45</td>
+              </tr>
+              <tr>
+                <td>Other beta-lactam (TEM-1, SHV-1/-11, OXA-1/-10)</td>
+                <td class="mono">0.30</td>
+              </tr>
+              <tr>
+                <td>Any other AMR gene / None detected</td>
+                <td class="mono">0.15 / 0.00</td>
+              </tr>
             </table>
           </div>
 
           <div class="methods-card">
             <h3>Axis 2 — Mobility (weight 0.35) &amp; Axis 3 — Spread (weight 0.20)</h3>
             <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
-              <li><b>Mobility (MOB-suite):</b> Conjugative <span class="mono">0.90</span>, Mobilisable <span class="mono">0.60</span>, Indeterminate/missing <span class="mono">0.35</span>, Non-mobilisable <span class="mono">0.10</span>; plus <span class="mono">+0.04</span> relaxase, <span class="mono">+0.03</span> MPF, <span class="mono">+0.03</span> oriT (capped at <span class="mono">1.00</span>).</li>
-              <li><b>Spread (lineage rank + hub):</b> <span class="mono">0.80 × lineage_value + 0.20 × hub_flag</span>, where <span class="mono">lineage_value</span> combines rank-transformed countries (<span class="mono">0.35</span>), One-Health compartments (<span class="mono">0.35</span>), and subcommunity size (<span class="mono">0.30</span>) across the <i class="sp">K. pneumoniae</i> set.</li>
-              <li><b>Community Epidemiology panel:</b> counts <i>all</i> members of the PLING community across all bacterial genera in PLSDB (not only <i class="sp">K. pneumoniae</i>).</li>
+              <li><b>Mobility (MOB-suite):</b> Conjugative <span class="mono">0.90</span>, Mobilisable <span
+                  class="mono">0.60</span>, Indeterminate/missing <span class="mono">0.35</span>, Non-mobilisable <span
+                  class="mono">0.10</span>; plus <span class="mono">+0.04</span> relaxase, <span
+                  class="mono">+0.03</span> MPF, <span class="mono">+0.03</span> oriT (capped at <span
+                  class="mono">1.00</span>).</li>
+              <li><b>Spread (lineage rank + hub):</b> <span class="mono">0.80 × lineage_value + 0.20 × hub_flag</span>,
+                where <span class="mono">lineage_value</span> combines rank-transformed countries (<span
+                  class="mono">0.35</span>), One-Health compartments (<span class="mono">0.35</span>), and subcommunity
+                size (<span class="mono">0.30</span>) across the <i class="sp">K. pneumoniae</i> set.</li>
+              <li><b>Community Epidemiology panel:</b> counts <i>all</i> members of the PLING community across all
+                bacterial genera in PLSDB (not only <i class="sp">K. pneumoniae</i>).</li>
             </ul>
           </div>
 
           <div class="methods-card">
             <h3>Potential Wave Flag (+15 bonus)</h3>
-            <p class="hint" style="margin:0 0 6px">Computed <b>leave-one-out</b> over lineage-mates; fires on <b>164 plasmids (1.6%)</b> when all 4 rules hold:</p>
+            <p class="hint" style="margin:0 0 6px">Computed <b>leave-one-out</b> over lineage-mates; fires on <b>164
+                plasmids (1.6%)</b> when all 4 rules hold:</p>
             <ol style="margin:0;padding-left:18px;display:grid;gap:4px">
-              <li>A lineage-mate carries a carbapenemase-grade gene (worst neighbour AMR ≥ <span class="mono">0.95</span>).</li>
+              <li>A lineage-mate carries a carbapenemase-grade gene (worst neighbour AMR ≥ <span
+                  class="mono">0.95</span>).</li>
               <li>This plasmid currently lacks high-grade AMR (own AMR &lt; <span class="mono">0.50</span>).</li>
               <li>This plasmid is mobile (mobility &gt; <span class="mono">0.60</span>).</li>
-              <li>At least <span class="mono">20%</span> of the lineage carries high-grade resistance (AMR ≥ <span class="mono">0.70</span>).</li>
+              <li>At least <span class="mono">20%</span> of the lineage carries high-grade resistance (AMR ≥ <span
+                  class="mono">0.70</span>).</li>
             </ol>
           </div>
         </div>
@@ -2756,11 +3030,18 @@
         <div class="methods-grid">
           <div class="methods-card">
             <h3>DCJ-Indel Distance &amp; Lineages</h3>
-            <p style="margin:0"><b>PLING</b> measures plasmid relatedness using <b>Double Cut and Join with Indels (DCJ-Indel)</b> rather than single-nucleotide similarity alone. A low DCJ distance means two plasmids share conserved synteny blocks separated by few inversions, translocations, or mobile-element insertions/deletions. PLING subcommunities (e.g. <span class="mono">c0 · sub 7129</span>) act as cohesive plasmid backbone lineages.</p>
+            <p style="margin:0"><b>PLING</b> measures plasmid relatedness using <b>Double Cut and Join with Indels
+                (DCJ-Indel)</b> rather than single-nucleotide similarity alone. A low DCJ distance means two plasmids
+              share conserved synteny blocks separated by few inversions, translocations, or mobile-element
+              insertions/deletions. PLING subcommunities (e.g. <span class="mono">c0 · sub 7129</span>) act as cohesive
+              plasmid backbone lineages.</p>
           </div>
           <div class="methods-card">
             <h3>Why Hide Hub Plasmids?</h3>
-            <p style="margin:0">The dataset includes <b>1,149 PLING hub plasmids</b> (of 1,151 processed; two under 1 kb were dropped) that bridge multiple unrelated plasmid communities—often cointegrates or broad mosaic vectors. Because hubs connect many clusters, they can crowd out your query's specific plasmid family in search results; enable <b>Hide hub plasmids</b> to focus on true family relatives.</p>
+            <p style="margin:0">The dataset includes <b>1,149 PLING hub plasmids</b> (of 1,151 processed; two under 1 kb
+              were dropped) that bridge multiple unrelated plasmid communities—often cointegrates or broad mosaic
+              vectors. Because hubs connect many clusters, they can crowd out your query's specific plasmid family in
+              search results; enable <b>Hide hub plasmids</b> to focus on true family relatives.</p>
           </div>
         </div>
       </div>
@@ -2770,25 +3051,59 @@
           <div class="methods-card">
             <h3>Caveats &amp; Limitations</h3>
             <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
-              <li><b>Sampling bias:</b> PLSDB reflects sequenced isolates, with high-income countries and clinical settings over-represented.</li>
-              <li><b>Record dates:</b> "Year" is the NCBI sequence record creation date (<span class="mono">NUCCORE_CreateDate</span>), which can lag true isolation.</li>
-              <li><b>Genotype only:</b> Gene presence does not guarantee phenotypic expression; verdicts are a triage aid, not a clinical prediction.</li>
-              <li><b>Transparent weights:</b> All rubric weights are explicit judgments documented in <span class="mono">docs/methods.md</span> so teams can inspect or challenge them.</li>
+              <li><b>Sampling bias:</b> PLSDB reflects sequenced isolates, with high-income countries and clinical
+                settings over-represented.</li>
+              <li><b>Record dates:</b> "Year" is the NCBI sequence record creation date (<span
+                  class="mono">NUCCORE_CreateDate</span>), which can lag true isolation.</li>
+              <li><b>Genotype only:</b> Gene presence does not guarantee phenotypic expression; verdicts are a triage
+                aid, not a clinical prediction.</li>
+              <li><b>Transparent weights:</b> All rubric weights are explicit judgments documented in <span
+                  class="mono">docs/methods.md</span> so teams can inspect or challenge them.</li>
             </ul>
           </div>
           <div class="methods-card">
             <h3>Keyboard Shortcuts</h3>
             <table>
-              <tr><th><span class="kbd">b</span></th><td>Go to Submit tab</td></tr>
-              <tr><th><span class="kbd">?</span></th><td>Go to Help tab</td></tr>
-              <tr><th><span class="kbd">d</span></th><td>Toggle Light / Dark theme</td></tr>
-              <tr><th><span class="kbd">/</span></th><td>Focus Find bar (in Graph tab)</td></tr>
-              <tr><th><span class="kbd">f</span></th><td>Toggle multi-facet Filters bar (in Graph tab)</td></tr>
-              <tr><th><span class="kbd">r</span></th><td>Reset graph / risk plot view (in Graph tab)</td></tr>
-              <tr><th><span class="kbd">c</span></th><td>Open Community Explorer (in Graph tab)</td></tr>
-              <tr><th><span class="kbd">v</span></th><td>Switch Network / 2D Risk Plot (in Graph tab)</td></tr>
-              <tr><th><span class="kbd">Shift+Click</span></th><td>Compare two plasmids side-by-side</td></tr>
-              <tr><th><span class="kbd">Esc</span></th><td>Close active modal, popover, or tour</td></tr>
+              <tr>
+                <th><span class="kbd">b</span></th>
+                <td>Go to Submit tab</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">?</span></th>
+                <td>Go to Help tab</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">d</span></th>
+                <td>Toggle Light / Dark theme</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">/</span></th>
+                <td>Focus Find bar (in Graph tab)</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">f</span></th>
+                <td>Toggle multi-facet Filters bar (in Graph tab)</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">r</span></th>
+                <td>Reset graph / risk plot view (in Graph tab)</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">c</span></th>
+                <td>Open Community Explorer (in Graph tab)</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">v</span></th>
+                <td>Switch Network / 2D Risk Plot (in Graph tab)</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">Shift+Click</span></th>
+                <td>Compare two plasmids side-by-side</td>
+              </tr>
+              <tr>
+                <th><span class="kbd">Esc</span></th>
+                <td>Close active modal, popover, or tour</td>
+              </tr>
             </table>
           </div>
         </div>
@@ -2796,7 +3111,8 @@
     </div>
     <footer class="site-footer">
       <div class="footer-inner">
-        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i>
+          plasmids · SPREAD Hackathon 2026 Winner</span>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="#/submit">Submit</a>
           <a href="#/jobs">Jobs</a>
@@ -2819,8 +3135,12 @@
         <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center">
           <img src="logo.png" alt="PlasmidSurfer" style="max-width:240px;height:auto" onerror="this.remove()">
           <div style="flex:1 1 320px">
-            <h2 style="margin-bottom:4px">Find a plasmid's relatives, see where they have been, and judge how worried to be.</h2>
-            <p class="hint" style="margin:0">PlasmidSurfer is an interactive epidemiological surveillance map of <b>10,114 <i class="sp">Klebsiella pneumoniae</i> plasmids from PLSDB</b> clustered by <b>PLING</b>, built for hospital infection-control and public-health surveillance teams.</p>
+            <h2 style="margin-bottom:4px">Find a plasmid's relatives, see where they have been, and judge how worried to
+              be.</h2>
+            <p class="hint" style="margin:0">PlasmidSurfer is an interactive epidemiological surveillance map of
+              <b>10,114 <i class="sp">Klebsiella pneumoniae</i> plasmids from PLSDB</b> clustered by <b>PLING</b>, built
+              for hospital infection-control and public-health surveillance teams.
+            </p>
           </div>
         </div>
       </div>
@@ -2829,18 +3149,54 @@
         <h3>Team</h3>
         <table class="team-tbl">
           <thead>
-            <tr><th>Name</th><th>GitHub</th></tr>
+            <tr>
+              <th>Name</th>
+              <th>GitHub</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>Manuel Ares-Arroyo</td><td><a href="https://github.com/ares-arroyo" target="_blank" rel="noopener" class="mono">@ares-arroyo</a></td></tr>
-            <tr><td>Riccardo Bollini</td><td><a href="https://github.com/riccabolla" target="_blank" rel="noopener" class="mono">@riccabolla</a></td></tr>
-            <tr><td>Riccardo Polani</td><td><a href="https://github.com/riccardopolani-max" target="_blank" rel="noopener" class="mono">@riccardopolani-max</a></td></tr>
-            <tr><td>Anurag Kumar Bari</td><td><a href="https://github.com/AnuragKumarBari" target="_blank" rel="noopener" class="mono">@AnuragKumarBari</a></td></tr>
-            <tr><td>Laura Monge-Olivares</td><td><a href="https://github.com/lauramonge9" target="_blank" rel="noopener" class="mono">@lauramonge9</a></td></tr>
-            <tr><td>Angel Molina Guillen</td><td><a href="https://github.com/anmogu" target="_blank" rel="noopener" class="mono">@anmogu</a></td></tr>
-            <tr><td>Miriam Russell</td><td><a href="https://github.com/miriam-russell" target="_blank" rel="noopener" class="mono">@miriam-russell</a></td></tr>
-            <tr><td>Christian Owusu-Nyantaki</td><td><a href="https://github.com/Reiychris" target="_blank" rel="noopener" class="mono">@Reiychris</a></td></tr>
-            <tr><td>George Kitundu</td><td><a href="https://github.com/EorgeKit" target="_blank" rel="noopener" class="mono">@EorgeKit</a></td></tr>
+            <tr>
+              <td>Manuel Ares-Arroyo</td>
+              <td><a href="https://github.com/ares-arroyo" target="_blank" rel="noopener" class="mono">@ares-arroyo</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Riccardo Bollini</td>
+              <td><a href="https://github.com/riccabolla" target="_blank" rel="noopener" class="mono">@riccabolla</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Riccardo Polani</td>
+              <td><a href="https://github.com/riccardopolani-max" target="_blank" rel="noopener"
+                  class="mono">@riccardopolani-max</a></td>
+            </tr>
+            <tr>
+              <td>Anurag Kumar Bari</td>
+              <td><a href="https://github.com/AnuragKumarBari" target="_blank" rel="noopener"
+                  class="mono">@AnuragKumarBari</a></td>
+            </tr>
+            <tr>
+              <td>Laura Monge-Olivares</td>
+              <td><a href="https://github.com/lauramonge9" target="_blank" rel="noopener" class="mono">@lauramonge9</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Angel Molina Guillen</td>
+              <td><a href="https://github.com/anmogu" target="_blank" rel="noopener" class="mono">@anmogu</a></td>
+            </tr>
+            <tr>
+              <td>Miriam Russell</td>
+              <td><a href="https://github.com/miriam-russell" target="_blank" rel="noopener"
+                  class="mono">@miriam-russell</a></td>
+            </tr>
+            <tr>
+              <td>Christian Owusu-Nyantaki</td>
+              <td><a href="https://github.com/Reiychris" target="_blank" rel="noopener" class="mono">@Reiychris</a></td>
+            </tr>
+            <tr>
+              <td>George Kitundu</td>
+              <td><a href="https://github.com/EorgeKit" target="_blank" rel="noopener" class="mono">@EorgeKit</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -2851,25 +3207,36 @@
           <div class="methods-card">
             <h3>Databases &amp; Clustering</h3>
             <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
-              <li><b><a href="https://ccb-microbe.cs.uni-saarland.de/plsdb2025/" target="_blank" rel="noopener">PLSDB</a>:</b> Plasmid sequences, metadata (host taxonomy, country, dates, One-Health compartment), and live Mash/BLASTn sequence search API.</li>
-              <li><b><a href="https://github.com/iqbal-lab-org/pling" target="_blank" rel="noopener">PLING</a>:</b> Double-Cut-and-Join (DCJ-Indel) relatedness distances, plasmid communities, and hub plasmid classification.</li>
+              <li><b><a href="https://ccb-microbe.cs.uni-saarland.de/plsdb2025/" target="_blank"
+                    rel="noopener">PLSDB</a>:</b> Plasmid sequences, metadata (host taxonomy, country, dates, One-Health
+                compartment), and live Mash/BLASTn sequence search API.</li>
+              <li><b><a href="https://github.com/iqbal-lab-org/pling" target="_blank" rel="noopener">PLING</a>:</b>
+                Double-Cut-and-Join (DCJ-Indel) relatedness distances, plasmid communities, and hub plasmid
+                classification.</li>
             </ul>
           </div>
           <div class="methods-card">
             <h3>Annotation &amp; Visualization</h3>
             <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
               <li><b>MOB-suite:</b> Replicon typing, relaxase, MPF, oriT, and predicted plasmid mobility.</li>
-              <li><b>AMRFinderPlus / Kleborate:</b> Acquired antimicrobial resistance genes and resistance tier classification.</li>
-              <li><b>Sigma.js, Graphology &amp; Natural Earth:</b> WebGL network rendering and public-domain world map geometry (<span class="mono">world-atlas</span>).</li>
+              <li><b>AMRFinderPlus / Kleborate:</b> Acquired antimicrobial resistance genes and resistance tier
+                classification.</li>
+              <li><b>Sigma.js, Graphology &amp; Natural Earth:</b> WebGL network rendering and public-domain world map
+                geometry (<span class="mono">world-atlas</span>).</li>
             </ul>
           </div>
           <div class="methods-card">
             <h3>Citation, Source &amp; Issues</h3>
             <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
-              <li><b>Organizers:</b> <a href="https://en.ssi.dk/surveillance-and-preparedness/international-coorporation/spread" target="_blank" rel="noopener">SPREAD Hackathon organizers (Statens Serum Institut)</a>.</li>
-              <li><b>Repository:</b> <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer" target="_blank" rel="noopener">github.com/SPREAD-Hackathon/PlasmidSurfer</a></li>
-              <li><b>Report an issue:</b> <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
-              <li><b>Citation:</b> SPREAD Hackathon 2026 PlasmidSurfer team (preprint/citation forthcoming; cite the GitHub repository in the interim).</li>
+              <li><b>Organizers:</b> <a
+                  href="https://en.ssi.dk/surveillance-and-preparedness/international-coorporation/spread"
+                  target="_blank" rel="noopener">SPREAD Hackathon organizers (Statens Serum Institut)</a>.</li>
+              <li><b>Repository:</b> <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer" target="_blank"
+                  rel="noopener">github.com/SPREAD-Hackathon/PlasmidSurfer</a></li>
+              <li><b>Report an issue:</b> <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer/issues"
+                  target="_blank" rel="noopener">GitHub Issues</a></li>
+              <li><b>Citation:</b> SPREAD Hackathon 2026 PlasmidSurfer team (preprint/citation forthcoming; cite the
+                GitHub repository in the interim).</li>
             </ul>
           </div>
         </div>
@@ -2902,7 +3269,8 @@ SOFTWARE.</pre>
     </div>
     <footer class="site-footer">
       <div class="footer-inner">
-        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i>
+          plasmids · SPREAD Hackathon 2026 Winner</span>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="#/submit">Submit</a>
           <a href="#/jobs">Jobs</a>
@@ -2980,12 +3348,17 @@ SOFTWARE.</pre>
     <div class="dialog" role="dialog" aria-labelledby="commTitle">
       <button class="x" id="commClose" aria-label="Close">×</button>
       <h2 id="commTitle">PLING Community Explorer</h2>
-      <p class="hint" style="margin:0">All plasmid lineages in the 10,114-plasmid <i class="sp">K. pneumoniae</i> network paired with global PLSDB span. Click a column header to sort or click a row to isolate that lineage.</p>
+      <p class="hint" style="margin:0">All plasmid lineages in the 10,114-plasmid <i class="sp">K. pneumoniae</i>
+        network paired with global PLSDB span. Click a column header to sort or click a row to isolate that lineage.</p>
       <div class="row">
-        <label style="color:var(--muted);font-size:13px">Search <input id="commSearchInput" type="text" placeholder="community, replicon, gene…" style="width:200px"></label>
-        <label style="color:var(--muted);font-size:13px">Min graph size <input id="commMinMembers" type="number" min="1" step="1" value="1" style="width:68px"></label>
-        <label style="color:var(--muted);font-size:13px"><input id="commOnlyWave" type="checkbox"> has potential wave</label>
-        <label style="color:var(--muted);font-size:13px"><input id="commOnlyCross" type="checkbox"> crosses genera</label>
+        <label style="color:var(--muted);font-size:13px">Search <input id="commSearchInput" type="text"
+            placeholder="community, replicon, gene…" style="width:200px"></label>
+        <label style="color:var(--muted);font-size:13px">Min graph size <input id="commMinMembers" type="number" min="1"
+            step="1" value="1" style="width:68px"></label>
+        <label style="color:var(--muted);font-size:13px"><input id="commOnlyWave" type="checkbox"> has potential
+          wave</label>
+        <label style="color:var(--muted);font-size:13px"><input id="commOnlyCross" type="checkbox"> crosses
+          genera</label>
         <span style="flex:1"></span>
         <span id="commCountLabel" class="hint" style="font-size:12.5px"></span>
         <button class="btn ghost sm" id="commExportTsv" type="button">Export communities (.tsv)</button>
@@ -4732,8 +5105,8 @@ SOFTWARE.</pre>
               ${!pathInfo.withinThreshold ? ` <span class="hint">(includes edge with DCJ ${pathInfo.maxStepDcj} &gt; current slider ${threshold})</span>` : ""}
               <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
                 ${pathInfo.path.map((pid, idx) =>
-                  `${idx ? '<span class="hint">→</span>' : ""}<button type="button" class="hist-chip mono" data-cmp-jump="${esc(pid)}">${esc(pid)}</button>`
-                ).join("")}
+            `${idx ? '<span class="hint">→</span>' : ""}<button type="button" class="hist-chip mono" data-cmp-jump="${esc(pid)}">${esc(pid)}</button>`
+          ).join("")}
               </div>
             </div>`
           : `<div class="path-box"><b>PLING structural path:</b> <span class="hint">No connecting path in the current graph (different disconnected PLING components).</span></div>`;
@@ -5335,13 +5708,13 @@ SOFTWARE.</pre>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           ${recent.map(j => {
-            const isoCount = (j.isolates || []).length;
-            return `<a class="iso-pill" href="#/jobs/${encodeURIComponent(j.id)}" style="text-decoration:none">
+          const isoCount = (j.isolates || []).length;
+          return `<a class="iso-pill" href="#/jobs/${encodeURIComponent(j.id)}" style="text-decoration:none">
               <span class="status-pill st-${esc(j.status)}"><span class="st-dot"></span>${esc(j.status)}</span>
               <span>${esc(j.label)}</span>
               <span class="hint mono">${isoCount} ${isoCount === 1 ? "isolate" : "isolates"}</span>
             </a>`;
-          }).join("")}
+        }).join("")}
         </div>`;
       }
 
@@ -6523,12 +6896,12 @@ SOFTWARE.</pre>
           </tr></thead>
           <tbody>
             ${jobsStore.map(job => {
-              const isos = job.isolates || [];
-              const fin = isos.filter(i => i.status === "finished").length;
-              const filesSummary = isos.slice(0, 3).map(i => i.filename || i.name).join(", ") +
-                (isos.length > 3 ? ` (+${isos.length - 3} more)` : "");
-              const batchHitsCount = collectJobBatchHits(job).length;
-              return `<tr>
+          const isos = job.isolates || [];
+          const fin = isos.filter(i => i.status === "finished").length;
+          const filesSummary = isos.slice(0, 3).map(i => i.filename || i.name).join(", ") +
+            (isos.length > 3 ? ` (+${isos.length - 3} more)` : "");
+          const batchHitsCount = collectJobBatchHits(job).length;
+          return `<tr>
                 <td class="mono" style="font-size:12px"><a href="#/jobs/${encodeURIComponent(job.id)}" style="color:var(--accent);font-weight:600;text-decoration:none">${esc(job.id)}</a></td>
                 <td>
                   <div style="font-weight:600">${esc(job.label || "Untitled job")}</div>
@@ -6544,7 +6917,7 @@ SOFTWARE.</pre>
                   <button type="button" class="btn ghost sm job-del-btn" data-jid="${esc(job.id)}" title="Delete job">Delete</button>
                 </td>
               </tr>`;
-            }).join("")}
+        }).join("")}
           </tbody>
         </table></div>`;
 
