@@ -85,8 +85,70 @@
       font-style: italic;
     }
 
-    /* ---------- header ---------- */
-    header {
+    /* ---------- global top navbar (bakta-web-ui style) ---------- */
+    header#topNavbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      align-items: center;
+      padding: 0 18px;
+      min-height: 54px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      flex: none;
+      z-index: 12;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: inherit;
+      padding: 6px 0;
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      align-self: stretch;
+      margin-left: 6px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      min-height: 53px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: color .15s, border-color .15s, background .15s;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: var(--panel-alt);
+    }
+
+    .nav-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-tab .badge-cnt {
+      margin-left: 2px;
+      background: var(--chip);
+      color: var(--chip-text);
+    }
+
+    /* ---------- graph scoped sub-toolbar ---------- */
+    .graph-toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px 12px;
@@ -107,25 +169,24 @@
     }
 
     #logo {
-      height: 44px;
-      margin: -4px 0;
+      height: 38px;
       width: auto;
       display: block;
     }
 
-    header h1 {
+    header#topNavbar h1 {
       font-size: 18px;
-      margin: 0 4px 0 0;
+      margin: 0;
       font-weight: 800;
       letter-spacing: -.015em;
       white-space: nowrap;
     }
 
-    header h1 .b1 {
+    header#topNavbar h1 .b1 {
       color: var(--brand-navy);
     }
 
-    header h1 .b2 {
+    header#topNavbar h1 .b2 {
       color: var(--brand-teal);
     }
 
@@ -137,7 +198,7 @@
       margin: -4px 0 10px;
     }
 
-    header label,
+    .graph-toolbar label,
     #filterBar label,
     #canvasDisplayPopover label,
     #scatterToolbar label {
@@ -146,6 +207,435 @@
       gap: 6px;
       color: var(--muted);
       font-size: 13px;
+    }
+
+    /* ---------- 5-tab layout containers & Bakta-style footer ---------- */
+    .tab-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-view.content-view {
+      overflow-y: auto;
+      background: var(--panel-alt);
+    }
+
+    #view-graph {
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 26px 20px 38px;
+      flex: 1;
+    }
+
+    .page-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .page-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .page-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .submit-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 18px;
+    }
+
+    .submit-hero h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      letter-spacing: -.015em;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      padding: 15px 22px;
+      color: var(--muted);
+      font-size: 12.5px;
+      flex: none;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* ---------- submit queue & parameters ---------- */
+    .submit-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .file-queue {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel-alt);
+      overflow: hidden;
+    }
+
+    .fq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .fq-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .fq-row:last-child {
+      border-bottom: 0;
+    }
+
+    .fq-name {
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .fq-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .fq-remove {
+      margin-left: auto;
+    }
+
+    .param-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .param-grid label {
+      color: var(--muted);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------- jobs table, status pills & isolate switcher ---------- */
+    .jobs-tbl th,
+    .jobs-tbl td {
+      padding: 8px 10px 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    .jobs-tbl th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .jobs-tbl td:first-child {
+      width: auto;
+      color: var(--text);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .status-pill .st-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .st-finished {
+      background: #eef8f3;
+      color: #0f6b49;
+      border-color: #bce8de;
+    }
+
+    .st-finished .st-dot {
+      background: #1baf7a;
+    }
+
+    .st-running {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .st-running .st-dot {
+      background: #2563eb;
+      animation: psPulse 1.3s ease-in-out infinite;
+    }
+
+    .st-partial {
+      background: #fdf5e7;
+      color: #8a5b00;
+      border-color: #f4dfb2;
+    }
+
+    .st-partial .st-dot {
+      background: #eda100;
+    }
+
+    .st-failed {
+      background: #fcebeb;
+      color: #991b1b;
+      border-color: #f3c9c7;
+    }
+
+    .st-failed .st-dot {
+      background: #d6332f;
+    }
+
+    html[data-theme="dark"] .st-finished { background: rgba(27, 175, 122, 0.16); color: #6ee7b7; border-color: rgba(27, 175, 122, 0.36); }
+    html[data-theme="dark"] .st-running { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.38); }
+    html[data-theme="dark"] .st-partial { background: rgba(237, 161, 0, 0.16); color: #fcd34d; border-color: rgba(237, 161, 0, 0.38); }
+    html[data-theme="dark"] .st-failed { background: rgba(214, 51, 47, 0.18); color: #fca5a5; border-color: rgba(214, 51, 47, 0.42); }
+
+    @keyframes psPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .batch-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .batch-stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .batch-stat .bs-k {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .batch-stat .bs-v {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .isolate-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .iso-pill {
+      font: inherit;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+
+    .iso-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .iso-pill.active {
+      background: var(--chip);
+      color: var(--chip-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .iso-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ---------- Help & About view helpers ---------- */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .wf-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: var(--panel-alt);
+    }
+
+    .wf-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .winner-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    html[data-theme="dark"] .winner-banner {
+      background: rgba(234, 179, 8, 0.16);
+      color: #fde047;
+      border-color: rgba(234, 179, 8, 0.4);
+    }
+
+    .license-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+      color: var(--text);
+    }
+
+    .help-tbl th,
+    .help-tbl td,
+    .team-tbl th,
+    .team-tbl td {
+      padding: 6px 10px 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      width: auto;
+    }
+
+    .help-tbl td:first-child,
+    .team-tbl td:first-child {
+      width: auto;
+      color: var(--text);
     }
 
     input,
@@ -1768,246 +2258,664 @@
       .cmp-diff-grid {
         grid-template-columns: 1fr;
       }
+
+      header#topNavbar {
+        padding: 4px 12px;
+      }
+
+      nav.main-nav {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        overflow-x: auto;
+      }
+
+      .nav-tab {
+        min-height: 40px;
+        padding: 0 10px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <!-- mark.png is the surfer; it is simply removed if the file is missing -->
-    <img id="logo" src="mark.png" alt="" onerror="this.remove()">
-    <h1><span class="b1">Plasmid</span><span class="b2">Surfer</span></h1>
-    <label>Find <input id="search" list="plasmid-list" placeholder="accession, community, gene, replicon…"></label>
-    <datalist id="plasmid-list"></datalist>
-    <button id="blastBtn" class="btn" type="button">PLSDB search</button>
-    <button id="filterToggle" class="btn ghost" type="button" aria-expanded="false"
-      aria-controls="filterBar">Filters<span id="filterBadge" class="badge-cnt" hidden>0</span></button>
-    <button id="commExplorerBtn" class="btn ghost" type="button" title="Browse and rank all PLING communities (c)">Communities</button>
-    <div class="seg-group" role="group" aria-label="Visualization mode">
-      <button id="viewNetworkBtn" class="seg-btn on" type="button">Network</button>
-      <button id="viewScatterBtn" class="seg-btn" type="button" title="AMR vs Mobility 2D risk plot (v)">2D Risk Plot</button>
-    </div>
+  <header id="topNavbar">
+    <a class="brand-link" id="brandHomeLink" href="#/submit" title="PlasmidSurfer — Submit new plasmids">
+      <!-- mark.png is the surfer; it is simply removed if the file is missing -->
+      <img id="logo" src="mark.png" alt="" onerror="this.remove()">
+      <h1><span class="b1">Plasmid</span><span class="b2">Surfer</span></h1>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a id="navTabSubmit" class="nav-tab active" href="#/submit" data-tab="submit">Submit</a>
+      <a id="navTabJobs" class="nav-tab" href="#/jobs" data-tab="jobs">Jobs<span id="navJobsBadge" class="badge-cnt" hidden>0</span></a>
+      <a id="navTabGraph" class="nav-tab" href="#/graph" data-tab="graph">Graph</a>
+      <a id="navTabHelp" class="nav-tab" href="#/help" data-tab="help">Help</a>
+      <a id="navTabAbout" class="nav-tab" href="#/about" data-tab="about">About</a>
+    </nav>
     <div class="hdr-right">
-      <label>Colour by <select id="colorBy"></select></label>
-      <label id="geneWrap" hidden>gene <select id="gene"></select></label>
       <button id="cbPaletteBtn" class="btn ghost sm" type="button" aria-pressed="false" title="Toggle colorblind-safe palettes (Okabe–Ito &amp; Viridis)">CB-safe</button>
       <button id="themeToggle" class="btn ghost sm" type="button" aria-pressed="false" title="Toggle light/dark mode (d)">Dark</button>
-      <button id="tourBtn" class="btn ghost sm" type="button" title="Guided clinical surveillance walkthrough">Tour</button>
-      <button id="methodsBtn" class="btn ghost sm" type="button" title="Scoring methods, caveats, and keyboard shortcuts (?)">? Help</button>
     </div>
   </header>
 
-  <section id="filterBar" aria-label="Multi-facet plasmid filters" hidden>
-    <div class="watchlist-row" id="watchlistBar">
-      <span class="wl-lbl">Watchlists:</span>
-      <button class="wl-btn" type="button" data-preset="carb_conj">Carbapenemase + Conjugative</button>
-      <button class="wl-btn" type="button" data-preset="wave">Potential Wave Watchlist</button>
-      <button class="wl-btn" type="button" data-preset="mcr">Colistin (mcr)</button>
-      <button class="wl-btn" type="button" data-preset="cross_high">Cross-genus High Concern</button>
-    </div>
-    <div class="flt-grid">
-      <label>Verdict
-        <select id="fltVerdict">
-          <option value="">Any</option>
-          <option value="High concern">High concern</option>
-          <option value="Concerning">Concerning</option>
-          <option value="Monitor">Monitor</option>
-          <option value="Low concern">Low concern</option>
-        </select>
-      </label>
-      <label>AMR gene
-        <input id="fltGene" type="text" list="fltGeneList" placeholder="any / blaOXA-48" style="width:134px">
-        <datalist id="fltGeneList"></datalist>
-      </label>
-      <label>Replicon
-        <input id="fltReplicon" type="text" list="fltRepList" placeholder="any / IncFII" style="width:124px">
-        <datalist id="fltRepList"></datalist>
-      </label>
-      <label>Country
-        <select id="fltCountry">
-          <option value="">Any</option>
-        </select>
-      </label>
-      <label>Compartment
-        <select id="fltCompartment">
-          <option value="">Any</option>
-        </select>
-      </label>
-      <label>Community
-        <input id="fltCommunity" type="text" list="fltCommList" placeholder="any / c0 · sub 7129" style="width:140px">
-        <datalist id="fltCommList"></datalist>
-      </label>
-      <label>Mobility
-        <select id="fltMobility">
-          <option value="">Any</option>
-          <option value="conjugative">conjugative</option>
-          <option value="mobilizable">mobilizable</option>
-          <option value="non-mobilizable">non-mobilizable</option>
-        </select>
-      </label>
-      <label>Years
-        <input id="fltYearMin" type="number" placeholder="from" min="1900" max="2100" step="1">
-        <span>–</span>
-        <input id="fltYearMax" type="number" placeholder="to" min="1900" max="2100" step="1">
-      </label>
-      <label>Length (kb)
-        <input id="fltLenMin" type="number" placeholder="min" min="0" step="1">
-        <span>–</span>
-        <input id="fltLenMax" type="number" placeholder="max" min="0" step="1">
-      </label>
-      <label title="Only show plasmids carrying the rare-event potential wave flag"><input id="fltWave" type="checkbox">
-        potential wave</label>
-      <label title="Only show PLING communities seen across 2 or more host genera"><input id="fltCrossGenera" type="checkbox">
-        crosses genera</label>
-      <label title="Exclude PLING hub plasmids"><input id="fltNoHub" type="checkbox"> hide hubs</label>
-      <div class="flt-actions">
-        <span id="fltCount" class="hint"></span>
-        <button id="fltZoom" class="btn ghost sm" type="button">Zoom to matches</button>
-        <button id="fltMap" class="btn ghost sm" type="button">World map</button>
-        <button id="fltExportTsv" class="btn ghost sm" type="button">Export TSV</button>
-        <button id="fltExportCsv" class="btn ghost sm" type="button">Export CSV</button>
-        <button id="fltClear" class="btn ghost sm" type="button">Clear filters</button>
+  <!-- ==================== TAB 1: SUBMIT (#/submit) ==================== -->
+  <section id="view-submit" class="tab-view content-view" aria-label="Submit plasmid sequences">
+    <div class="page-container">
+      <div class="submit-hero">
+        <div>
+          <h2>Submit Plasmid Sequences for Surveillance Triage</h2>
+          <p class="hint" style="margin:0">Upload one or multiple FASTA files (or paste sequences) to query <b>PLSDB</b> via Mash or BLASTn, map relatives into the 10,114-plasmid <i class="sp">K. pneumoniae</i> PLING network, and triage epidemic risk.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn ghost" href="#/jobs">View Your Jobs</a>
+          <a class="btn ghost" href="#/graph">Explore Reference Graph →</a>
+        </div>
       </div>
+
+      <div class="page-card">
+        <div class="submit-top-row">
+          <label style="color:var(--muted);font-size:13px;flex:1 1 280px;display:flex;align-items:center;gap:8px">
+            <span>Job label</span>
+            <input id="submitJobLabel" type="text" placeholder="Optional batch label (e.g., Ward B outbreak isolates)" style="flex:1;min-width:180px">
+          </label>
+          <span id="blastExampleGroup" hidden style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <select id="blastExamplePreset" aria-label="Example sequence preset" title="Select a clinical example sequence or multi-file batch">
+              <option value="plasmid">pOXA-48 plasmid (65.5 kb · Mash)</option>
+              <option value="noamr">pOXA-48 backbone, no AMR (59.9 kb · wave demo)</option>
+              <option value="gene">blaOXA-48 gene (798 bp · BLASTn)</option>
+              <option value="multifasta">2 draft contigs (multi-FASTA demo · BLASTn)</option>
+              <option value="batch_2files">2-file clinical batch (pOXA-48 + wave backbone · Mash)</option>
+            </select>
+            <button class="btn ghost" id="blastExample" type="button">Load example</button>
+          </span>
+        </div>
+
+        <div id="blastDropzone" class="dropzone-wrap">
+          <div class="dropzone-hint">
+            <span><b>Drag &amp; drop one or more FASTA files</b>, pick multiple files below, or paste DNA FASTA directly</span>
+            <span class="hint">.fa .fasta .fna .fas .txt</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 6px 8px">
+            <input type="file" id="blastFile" accept=".fa,.fasta,.fna,.fas,.txt,.seq" multiple>
+            <button class="btn ghost sm" id="queuePasteBtn" type="button" title="Add pasted FASTA text as a separate file in the batch queue">+ Add pasted sequence to file queue</button>
+            <button class="btn ghost sm" id="clearPasteBtn" type="button">Clear text</button>
+          </div>
+          <textarea id="blastSeq" spellcheck="false"
+            placeholder=">my_plasmid&#10;Paste one or more DNA FASTA records here, drag & drop multiple .fasta files above, or choose a clinical example preset"></textarea>
+        </div>
+
+        <div id="submitFileQueue" class="file-queue" hidden></div>
+        <div id="blastQcBar" class="qc-bar" hidden></div>
+
+        <div class="param-grid">
+          <label>Method
+            <select id="blastMethod">
+              <option value="mash_dist" selected>Mash dist (whole plasmid — fast)</option>
+              <option value="mash_screen">Mash screen (containment)</option>
+              <option value="blastn">BLASTn (short sequences / genes)</option>
+            </select>
+          </label>
+          <label id="mashWinnerWrap" hidden
+            title="Mash screen -w (winner-takes-all): removes redundant shared hashes across plasmids to deconvolve draft assemblies or mixed reads">
+            <input id="mashWinner" type="checkbox"> Winner-takes-all (-w)
+          </label>
+          <label id="mashIndivWrap"
+            title="Mash dist -i: sketch each FASTA record individually instead of pooling multi-FASTA contigs into one sketch">
+            <input id="mashIndiv" type="checkbox"> Per-record (-i)
+          </label>
+          <label>Max hits
+            <input id="blastMax" type="number" min="1" max="10000" step="1" value="50" list="blastMaxPresets"
+              style="width:74px" title="Enter any positive integer for maximum best hits">
+            <datalist id="blastMaxPresets">
+              <option value="10"></option>
+              <option value="25"></option>
+              <option value="50"></option>
+              <option value="100"></option>
+              <option value="250"></option>
+              <option value="500"></option>
+              <option value="1000"></option>
+            </datalist>
+          </label>
+          <label>Min identity
+            <input id="blastMinId" type="number" min="0" max="100" step="0.5" value="0" style="width:64px"> %</label>
+          <label>Min query cover
+            <input id="blastMinCov" type="number" min="0" max="100" step="1" value="0" style="width:64px"> %</label>
+          <label title="Hub plasmids are linked to many PLING communities and can crowd out the family your query belongs to">
+            <input id="blastNoHub" type="checkbox"> Hide hub plasmids</label>
+          <label title="Filter out PLSDB hits that are not present in the PlasmidSurfer database">
+            <input id="blastInDbOnly" type="checkbox"> Exclude hits not in DB</label>
+        </div>
+
+        <div class="submit-actions">
+          <div>
+            <div id="submitBatchHint" class="hint" style="font-size:12.5px">Add FASTA files or paste a sequence above to start a PLSDB search job.</div>
+            <div id="blastStatus" class="hint"></div>
+          </div>
+          <button class="btn" id="blastRun" type="button">Submit PLSDB Job</button>
+        </div>
+      </div>
+
+      <div id="submitRecentJobs" class="page-card" hidden></div>
     </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#/submit">Submit</a>
+          <a href="#/jobs">Jobs</a>
+          <a href="#/graph">Graph</a>
+          <a href="#/help">Help</a>
+          <a href="#/about">About</a>
+          <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://ccb-microbe.cs.uni-saarland.de/plsdb2025/" target="_blank" rel="noopener">PLSDB</a>
+          <a href="https://github.com/iqbal-lab-org/pling" target="_blank" rel="noopener">PLING</a>
+        </nav>
+      </div>
+    </footer>
   </section>
 
-  <main id="mainGrid">
-    <div id="graph">
-      <div id="canvasTools" aria-label="Canvas controls">
-        <button id="graphZoomIn" class="icon-btn" type="button" title="Zoom in (+)">+</button>
-        <button id="graphZoomOut" class="icon-btn" type="button" title="Zoom out (-)">−</button>
-        <button id="resetView" class="icon-btn" type="button" title="Zoom out to fit the full plasmid map (r)">Reset view</button>
-        <span class="tool-sep" aria-hidden="true"></span>
-        <button id="dcjPopoverBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="canvasDisplayPopover"
-          title="Adjust DCJ edge threshold, node labels, and cross-community links">Edges: DCJ ≤ <b id="dcjChipVal">4</b> ▾</button>
-        <span class="tool-sep" aria-hidden="true"></span>
-        <button id="exportGraphPng" class="icon-btn" type="button" title="Export current view as PNG">PNG</button>
-        <button id="exportGraphSvg" class="icon-btn" type="button" title="Export current view as SVG">SVG</button>
-        <button id="asideToggle" class="icon-btn" type="button" aria-expanded="true" title="Collapse or expand inspector sidebar">⇥</button>
-      </div>
-
-      <div id="canvasDisplayPopover" hidden>
-        <label>Max DCJ distance <input id="dcj" type="range" min="0" max="10" step="1" value="4"> <b id="dcjVal">4</b></label>
-        <label><input id="labels" type="checkbox"> all labels</label>
-        <label><input id="crossEdges" type="checkbox"> links between communities</label>
-      </div>
-
-      <div id="scatterWrap" hidden>
-        <div id="scatterToolbar">
-          <label>X axis
-            <select id="scatterX">
-              <option value="mobility_score" selected>Mobility score</option>
-              <option value="amr_score">AMR score</option>
-              <option value="spread_score">Spread score</option>
-              <option value="overall_score">Overall score</option>
-              <option value="community_gap">Community gap</option>
-              <option value="__year">Collection year</option>
-              <option value="length_log">Length (log10 bp)</option>
-            </select>
-          </label>
-          <label>Y axis
-            <select id="scatterY">
-              <option value="amr_score" selected>AMR score</option>
-              <option value="mobility_score">Mobility score</option>
-              <option value="spread_score">Spread score</option>
-              <option value="overall_score">Overall score</option>
-              <option value="community_gap">Community gap</option>
-              <option value="__year">Collection year</option>
-              <option value="length_log">Length (log10 bp)</option>
-            </select>
-          </label>
-          <label title="Spread overlapping percentile points slightly"><input id="scatterJitter" type="checkbox" checked> jitter ties</label>
-          <span class="hint">Click a dot to inspect · Shift+Click to compare</span>
+  <!-- ==================== TAB 2: JOBS (#/jobs & #/jobs/<job_id>) ==================== -->
+  <section id="view-jobs" class="tab-view content-view" aria-label="Saved PLSDB jobs and results" hidden>
+    <div class="page-container">
+      <div id="jobsListView">
+        <div class="submit-hero">
+          <div>
+            <h2>Your Jobs</h2>
+            <p class="hint" style="margin:0">Batch and single-plasmid PLSDB searches are persisted locally in your browser (<span class="mono">localStorage</span>). Running isolates continue polling automatically.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn" href="#/submit">+ New Submission</a>
+            <button class="btn ghost" id="jobsClearAllBtn" type="button">Clear all jobs</button>
+          </div>
         </div>
-        <canvas id="scatterCanvas"></canvas>
+
+        <div id="plsdbLookupCard" class="page-card">
+          <h3>Retrieve an Existing PLSDB Job</h3>
+          <p class="hint" style="margin:0 0 10px">Paste a PLSDB <span class="mono">job_id</span> from an earlier run or external submission to fetch and inspect its hits.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <input id="plsdbLookupInput" type="text" placeholder="PLSDB job_id (e.g., 550e8400-e29b-41d4-a716-446655440000)" style="flex:1 1 260px">
+            <select id="plsdbLookupMethod" aria-label="Lookup method">
+              <option value="auto" selected>Auto-detect method</option>
+              <option value="mash_dist">Mash dist</option>
+              <option value="mash_screen">Mash screen</option>
+              <option value="blastn">BLASTn</option>
+            </select>
+            <input id="plsdbLookupLabel" type="text" placeholder="Optional label" style="flex:0 1 200px">
+            <button id="plsdbLookupBtn" class="btn ghost" type="button">Lookup PLSDB Job</button>
+          </div>
+          <div id="plsdbLookupStatus" class="hint" style="margin-top:8px"></div>
+        </div>
+
+        <div class="page-card">
+          <div id="jobsTableWrap"></div>
+        </div>
       </div>
 
-      <div id="hoverCard" hidden></div>
-      <div id="legend"></div>
+      <div id="jobDetailView" hidden>
+        <div id="jobDetailHeader" class="page-card"></div>
+        <div id="jobBatchSummary" class="batch-strip"></div>
+        <div id="jobIsolateSwitcher" class="isolate-switcher" role="tablist" aria-label="Uploaded FASTA isolates"></div>
+        <div id="jobIsolateDetail" class="page-card"></div>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#/submit">Submit</a>
+          <a href="#/jobs">Jobs</a>
+          <a href="#/graph">Graph</a>
+          <a href="#/help">Help</a>
+          <a href="#/about">About</a>
+          <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://ccb-microbe.cs.uni-saarland.de/plsdb2025/" target="_blank" rel="noopener">PLSDB</a>
+          <a href="https://github.com/iqbal-lab-org/pling" target="_blank" rel="noopener">PLING</a>
+        </nav>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== TAB 3: GRAPH (#/graph) ==================== -->
+  <section id="view-graph" class="tab-view" aria-label="Interactive plasmid relatedness network" hidden>
+    <div id="graphToolbar" class="graph-toolbar">
+      <label>Find <input id="search" list="plasmid-list" placeholder="accession, community, gene, replicon…"></label>
+      <datalist id="plasmid-list"></datalist>
+      <button id="filterToggle" class="btn ghost" type="button" aria-expanded="false"
+        aria-controls="filterBar">Filters<span id="filterBadge" class="badge-cnt" hidden>0</span></button>
+      <button id="commExplorerBtn" class="btn ghost" type="button" title="Browse and rank all PLING communities (c)">Communities</button>
+      <div class="seg-group" role="group" aria-label="Visualization mode">
+        <button id="viewNetworkBtn" class="seg-btn on" type="button">Network</button>
+        <button id="viewScatterBtn" class="seg-btn" type="button" title="AMR vs Mobility 2D risk plot (v)">2D Risk Plot</button>
+      </div>
+      <span id="graphActiveJobPill" class="flt-chip" hidden></span>
+      <div class="hdr-right">
+        <label>Colour by <select id="colorBy"></select></label>
+        <label id="geneWrap" hidden>gene <select id="gene"></select></label>
+        <button id="tourBtn" class="btn ghost sm" type="button" title="Guided clinical surveillance walkthrough">Tour</button>
+      </div>
     </div>
 
-    <div id="asideResizer" role="separator" aria-orientation="vertical" title="Drag to resize inspector (double-click to reset)"></div>
-
-    <aside id="info">
-      <img id="splash" src="logo.png" alt="PlasmidSurfer" onerror="this.remove()">
-      <h2>Dataset overview</h2>
-      <p class="hint">Click a plasmid in the graph (or <b>Shift+Click</b> two plasmids to compare), use Find, or open Filters.</p>
-      <div id="summary"></div>
-    </aside>
-  </main>
-
-  <div id="blastModal" class="modal" hidden>
-    <div class="dialog" role="dialog" aria-labelledby="blastTitle">
-      <button class="x" id="blastClose" aria-label="Close">×</button>
-      <h2 id="blastTitle">Search plasmid sequence via PLSDB</h2>
-      <p class="hint" style="margin:0">Runs <b>Mash</b> or <b>BLASTn</b> against the PLSDB database and lists the best
-        hits. Supports single plasmids, multi-FASTA gene panels, and draft-assembly contigs.</p>
-      <div id="blastDropzone" class="dropzone-wrap">
-        <div class="dropzone-hint">
-          <span>Paste FASTA below, pick a file/preset, or <b>drag &amp; drop a FASTA file</b> here</span>
-          <span class="hint">.fa .fasta .fna .fas .txt</span>
+    <section id="filterBar" aria-label="Multi-facet plasmid filters" hidden>
+      <div class="watchlist-row" id="watchlistBar">
+        <span class="wl-lbl">Watchlists:</span>
+        <button class="wl-btn" type="button" data-preset="carb_conj">Carbapenemase + Conjugative</button>
+        <button class="wl-btn" type="button" data-preset="wave">Potential Wave Watchlist</button>
+        <button class="wl-btn" type="button" data-preset="mcr">Colistin (mcr)</button>
+        <button class="wl-btn" type="button" data-preset="cross_high">Cross-genus High Concern</button>
+      </div>
+      <div class="flt-grid">
+        <label>Verdict
+          <select id="fltVerdict">
+            <option value="">Any</option>
+            <option value="High concern">High concern</option>
+            <option value="Concerning">Concerning</option>
+            <option value="Monitor">Monitor</option>
+            <option value="Low concern">Low concern</option>
+          </select>
+        </label>
+        <label>AMR gene
+          <input id="fltGene" type="text" list="fltGeneList" placeholder="any / blaOXA-48" style="width:134px">
+          <datalist id="fltGeneList"></datalist>
+        </label>
+        <label>Replicon
+          <input id="fltReplicon" type="text" list="fltRepList" placeholder="any / IncFII" style="width:124px">
+          <datalist id="fltRepList"></datalist>
+        </label>
+        <label>Country
+          <select id="fltCountry">
+            <option value="">Any</option>
+          </select>
+        </label>
+        <label>Compartment
+          <select id="fltCompartment">
+            <option value="">Any</option>
+          </select>
+        </label>
+        <label>Community
+          <input id="fltCommunity" type="text" list="fltCommList" placeholder="any / c0 · sub 7129" style="width:140px">
+          <datalist id="fltCommList"></datalist>
+        </label>
+        <label>Mobility
+          <select id="fltMobility">
+            <option value="">Any</option>
+            <option value="conjugative">conjugative</option>
+            <option value="mobilizable">mobilizable</option>
+            <option value="non-mobilizable">non-mobilizable</option>
+          </select>
+        </label>
+        <label>Years
+          <input id="fltYearMin" type="number" placeholder="from" min="1900" max="2100" step="1">
+          <span>–</span>
+          <input id="fltYearMax" type="number" placeholder="to" min="1900" max="2100" step="1">
+        </label>
+        <label>Length (kb)
+          <input id="fltLenMin" type="number" placeholder="min" min="0" step="1">
+          <span>–</span>
+          <input id="fltLenMax" type="number" placeholder="max" min="0" step="1">
+        </label>
+        <label title="Only show plasmids carrying the rare-event potential wave flag"><input id="fltWave" type="checkbox">
+          potential wave</label>
+        <label title="Only show PLING communities seen across 2 or more host genera"><input id="fltCrossGenera" type="checkbox">
+          crosses genera</label>
+        <label title="Exclude PLING hub plasmids"><input id="fltNoHub" type="checkbox"> hide hubs</label>
+        <div class="flt-actions">
+          <span id="fltCount" class="hint"></span>
+          <button id="fltZoom" class="btn ghost sm" type="button">Zoom to matches</button>
+          <button id="fltMap" class="btn ghost sm" type="button">World map</button>
+          <button id="fltExportTsv" class="btn ghost sm" type="button">Export TSV</button>
+          <button id="fltExportCsv" class="btn ghost sm" type="button">Export CSV</button>
+          <button id="fltClear" class="btn ghost sm" type="button">Clear filters</button>
         </div>
-        <textarea id="blastSeq" spellcheck="false"
-          placeholder=">my_plasmid&#10;Paste one or more DNA FASTA records here, drag & drop a file, or choose a preset below"></textarea>
       </div>
-      <div id="blastQcBar" class="qc-bar" hidden></div>
-      <div id="blastHistoryBar" class="hist-bar" hidden></div>
-      <div class="row">
-        <input type="file" id="blastFile" accept=".fa,.fasta,.fna,.fas,.txt,.seq">
-        <span id="blastExampleGroup" hidden style="display:inline-flex;gap:6px;align-items:center">
-          <select id="blastExamplePreset" aria-label="Example sequence preset" title="Select an example sequence">
-            <option value="plasmid">pOXA-48 plasmid (65.5 kb · Mash)</option>
-            <option value="noamr">pOXA-48 backbone, no AMR (59.9 kb · wave demo)</option>
-            <option value="gene">blaOXA-48 gene (798 bp · BLASTn)</option>
-            <option value="multifasta">2 draft contigs (multi-FASTA demo)</option>
-          </select>
-          <button class="btn ghost" id="blastExample" type="button">Load example</button>
-        </span>
-        <label style="color:var(--muted);font-size:13px">Method
-          <select id="blastMethod">
-            <option value="mash_dist" selected>Mash dist (whole plasmid — fast)</option>
-            <option value="mash_screen">Mash screen (containment)</option>
-            <option value="blastn">BLASTn (short sequences / genes)</option>
-          </select>
-        </label>
-        <label id="mashWinnerWrap" hidden style="color:var(--muted);font-size:13px"
-          title="Mash screen -w (winner-takes-all): removes redundant shared hashes across plasmids to deconvolve draft assemblies or mixed reads">
-          <input id="mashWinner" type="checkbox"> Winner-takes-all (-w)
-        </label>
-        <label id="mashIndivWrap" style="color:var(--muted);font-size:13px"
-          title="Mash dist -i: sketch each FASTA record individually instead of pooling multi-FASTA contigs into one sketch">
-          <input id="mashIndiv" type="checkbox"> Per-record (-i)
-        </label>
-        <label style="color:var(--muted);font-size:13px">Max hits
-          <input id="blastMax" type="number" min="1" max="10000" step="1" value="50" list="blastMaxPresets"
-            style="width:74px" title="Enter any positive integer for maximum best hits">
-          <datalist id="blastMaxPresets">
-            <option value="10"></option>
-            <option value="25"></option>
-            <option value="50"></option>
-            <option value="100"></option>
-            <option value="250"></option>
-            <option value="500"></option>
-            <option value="1000"></option>
-          </datalist>
-        </label>
-        <label style="color:var(--muted);font-size:13px">Min identity
-          <input id="blastMinId" type="number" min="0" max="100" step="0.5" value="0" style="width:64px"> %</label>
-        <label style="color:var(--muted);font-size:13px">Min query cover
-          <input id="blastMinCov" type="number" min="0" max="100" step="1" value="0" style="width:64px"> %</label>
-        <label style="color:var(--muted);font-size:13px"
-          title="Hub plasmids are linked to many PLING communities and can crowd out the family your query belongs to">
-          <input id="blastNoHub" type="checkbox"> Hide hub plasmids</label>
-        <label style="color:var(--muted);font-size:13px"
-          title="Filter out PLSDB hits that are not present in the PlasmidSurfer database">
-          <input id="blastInDbOnly" type="checkbox"> Exclude hits not in DB</label>
-        <span style="flex:1"></span>
-        <button class="btn" id="blastRun" type="button">Run PLSDB search</button>
+    </section>
+
+    <main id="mainGrid">
+      <div id="graph">
+        <div id="canvasTools" aria-label="Canvas controls">
+          <button id="graphZoomIn" class="icon-btn" type="button" title="Zoom in (+)">+</button>
+          <button id="graphZoomOut" class="icon-btn" type="button" title="Zoom out (-)">−</button>
+          <button id="resetView" class="icon-btn" type="button" title="Zoom out to fit the full plasmid map (r)">Reset view</button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button id="dcjPopoverBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="canvasDisplayPopover"
+            title="Adjust DCJ edge threshold, node labels, and cross-community links">Edges: DCJ ≤ <b id="dcjChipVal">4</b> ▾</button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button id="exportGraphPng" class="icon-btn" type="button" title="Export current view as PNG">PNG</button>
+          <button id="exportGraphSvg" class="icon-btn" type="button" title="Export current view as SVG">SVG</button>
+          <button id="asideToggle" class="icon-btn" type="button" aria-expanded="true" title="Collapse or expand inspector sidebar">⇥</button>
+        </div>
+
+        <div id="canvasDisplayPopover" hidden>
+          <label>Max DCJ distance <input id="dcj" type="range" min="0" max="10" step="1" value="4"> <b id="dcjVal">4</b></label>
+          <label><input id="labels" type="checkbox"> all labels</label>
+          <label><input id="crossEdges" type="checkbox"> links between communities</label>
+        </div>
+
+        <div id="scatterWrap" hidden>
+          <div id="scatterToolbar">
+            <label>X axis
+              <select id="scatterX">
+                <option value="mobility_score" selected>Mobility score</option>
+                <option value="amr_score">AMR score</option>
+                <option value="spread_score">Spread score</option>
+                <option value="overall_score">Overall score</option>
+                <option value="community_gap">Community gap</option>
+                <option value="__year">Collection year</option>
+                <option value="length_log">Length (log10 bp)</option>
+              </select>
+            </label>
+            <label>Y axis
+              <select id="scatterY">
+                <option value="amr_score" selected>AMR score</option>
+                <option value="mobility_score">Mobility score</option>
+                <option value="spread_score">Spread score</option>
+                <option value="overall_score">Overall score</option>
+                <option value="community_gap">Community gap</option>
+                <option value="__year">Collection year</option>
+                <option value="length_log">Length (log10 bp)</option>
+              </select>
+            </label>
+            <label title="Spread overlapping percentile points slightly"><input id="scatterJitter" type="checkbox" checked> jitter ties</label>
+            <span class="hint">Click a dot to inspect · Shift+Click to compare</span>
+          </div>
+          <canvas id="scatterCanvas"></canvas>
+        </div>
+
+        <div id="hoverCard" hidden></div>
+        <div id="legend"></div>
       </div>
-      <div id="blastStatus" class="hint"></div>
-      <div id="blastResults"></div>
+
+      <div id="asideResizer" role="separator" aria-orientation="vertical" title="Drag to resize inspector (double-click to reset)"></div>
+
+      <aside id="info">
+        <img id="splash" src="logo.png" alt="PlasmidSurfer" onerror="this.remove()">
+        <h2>Dataset overview</h2>
+        <p class="hint">Click a plasmid in the graph (or <b>Shift+Click</b> two plasmids to compare), use Find, or open Filters.</p>
+        <div id="summary"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ==================== TAB 4: HELP (#/help) ==================== -->
+  <section id="view-help" class="tab-view content-view" aria-label="Help, methods, and keyboard shortcuts" hidden>
+    <div class="page-container">
+      <div class="page-card">
+        <div class="submit-top-row" style="margin-bottom:6px">
+          <div>
+            <h2>Help, Methods &amp; Surveillance Guide</h2>
+            <p class="hint" style="margin:0">PlasmidSurfer uses a transparent, rule-based triage rubric across 10,114 <i class="sp">Klebsiella pneumoniae</i> plasmids from PLSDB clustered by PLING.</p>
+          </div>
+          <button class="btn" id="helpStartTourBtn" type="button">Start Guided Tour →</button>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="wf-card">
+            <h3><span class="wf-step">1</span>Submit</h3>
+            <p class="hint" style="margin:0">Upload one or multiple FASTA files (or paste sequences) in the <a href="#/submit">Submit</a> tab. Live QC checks record count, length, GC%, and suggests Mash vs. BLASTn.</p>
+          </div>
+          <div class="wf-card">
+            <h3><span class="wf-step">2</span>Jobs</h3>
+            <p class="hint" style="margin:0">All isolates from one submission are grouped into a single persistent batch job in <a href="#/jobs">Jobs</a>. Switch between uploaded FASTAs with the Isolate Switcher, filter hits, and export TSVs.</p>
+          </div>
+          <div class="wf-card">
+            <h3><span class="wf-step">3</span>Graph</h3>
+            <p class="hint" style="margin:0">Jump into the <a href="#/graph">Graph</a> to inspect matched PLING lineages, community epidemiology maps, host-species timelines, 2D risk plots, and side-by-side comparisons.</p>
+          </div>
+          <div class="wf-card">
+            <h3><span class="wf-step">4</span>On-demand PLING</h3>
+            <p class="hint" style="margin:0">Whole-plasmid Mash jobs can optionally compare query FASTAs against top Mash hits via pairwise DCJ-Indel structural rearrangement analysis (inversions, translocations, and indels).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <h3>Mash vs. BLASTn — Choosing the Right Search Method</h3>
+        <table class="help-tbl">
+          <thead>
+            <tr><th>Method</th><th>Best for</th><th>Input limits &amp; options</th><th>Primary output</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Mash dist</b></td>
+              <td>Complete or near-complete plasmid sequences (&gt; 5 kb)</td>
+              <td>Whole plasmids or contigs; toggle <span class="mono">Per-record (-i)</span> to sketch each FASTA record separately instead of pooling.</td>
+              <td>Mash distance, estimated nucleotide identity, shared hashes, P-value</td>
+            </tr>
+            <tr>
+              <td><b>Mash screen</b></td>
+              <td>Draft assemblies, multi-contig bins, or mixed plasmids</td>
+              <td>Containment search; toggle <span class="mono">Winner-takes-all (-w)</span> to deconvolve redundant shared hashes across plasmids.</td>
+              <td>Containment identity, shared hashes, P-value</td>
+            </tr>
+            <tr>
+              <td><b>BLASTn</b></td>
+              <td>Short AMR genes, replicon markers, or fragments</td>
+              <td>Up to <b>10 records</b> per submission; each record must be <b>100–5,000 bp</b>.</td>
+              <td>% identity, % query cover, E-value, bit score</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-card">
+        <h3>Rule-Based Risk Verdict &amp; Potential Wave Rubric</h3>
+        <p class="hint" style="margin:0 0 10px">Every score is computed on a 0–1 scale, converted to a <b>percentile (0–100)</b> across all 10,114 <i class="sp">K. pneumoniae</i> plasmids in the set, and combined linearly with zero black-box ML:</p>
+        <p class="mono" style="margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--panel-alt);border:1px solid var(--border);font-size:12.5px">overall = 0.45 × AMR + 0.35 × Mobility + 0.20 × Spread &nbsp;&nbsp;(0–100; missing axes re-normalized)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 15 if the "potential wave" flag fires (capped at 100)</p>
+
+        <div class="methods-grid">
+          <div class="methods-card">
+            <h3>Verdict Bands</h3>
+            <table>
+              <tr><th>Verdict band</th><td>Overall range</td><td>Set count</td></tr>
+              <tr><td><span class="v-pill v-low"><span class="v-dot"></span>Low concern</span></td><td class="mono">&lt; 30</td><td class="mono">2,009</td></tr>
+              <tr><td><span class="v-pill v-mod"><span class="v-dot"></span>Monitor</span></td><td class="mono">30 – 54.9</td><td class="mono">3,831</td></tr>
+              <tr><td><span class="v-pill v-high"><span class="v-dot"></span>Concerning</span></td><td class="mono">55 – 74.9</td><td class="mono">2,683</td></tr>
+              <tr><td><span class="v-pill v-severe"><span class="v-dot"></span>High concern</span></td><td class="mono">≥ 75</td><td class="mono">1,591</td></tr>
+            </table>
+          </div>
+
+          <div class="methods-card">
+            <h3>Axis 1 — AMR Cargo (weight 0.45)</h3>
+            <p class="hint" style="margin:0 0 6px">AMRFinderPlus AMR hits only (stress/virulence ignored); worst tier decides:</p>
+            <table>
+              <tr><td>2+ distinct carbapenemases</td><td class="mono">1.00</td></tr>
+              <tr><td>Metallo-carbapenemase (NDM, IMP, VIM)</td><td class="mono">0.95</td></tr>
+              <tr><td>Serine carbapenemase (KPC, OXA-48-like, GES/IMI)</td><td class="mono">0.90</td></tr>
+              <tr><td>Colistin (<i class="sp">mcr</i>)</td><td class="mono">0.85</td></tr>
+              <tr><td>ESBL (CTX-M, ESBL SHV/TEM, PER, VEB)</td><td class="mono">0.70</td></tr>
+              <tr><td>Plasmid-borne AmpC (CMY, DHA, FOX, ACC)</td><td class="mono">0.60</td></tr>
+              <tr><td>Quinolone (<i class="sp">qnr</i>, <i class="sp">aac(6')-Ib-cr</i>, <i class="sp">oqxAB</i>)</td><td class="mono">0.45</td></tr>
+              <tr><td>Other beta-lactam (TEM-1, SHV-1/-11, OXA-1/-10)</td><td class="mono">0.30</td></tr>
+              <tr><td>Any other AMR gene / None detected</td><td class="mono">0.15 / 0.00</td></tr>
+            </table>
+          </div>
+
+          <div class="methods-card">
+            <h3>Axis 2 — Mobility (weight 0.35) &amp; Axis 3 — Spread (weight 0.20)</h3>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
+              <li><b>Mobility (MOB-suite):</b> Conjugative <span class="mono">0.90</span>, Mobilisable <span class="mono">0.60</span>, Indeterminate/missing <span class="mono">0.35</span>, Non-mobilisable <span class="mono">0.10</span>; plus <span class="mono">+0.04</span> relaxase, <span class="mono">+0.03</span> MPF, <span class="mono">+0.03</span> oriT (capped at <span class="mono">1.00</span>).</li>
+              <li><b>Spread (lineage rank + hub):</b> <span class="mono">0.80 × lineage_value + 0.20 × hub_flag</span>, where <span class="mono">lineage_value</span> combines rank-transformed countries (<span class="mono">0.35</span>), One-Health compartments (<span class="mono">0.35</span>), and subcommunity size (<span class="mono">0.30</span>) across the <i class="sp">K. pneumoniae</i> set.</li>
+              <li><b>Community Epidemiology panel:</b> counts <i>all</i> members of the PLING community across all bacterial genera in PLSDB (not only <i class="sp">K. pneumoniae</i>).</li>
+            </ul>
+          </div>
+
+          <div class="methods-card">
+            <h3>Potential Wave Flag (+15 bonus)</h3>
+            <p class="hint" style="margin:0 0 6px">Computed <b>leave-one-out</b> over lineage-mates; fires on <b>164 plasmids (1.6%)</b> when all 4 rules hold:</p>
+            <ol style="margin:0;padding-left:18px;display:grid;gap:4px">
+              <li>A lineage-mate carries a carbapenemase-grade gene (worst neighbour AMR ≥ <span class="mono">0.95</span>).</li>
+              <li>This plasmid currently lacks high-grade AMR (own AMR &lt; <span class="mono">0.50</span>).</li>
+              <li>This plasmid is mobile (mobility &gt; <span class="mono">0.60</span>).</li>
+              <li>At least <span class="mono">20%</span> of the lineage carries high-grade resistance (AMR ≥ <span class="mono">0.70</span>).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <h3>PLING Structural Rearrangements &amp; Hub Plasmids</h3>
+        <div class="methods-grid">
+          <div class="methods-card">
+            <h3>DCJ-Indel Distance &amp; Lineages</h3>
+            <p style="margin:0"><b>PLING</b> measures plasmid relatedness using <b>Double Cut and Join with Indels (DCJ-Indel)</b> rather than single-nucleotide similarity alone. A low DCJ distance means two plasmids share conserved synteny blocks separated by few inversions, translocations, or mobile-element insertions/deletions. PLING subcommunities (e.g. <span class="mono">c0 · sub 7129</span>) act as cohesive plasmid backbone lineages.</p>
+          </div>
+          <div class="methods-card">
+            <h3>Why Hide Hub Plasmids?</h3>
+            <p style="margin:0">The dataset includes <b>1,149 PLING hub plasmids</b> (of 1,151 processed; two under 1 kb were dropped) that bridge multiple unrelated plasmid communities—often cointegrates or broad mosaic vectors. Because hubs connect many clusters, they can crowd out your query's specific plasmid family in search results; enable <b>Hide hub plasmids</b> to focus on true family relatives.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="methods-grid" style="margin-top:0">
+          <div class="methods-card">
+            <h3>Caveats &amp; Limitations</h3>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
+              <li><b>Sampling bias:</b> PLSDB reflects sequenced isolates, with high-income countries and clinical settings over-represented.</li>
+              <li><b>Record dates:</b> "Year" is the NCBI sequence record creation date (<span class="mono">NUCCORE_CreateDate</span>), which can lag true isolation.</li>
+              <li><b>Genotype only:</b> Gene presence does not guarantee phenotypic expression; verdicts are a triage aid, not a clinical prediction.</li>
+              <li><b>Transparent weights:</b> All rubric weights are explicit judgments documented in <span class="mono">docs/methods.md</span> so teams can inspect or challenge them.</li>
+            </ul>
+          </div>
+          <div class="methods-card">
+            <h3>Keyboard Shortcuts</h3>
+            <table>
+              <tr><th><span class="kbd">b</span></th><td>Go to Submit tab</td></tr>
+              <tr><th><span class="kbd">?</span></th><td>Go to Help tab</td></tr>
+              <tr><th><span class="kbd">d</span></th><td>Toggle Light / Dark theme</td></tr>
+              <tr><th><span class="kbd">/</span></th><td>Focus Find bar (in Graph tab)</td></tr>
+              <tr><th><span class="kbd">f</span></th><td>Toggle multi-facet Filters bar (in Graph tab)</td></tr>
+              <tr><th><span class="kbd">r</span></th><td>Reset graph / risk plot view (in Graph tab)</td></tr>
+              <tr><th><span class="kbd">c</span></th><td>Open Community Explorer (in Graph tab)</td></tr>
+              <tr><th><span class="kbd">v</span></th><td>Switch Network / 2D Risk Plot (in Graph tab)</td></tr>
+              <tr><th><span class="kbd">Shift+Click</span></th><td>Compare two plasmids side-by-side</td></tr>
+              <tr><th><span class="kbd">Esc</span></th><td>Close active modal, popover, or tour</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#/submit">Submit</a>
+          <a href="#/jobs">Jobs</a>
+          <a href="#/graph">Graph</a>
+          <a href="#/help">Help</a>
+          <a href="#/about">About</a>
+          <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://ccb-microbe.cs.uni-saarland.de/plsdb2025/" target="_blank" rel="noopener">PLSDB</a>
+          <a href="https://github.com/iqbal-lab-org/pling" target="_blank" rel="noopener">PLING</a>
+        </nav>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== TAB 5: ABOUT (#/about) ==================== -->
+  <section id="view-about" class="tab-view content-view" aria-label="About PlasmidSurfer, team, and license" hidden>
+    <div class="page-container">
+      <div class="page-card">
+        <div class="winner-banner">🏆 Winner — SPREAD Plasmid Hackathon 2026 (Copenhagen, 06-Nov-2026)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center">
+          <img src="logo.png" alt="PlasmidSurfer" style="max-width:240px;height:auto" onerror="this.remove()">
+          <div style="flex:1 1 320px">
+            <h2 style="margin-bottom:4px">Find a plasmid's relatives, see where they have been, and judge how worried to be.</h2>
+            <p class="hint" style="margin:0">PlasmidSurfer is an interactive epidemiological surveillance map of <b>10,114 <i class="sp">Klebsiella pneumoniae</i> plasmids from PLSDB</b> clustered by <b>PLING</b>, built for hospital infection-control and public-health surveillance teams.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <h3>Team</h3>
+        <table class="team-tbl">
+          <thead>
+            <tr><th>Name</th><th>GitHub</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Manuel Ares-Arroyo</td><td><a href="https://github.com/ares-arroyo" target="_blank" rel="noopener" class="mono">@ares-arroyo</a></td></tr>
+            <tr><td>Riccardo Bollini</td><td><a href="https://github.com/riccabolla" target="_blank" rel="noopener" class="mono">@riccabolla</a></td></tr>
+            <tr><td>Riccardo Polani</td><td><a href="https://github.com/riccardopolani-max" target="_blank" rel="noopener" class="mono">@riccardopolani-max</a></td></tr>
+            <tr><td>Anurag Kumar Bari</td><td><a href="https://github.com/AnuragKumarBari" target="_blank" rel="noopener" class="mono">@AnuragKumarBari</a></td></tr>
+            <tr><td>Laura Monge-Olivares</td><td><a href="https://github.com/lauramonge9" target="_blank" rel="noopener" class="mono">@lauramonge9</a></td></tr>
+            <tr><td>Angel Molina Guillen</td><td><a href="https://github.com/anmogu" target="_blank" rel="noopener" class="mono">@anmogu</a></td></tr>
+            <tr><td>Miriam Russell</td><td><a href="https://github.com/miriam-russell" target="_blank" rel="noopener" class="mono">@miriam-russell</a></td></tr>
+            <tr><td>Christian Owusu-Nyantaki</td><td><a href="https://github.com/Reiychris" target="_blank" rel="noopener" class="mono">@Reiychris</a></td></tr>
+            <tr><td>George Kitundu</td><td><a href="https://github.com/EorgeKit" target="_blank" rel="noopener" class="mono">@EorgeKit</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-card">
+        <h3>Data Sources, Tools &amp; Acknowledgments</h3>
+        <div class="methods-grid">
+          <div class="methods-card">
+            <h3>Databases &amp; Clustering</h3>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
+              <li><b><a href="https://ccb-microbe.cs.uni-saarland.de/plsdb2025/" target="_blank" rel="noopener">PLSDB</a>:</b> Plasmid sequences, metadata (host taxonomy, country, dates, One-Health compartment), and live Mash/BLASTn sequence search API.</li>
+              <li><b><a href="https://github.com/iqbal-lab-org/pling" target="_blank" rel="noopener">PLING</a>:</b> Double-Cut-and-Join (DCJ-Indel) relatedness distances, plasmid communities, and hub plasmid classification.</li>
+            </ul>
+          </div>
+          <div class="methods-card">
+            <h3>Annotation &amp; Visualization</h3>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
+              <li><b>MOB-suite:</b> Replicon typing, relaxase, MPF, oriT, and predicted plasmid mobility.</li>
+              <li><b>AMRFinderPlus / Kleborate:</b> Acquired antimicrobial resistance genes and resistance tier classification.</li>
+              <li><b>Sigma.js, Graphology &amp; Natural Earth:</b> WebGL network rendering and public-domain world map geometry (<span class="mono">world-atlas</span>).</li>
+            </ul>
+          </div>
+          <div class="methods-card">
+            <h3>Citation, Source &amp; Issues</h3>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:5px">
+              <li><b>Organizers:</b> <a href="https://en.ssi.dk/surveillance-and-preparedness/international-coorporation/spread" target="_blank" rel="noopener">SPREAD Hackathon organizers (Statens Serum Institut)</a>.</li>
+              <li><b>Repository:</b> <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer" target="_blank" rel="noopener">github.com/SPREAD-Hackathon/PlasmidSurfer</a></li>
+              <li><b>Report an issue:</b> <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+              <li><b>Citation:</b> SPREAD Hackathon 2026 PlasmidSurfer team (preprint/citation forthcoming; cite the GitHub repository in the interim).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <h3>License (MIT)</h3>
+        <pre class="license-box">MIT License
+
+Copyright (c) 2026 SPREAD-Hackathon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><b>PlasmidSurfer</b> · Interactive PLING surveillance across 10,114 <i class="sp">K. pneumoniae</i> plasmids · SPREAD Hackathon 2026 Winner</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#/submit">Submit</a>
+          <a href="#/jobs">Jobs</a>
+          <a href="#/graph">Graph</a>
+          <a href="#/help">Help</a>
+          <a href="#/about">About</a>
+          <a href="https://github.com/SPREAD-Hackathon/PlasmidSurfer" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://ccb-microbe.cs.uni-saarland.de/plsdb2025/" target="_blank" rel="noopener">PLSDB</a>
+          <a href="https://github.com/iqbal-lab-org/pling" target="_blank" rel="noopener">PLING</a>
+        </nav>
+      </div>
+    </footer>
+  </section>
 
   <div id="mapModal" class="modal" hidden>
     <div class="dialog" role="dialog" aria-labelledby="mapTitle">
@@ -2086,61 +2994,6 @@
     </div>
   </div>
 
-  <div id="methodsModal" class="modal" hidden>
-    <div class="dialog" role="dialog" aria-labelledby="methodsTitle">
-      <button class="x" id="methodsClose" aria-label="Close">×</button>
-      <div class="tl-head">
-        <h2 id="methodsTitle">Methods, Caveats &amp; Shortcuts</h2>
-        <button class="btn sm" id="methodsStartTour" type="button" style="margin-right:24px">Start clinical walkthrough</button>
-      </div>
-      <p class="hint" style="margin:0">PlasmidSurfer uses a transparent, rule-based triage rubric across 10,114 <i class="sp">Klebsiella pneumoniae</i> plasmids from PLSDB clustered by PLING.</p>
-      <div class="methods-grid">
-        <div class="methods-card">
-          <h3>Rule-Based Triage Verdict</h3>
-          <p style="margin:0 0 6px">Each axis is scored 0–1 and converted to a population percentile (0–100):</p>
-          <p class="mono" style="margin:0 0 8px;font-size:12px">overall = 0.45×AMR + 0.35×Mobility + 0.20×Spread<br>+15 if potential wave fires (capped at 100)</p>
-          <table>
-            <tr><th>Verdict band</th><td>Score range</td></tr>
-            <tr><td><span class="v-pill v-low"><span class="v-dot"></span>Low concern</span></td><td>&lt; 30</td></tr>
-            <tr><td><span class="v-pill v-mod"><span class="v-dot"></span>Monitor</span></td><td>30 – 54.9</td></tr>
-            <tr><td><span class="v-pill v-high"><span class="v-dot"></span>Concerning</span></td><td>55 – 74.9</td></tr>
-            <tr><td><span class="v-pill v-severe"><span class="v-dot"></span>High concern</span></td><td>≥ 75</td></tr>
-          </table>
-        </div>
-        <div class="methods-card">
-          <h3>Axes &amp; Potential Wave Flag</h3>
-          <ul style="margin:0;padding-left:18px;display:grid;gap:4px">
-            <li><b>AMR cargo:</b> AMRFinderPlus worst tier (2+ carbapenemases 1.00, metallo 0.95, serine 0.90, <i class="sp">mcr</i> 0.85, ESBL 0.70, AmpC 0.60, quinolone 0.45).</li>
-            <li><b>Mobility:</b> MOB-suite base (conjugative 0.90, mobilizable 0.60, indeterminate 0.35, non-mobilizable 0.10) + relaxase/MPF/oriT bonuses.</li>
-            <li><b>Spread:</b> 80% lineage rank (countries, One-Health compartments, size) + 20% PLING hub status.</li>
-            <li><b>Potential wave (leave-one-out):</b> fires only when (1) a lineage-mate has AMR ≥ 0.95, (2) this plasmid has AMR &lt; 0.50, (3) mobility &gt; 0.60, and (4) ≥ 20% of lineage carries AMR ≥ 0.70.</li>
-          </ul>
-        </div>
-        <div class="methods-card">
-          <h3>Caveats &amp; Limitations</h3>
-          <ul style="margin:0;padding-left:18px;display:grid;gap:4px">
-            <li><b>Sampling bias:</b> PLSDB over-represents clinical isolates from high-income settings; spread reflects sequencing intensity as well as circulation.</li>
-            <li><b>Record dates:</b> "Year" is the NCBI sequence creation date (<span class="mono">NUCCORE_CreateDate</span>), which can lag true isolation.</li>
-            <li><b>Genotype only:</b> Gene presence does not guarantee phenotypic expression; verdicts are a triage aid, not a clinical prediction.</li>
-          </ul>
-        </div>
-        <div class="methods-card">
-          <h3>Keyboard Shortcuts</h3>
-          <table>
-            <tr><th><span class="kbd">/</span></th><td>Focus Find bar</td></tr>
-            <tr><th><span class="kbd">f</span></th><td>Toggle multi-facet Filters bar</td></tr>
-            <tr><th><span class="kbd">r</span></th><td>Reset graph view</td></tr>
-            <tr><th><span class="kbd">b</span></th><td>Open PLSDB sequence search</td></tr>
-            <tr><th><span class="kbd">c</span></th><td>Open Community Explorer</td></tr>
-            <tr><th><span class="kbd">v</span></th><td>Switch Network / 2D Risk Plot</td></tr>
-            <tr><th><span class="kbd">d</span></th><td>Toggle Light / Dark theme</td></tr>
-            <tr><th><span class="kbd">Shift+Click</span></th><td>Compare two plasmids side-by-side</td></tr>
-            <tr><th><span class="kbd">?</span> / <span class="kbd">Esc</span></th><td>Open help / close active overlay</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <div id="tourCard" role="region" aria-label="Guided walkthrough" hidden>
     <div class="tour-top">
@@ -3065,10 +3918,13 @@
         const btn = $("filterToggle");
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.classList.toggle("ghost", !open && activeFilterCount === 0);
-        requestAnimationFrame(() => {
-          renderer && renderer.refresh();
-          if (viewMode === "scatter") drawScatter();
-        });
+        if (currentTab === "graph") {
+          requestAnimationFrame(() => {
+            if (typeof renderer.resize === "function") renderer.resize(true);
+            renderer && renderer.refresh({ skipIndexation: false });
+            if (viewMode === "scatter") drawScatter();
+          });
+        }
       }
 
       function filterGraphToCountry(c) {
@@ -3080,6 +3936,8 @@
         }
         selected = null;
         hits = new Map();
+        activeGraphJobMeta = null;
+        updateGraphActiveJobPill();
         groupSel = null;
         setFocus();
         recolour();
@@ -3090,7 +3948,9 @@
           selEl.value = canon;
         }
         setFilterBarOpen(true);
-        applyFilters(true);
+        const runFilter = () => applyFilters(true);
+        if (currentTab !== "graph") navigateTo("#/graph", { pendingGraphAction: runFilter });
+        else runFilter();
       }
 
       // ---------- renderer ----------
@@ -3103,6 +3963,12 @@
       let highlightHitComms = false;
       let hitCommunities = new Set();
       let viewMode = "network";
+      let currentTab = "submit";
+      let currentRouteJobId = null;
+      let activeIsolateIndex = 0;
+      let graphEverFitted = false;
+      let pendingGraphAction = null;
+      let activeGraphJobMeta = null;
 
       function recomputeHitCommunities() {
         hitCommunities = new Set();
@@ -3127,6 +3993,7 @@
       }
 
       const renderer = new Sigma(graph, $("graph"), {
+        allowInvalidContainer: true,
         renderEdgeLabels: true,
         labelRenderedSizeThreshold: 10000,
         labelColor: { color: themeColors.text },
@@ -3207,9 +4074,11 @@
       recomputeFilters();
 
       function fitGraph(pad = 1.12) {
+        if ($("view-graph").hidden) return false;
+        if (typeof renderer.resize === "function") renderer.resize(true);
         const cam = renderer.getCamera();
         const dims = renderer.getDimensions();
-        if (!dims.width || !dims.height) return;
+        if (!dims.width || !dims.height || dims.width < 10 || dims.height < 10) return false;
         cam.setState({ x: 0.5, y: 0.5, ratio: 1, angle: 0 });
         renderer.refresh({ skipIndexation: false });
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, rMax = 0;
@@ -3222,9 +4091,11 @@
         });
         x0 -= rMax; x1 += rMax; y0 -= rMax; y1 += rMax;
         const k = Math.max((x1 - x0) / dims.width, (y1 - y0) / dims.height) * pad;
-        if (!Number.isFinite(k) || k <= 0) return;
+        if (!Number.isFinite(k) || k <= 0) return false;
         cam.setState({ x: 0.5, y: 0.5, ratio: cam.ratio * k });
         renderer.refresh({ skipIndexation: false });
+        graphEverFitted = true;
+        return true;
       }
 
       $("resetView").onclick = () => {
@@ -3244,6 +4115,7 @@
       window.addEventListener("resize", () => {
         clearTimeout(fitTimer);
         fitTimer = setTimeout(() => {
+          if (currentTab !== "graph") return;
           if (viewMode === "network") fitGraph();
           else drawScatter();
         }, 200);
@@ -3272,10 +4144,13 @@
         const btn = $("asideToggle");
         btn.textContent = collapsed ? "⇤" : "⇥";
         btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-        requestAnimationFrame(() => {
-          renderer && renderer.refresh();
-          if (viewMode === "scatter") drawScatter();
-        });
+        if (currentTab === "graph") {
+          requestAnimationFrame(() => {
+            if (typeof renderer.resize === "function") renderer.resize(true);
+            renderer && renderer.refresh({ skipIndexation: false });
+            if (viewMode === "scatter") drawScatter();
+          });
+        }
       }
       $("asideToggle").onclick = () => setAsideCollapsed(!$("mainGrid").classList.contains("aside-collapsed"));
 
@@ -3293,8 +4168,11 @@
           const rect = mainEl.getBoundingClientRect();
           const w = Math.max(290, Math.min(580, rect.right - e.clientX));
           mainEl.style.setProperty("--aside-w", Math.round(w) + "px");
-          renderer && renderer.refresh();
-          if (viewMode === "scatter") drawScatter();
+          if (currentTab === "graph") {
+            if (typeof renderer.resize === "function") renderer.resize(true);
+            renderer && renderer.refresh({ skipIndexation: false });
+            if (viewMode === "scatter") drawScatter();
+          }
         });
         window.addEventListener("pointerup", () => {
           if (!dragging) return;
@@ -3303,8 +4181,11 @@
         });
         resizer.addEventListener("dblclick", () => {
           mainEl.style.setProperty("--aside-w", "360px");
-          renderer && renderer.refresh();
-          if (viewMode === "scatter") drawScatter();
+          if (currentTab === "graph") {
+            if (typeof renderer.resize === "function") renderer.resize(true);
+            renderer && renderer.refresh({ skipIndexation: false });
+            if (viewMode === "scatter") drawScatter();
+          }
         });
       })();
 
@@ -4129,65 +5010,198 @@
         };
       }
 
-      // ---------- Search Session History ----------
+      // ---------- Multi-File Upload Queue & Persistent Batch Jobs Store ----------
       const HISTORY_KEY = "psurfer_search_history_v1";
-      let searchHistory = [];
+      const JOBS_KEY = "psurfer_jobs_v1";
+      const MAX_SAVED_JOBS = 25;
+      const MAX_CONCURRENT_ISOLATES = 2;
 
-      function loadSearchHistory() {
+      let uploadQueue = [];
+      let uploadUidSeq = 1;
+      let jobsStore = [];
+      const inMemoryFastaByIsolateId = new Map();
+      const activePollTokens = new Map();
+
+      function fmtRelTime(ts) {
+        if (!ts) return "—";
+        const d = new Date(ts);
+        if (Number.isNaN(d.getTime())) return "—";
+        return d.toLocaleString(undefined, {
+          year: "numeric", month: "short", day: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        });
+      }
+
+      function methodLabel(m) {
+        if (m === "mash_dist") return "Mash dist";
+        if (m === "mash_screen") return "Mash screen";
+        if (m === "blastn") return "BLASTn";
+        return m || "auto";
+      }
+
+      function updateNavJobsBadge() {
+        const badge = $("navJobsBadge");
+        if (!badge) return;
+        const running = jobsStore.filter(j => j.status === "running").length;
+        if (!jobsStore.length) {
+          badge.hidden = true;
+          badge.textContent = "0";
+          return;
+        }
+        badge.hidden = false;
+        badge.textContent = running > 0 ? `${running}↻` : String(jobsStore.length);
+        badge.title = running > 0 ? `${running} running, ${jobsStore.length} total saved jobs` : `${jobsStore.length} saved jobs`;
+      }
+
+      function serializeJobsForStorage(list) {
+        return list.slice(0, MAX_SAVED_JOBS).map((job, idx) => ({
+          id: job.id,
+          label: job.label,
+          createdAt: job.createdAt,
+          updatedAt: job.updatedAt,
+          method: job.method,
+          params: job.params,
+          status: job.status,
+          isolates: (job.isolates || []).map(iso => {
+            const fasta = iso.queryFasta || inMemoryFastaByIsolateId.get(iso.id) || "";
+            if (fasta) inMemoryFastaByIsolateId.set(iso.id, fasta);
+            const keepFasta = idx < 8 && fasta.length <= 220000;
+            let compactRes = null;
+            if (iso.result) {
+              compactRes = Object.assign({}, iso.result, {
+                all_hits: (iso.result.all_hits || []).slice(0, 400),
+                hits: (iso.result.hits || []).slice(0, 100)
+              });
+            }
+            return {
+              id: iso.id,
+              name: iso.name,
+              filename: iso.filename,
+              queryLength: iso.queryLength,
+              recordCount: iso.recordCount,
+              queryFasta: keepFasta ? fasta : "",
+              plsdbJobId: iso.plsdbJobId || "",
+              status: iso.status,
+              error: iso.error || "",
+              startedAt: iso.startedAt || null,
+              finishedAt: iso.finishedAt || null,
+              top5MashHits: iso.top5MashHits || [],
+              result: compactRes
+            };
+          })
+        }));
+      }
+
+      function saveJobsToStorage() {
+        updateNavJobsBadge();
         try {
-          const raw = sessionStorage.getItem(HISTORY_KEY) || localStorage.getItem(HISTORY_KEY);
+          const payload = serializeJobsForStorage(jobsStore);
+          localStorage.setItem(JOBS_KEY, JSON.stringify(payload));
+        } catch (_) {
+          // Quota fallback: strip queryFasta and trim older hit lists
+          try {
+            const slim = jobsStore.slice(0, 12).map(job => Object.assign({}, job, {
+              isolates: (job.isolates || []).map(iso => Object.assign({}, iso, {
+                queryFasta: "",
+                result: iso.result ? Object.assign({}, iso.result, {
+                  all_hits: (iso.result.all_hits || []).slice(0, 100),
+                  hits: (iso.result.hits || []).slice(0, 50)
+                }) : null
+              }))
+            }));
+            localStorage.setItem(JOBS_KEY, JSON.stringify(slim));
+          } catch (_) { }
+        }
+      }
+
+      function recomputeJobStatus(job) {
+        const isos = job.isolates || [];
+        if (!isos.length) { job.status = "failed"; return; }
+        const hasRunning = isos.some(i => i.status === "queued" || i.status === "submitting" || i.status === "running");
+        const finCnt = isos.filter(i => i.status === "finished").length;
+        const failCnt = isos.filter(i => i.status === "failed").length;
+        if (hasRunning) job.status = "running";
+        else if (finCnt === isos.length) job.status = "finished";
+        else if (finCnt > 0 && failCnt > 0) job.status = "partial";
+        else job.status = "failed";
+        job.updatedAt = Date.now();
+      }
+
+      function loadJobsFromStorage() {
+        jobsStore = [];
+        try {
+          const raw = localStorage.getItem(JOBS_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) searchHistory = parsed;
+            if (Array.isArray(parsed)) jobsStore = parsed;
+          } else {
+            // One-time migration from legacy psurfer_search_history_v1
+            const legacyRaw = localStorage.getItem(HISTORY_KEY) || sessionStorage.getItem(HISTORY_KEY);
+            if (legacyRaw) {
+              const legacy = JSON.parse(legacyRaw);
+              if (Array.isArray(legacy) && legacy.length) {
+                jobsStore = legacy.map((h, i) => ({
+                  id: "migrated-" + (h.id || i),
+                  label: h.label || "Migrated search",
+                  createdAt: Number(h.id) || Date.now(),
+                  updatedAt: Number(h.id) || Date.now(),
+                  method: (h.res && h.res.method) || "mash_dist",
+                  params: {
+                    maxHits: (h.res && h.res.max_hits) || 50,
+                    minId: (h.res && h.res.min_identity) || 0,
+                    minCov: (h.res && h.res.min_coverage) || 0,
+                    noHub: false,
+                    inDbOnly: false
+                  },
+                  status: "finished",
+                  isolates: [{
+                    id: "iso-" + (h.id || i) + "-0",
+                    name: h.label || "query",
+                    filename: (h.label || "query").split(" ")[0] + ".fasta",
+                    queryLength: (h.res && h.res.query_length) || 0,
+                    recordCount: (h.res && h.res.record_count) || 1,
+                    queryFasta: "",
+                    plsdbJobId: "",
+                    status: "finished",
+                    error: "",
+                    startedAt: Number(h.id) || Date.now(),
+                    finishedAt: Number(h.id) || Date.now(),
+                    top5MashHits: [],
+                    result: h.res
+                  }]
+                }));
+              }
+            }
           }
-        } catch (_) { searchHistory = []; }
-        renderSearchHistory();
-      }
+        } catch (_) { jobsStore = []; }
 
-      function saveSearchToHistory(res, label) {
-        try {
-          const compactRes = Object.assign({}, res, {
-            all_hits: (res.all_hits || []).slice(0, 400),
-            hits: (res.hits || []).slice(0, 100)
+        let changed = false;
+        jobsStore.forEach(job => {
+          (job.isolates || []).forEach(iso => {
+            if (iso.queryFasta) inMemoryFastaByIsolateId.set(iso.id, iso.queryFasta);
+            if ((iso.status === "queued" || iso.status === "submitting") && !iso.plsdbJobId) {
+              iso.status = "failed";
+              iso.error = "Submission was interrupted before a PLSDB job_id was assigned.";
+              changed = true;
+            }
           });
-          const entry = {
-            id: String(Date.now()),
-            label: label || `${res.method} · ${(+res.query_length || 0).toLocaleString()} bp`,
-            res: compactRes
-          };
-          searchHistory = [entry, ...searchHistory.filter(x => x.label !== entry.label)].slice(0, 8);
-          const json = JSON.stringify(searchHistory);
-          try { sessionStorage.setItem(HISTORY_KEY, json); } catch (_) { }
-          try { localStorage.setItem(HISTORY_KEY, json); } catch (_) { }
-          renderSearchHistory();
-        } catch (_) { }
+          recomputeJobStatus(job);
+        });
+        if (changed) saveJobsToStorage();
+        updateNavJobsBadge();
+
+        // Resume polling for any in-flight isolates that already have a PLSDB job_id
+        jobsStore.forEach(job => {
+          (job.isolates || []).forEach(iso => {
+            if (iso.status === "running" && iso.plsdbJobId) {
+              resumeIsolatePolling(job, iso);
+            }
+          });
+        });
       }
 
-      function renderSearchHistory() {
-        const bar = $("blastHistoryBar");
-        if (!bar) return;
-        if (!searchHistory.length) { bar.hidden = true; bar.innerHTML = ""; return; }
-        bar.hidden = false;
-        bar.innerHTML = `<span class="hint">Recent:</span>` +
-          searchHistory.map(h => `<button type="button" class="hist-chip" data-hid="${esc(h.id)}">${esc(h.label)} (${(h.res.all_hits || h.res.hits || []).length})</button>`).join("") +
-          `<button type="button" class="btn ghost sm" id="clearHistoryBtn" style="margin-left:auto">Clear</button>`;
-        bar.querySelectorAll("[data-hid]").forEach(btn => {
-          btn.onclick = () => {
-            const item = searchHistory.find(x => x.id === btn.dataset.hid);
-            if (!item) return;
-            activeQueryFilter = "";
-            hitFilterText = "";
-            hitSortKey = "";
-            lastResult = item.res;
-            renderResults(lastResult);
-          };
-        });
-        const clr = $("clearHistoryBtn");
-        if (clr) clr.onclick = () => {
-          searchHistory = [];
-          try { sessionStorage.removeItem(HISTORY_KEY); localStorage.removeItem(HISTORY_KEY); } catch (_) { }
-          renderSearchHistory();
-        };
+      function getJobById(jobId) {
+        return jobsStore.find(j => j.id === jobId) || null;
       }
 
       function syncBlastMethodOptions() {
@@ -4195,7 +5209,11 @@
         $("mashWinnerWrap").hidden = m !== "mash_screen";
         $("mashIndivWrap").hidden = m !== "mash_dist";
       }
-      $("blastMethod").onchange = () => { syncBlastMethodOptions(); updateBlastQc(); };
+      $("blastMethod").onchange = () => {
+        syncBlastMethodOptions();
+        updateBlastQc();
+        renderUploadQueue();
+      };
       syncBlastMethodOptions();
 
       function parseMaxHits() {
@@ -4204,6 +5222,127 @@
         const n = Number(v);
         if (!Number.isFinite(n) || n < 1) return null;
         return Math.min(100000, Math.floor(n));
+      }
+
+      function updateBatchSubmitUi() {
+        const hint = $("submitBatchHint");
+        const runBtn = $("blastRun");
+        if (!hint || !runBtn) return;
+        const hasPaste = !!$("blastSeq").value.trim();
+        const totalIsolates = uploadQueue.length + (hasPaste ? 1 : 0);
+        if (totalIsolates === 0) {
+          hint.textContent = "Add one or more FASTA files or paste a sequence above to start a PLSDB job.";
+          runBtn.textContent = "Submit PLSDB Job";
+        } else if (totalIsolates === 1) {
+          const name = uploadQueue.length ? uploadQueue[0].filename : "pasted FASTA";
+          hint.textContent = `Ready to submit 1 isolate (${name}) as a PLSDB job.`;
+          runBtn.textContent = "Submit PLSDB Job (1 isolate)";
+        } else {
+          hint.textContent = `Ready to group ${totalIsolates} isolates (${uploadQueue.length} queued file${uploadQueue.length === 1 ? "" : "s"}${hasPaste ? " + pasted text" : ""}) into 1 batch Job.`;
+          runBtn.textContent = `Submit Batch Job (${totalIsolates} isolates)`;
+        }
+      }
+
+      function renderUploadQueue() {
+        const wrap = $("submitFileQueue");
+        if (!wrap) return;
+        if (!uploadQueue.length) {
+          wrap.hidden = true;
+          wrap.innerHTML = "";
+          updateBatchSubmitUi();
+          return;
+        }
+        const method = $("blastMethod").value;
+        let totalBp = 0;
+        const rowsHtml = uploadQueue.map(item => {
+          const qc = analyzeFastaQc(item.rawText, method);
+          if (qc) totalBp += qc.totalBp;
+          const warnHtml = qc && qc.warnings.length
+            ? `<span class="qc-warn">⚠ ${esc(qc.warnings.join(" · "))}</span>`
+            : "";
+          return `<div class="fq-row" data-uid="${item.uid}">
+            <span class="fq-name mono">${esc(item.filename)}</span>
+            <span class="fq-badges">
+              ${qc ? `<span class="chip mono">${qc.recordCount} ${qc.recordCount === 1 ? "seq" : "seqs"}</span>
+              <span class="chip mono">${qc.totalBp.toLocaleString()} bp</span>
+              <span class="chip mono">GC ${qc.gcPct.toFixed(1)}%</span>` : `<span class="qc-warn">Empty file</span>`}
+              ${warnHtml}
+            </span>
+            <button type="button" class="btn ghost sm fq-remove" data-rm-uid="${item.uid}" title="Remove file from queue">Remove ×</button>
+          </div>`;
+        }).join("");
+
+        wrap.hidden = false;
+        wrap.innerHTML = `<div class="fq-head">
+          <span>Queued FASTA Files (${uploadQueue.length} isolate${uploadQueue.length === 1 ? "" : "s"} · ${totalBp.toLocaleString()} bp total)</span>
+          <button type="button" class="btn ghost sm" id="clearFileQueueBtn">Clear queue</button>
+        </div>
+        <div class="fq-list">${rowsHtml}</div>`;
+
+        $("clearFileQueueBtn").onclick = () => {
+          uploadQueue = [];
+          renderUploadQueue();
+        };
+        wrap.querySelectorAll("[data-rm-uid]").forEach(btn => {
+          btn.onclick = () => {
+            const uid = Number(btn.dataset.rmUid);
+            uploadQueue = uploadQueue.filter(x => x.uid !== uid);
+            renderUploadQueue();
+          };
+        });
+        updateBatchSubmitUi();
+      }
+
+      function addFastaTextToQueue(filename, rawText) {
+        const cleanName = String(filename || `isolate_${uploadUidSeq}.fasta`).trim() || `isolate_${uploadUidSeq}.fasta`;
+        uploadQueue.push({
+          uid: uploadUidSeq++,
+          filename: cleanName,
+          rawText: String(rawText || "")
+        });
+        renderUploadQueue();
+      }
+
+      async function addFilesToQueue(fileList) {
+        const files = Array.from(fileList || []).filter(Boolean);
+        if (!files.length) return;
+        for (const f of files) {
+          const text = await new Promise((resolve, reject) => {
+            const rd = new FileReader();
+            rd.onload = () => resolve(String(rd.result || ""));
+            rd.onerror = () => reject(rd.error || new Error(`Failed reading ${f.name}`));
+            rd.readAsText(f);
+          });
+          addFastaTextToQueue(f.name, text);
+        }
+        $("blastStatus").className = "hint";
+        $("blastStatus").textContent = `Added ${files.length} file${files.length === 1 ? "" : "s"} to upload queue.`;
+      }
+
+      function renderSubmitRecentJobs() {
+        const box = $("submitRecentJobs");
+        if (!box) return;
+        if (!jobsStore.length) {
+          box.hidden = true;
+          box.innerHTML = "";
+          return;
+        }
+        const recent = jobsStore.slice(0, 5);
+        box.hidden = false;
+        box.innerHTML = `<div class="submit-top-row" style="margin-bottom:8px">
+          <h3 style="margin:0">Recent Jobs</h3>
+          <a href="#/jobs" class="btn ghost sm">View all (${jobsStore.length}) →</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${recent.map(j => {
+            const isoCount = (j.isolates || []).length;
+            return `<a class="iso-pill" href="#/jobs/${encodeURIComponent(j.id)}" style="text-decoration:none">
+              <span class="status-pill st-${esc(j.status)}"><span class="st-dot"></span>${esc(j.status)}</span>
+              <span>${esc(j.label)}</span>
+              <span class="hint mono">${isoCount} ${isoCount === 1 ? "isolate" : "isolates"}</span>
+            </a>`;
+          }).join("")}
+        </div>`;
       }
 
       function distinctQueriesOf(res) {
@@ -4420,6 +5559,29 @@
         return [...ids];
       }
 
+      function updateGraphActiveJobPill() {
+        const pill = $("graphActiveJobPill");
+        if (!pill) return;
+        if (!hits.size || !activeGraphJobMeta) {
+          pill.hidden = true;
+          pill.innerHTML = "";
+          return;
+        }
+        const jobHref = `#/jobs/${encodeURIComponent(activeGraphJobMeta.jobId)}`;
+        pill.hidden = false;
+        pill.innerHTML = `<a href="${jobHref}" style="color:inherit;text-decoration:none;font-weight:600">Job: ${esc(activeGraphJobMeta.label)}</a>
+          <button type="button" id="clearGraphJobPillBtn" aria-label="Clear job hits">×</button>`;
+        const clr = $("clearGraphJobPillBtn");
+        if (clr) clr.onclick = () => {
+          hits = new Map();
+          highlightHitComms = false;
+          activeGraphJobMeta = null;
+          recomputeHitCommunities();
+          updateGraphActiveJobPill();
+          select(null);
+        };
+      }
+
       function showHitsPanel() {
         const list = [...hits.values()].sort((x, y) => x.rank - y.rank);
         let commRelatives = 0;
@@ -4434,15 +5596,18 @@
         <button class="btn ${highlightHitComms ? "" : "ghost"} sm" id="togglePanelHitComms" type="button"${hitCommunities.size ? "" : " disabled"}>
           ${highlightHitComms ? "Communities lit" : "Highlight hit communities"} (${hitCommunities.size})
         </button>
-        <button class="btn ghost sm" id="reopenBlast" type="button">Results table</button>
-        <button class="btn ghost sm" id="openMap" type="button">World map</button>
-        <button class="btn ghost sm" id="exportPanelHitsTsv" type="button">Export TSV</button>
+        <button class="btn ghost sm" id="reopenBlast" type="button">${activeGraphJobMeta ? "Back to job" : "Results table"}</button>
+        <button class="btn ghost sm" id="openMap" type="button"${lastResult ? "" : " disabled"}>World map</button>
+        <button class="btn ghost sm" id="exportPanelHitsTsv" type="button"${lastResult ? "" : " disabled"}>Export TSV</button>
         <button class="btn ghost sm" id="clearHits" type="button">Clear PLSDB hits</button>
       </p>
       <ul class="nb">${list.map(h => `<li data-id="${esc(h.plasmid)}"><span><span class="chip">#${h.rank}</span> <span class="mono">${esc(h.plasmid)}</span>${h.query_id && lastResult && lastResult.multi_query ? ` <span class="chip">${esc(h.query_id)}</span>` : ""}<br>
         <span class="hint" style="font-size:12px">${fmtSpeciesHtml(graph.getNodeAttribute(h.plasmid, "host") || h.host || "")} · ${esc(fmtComm(graph.getNodeAttribute(h.plasmid, "community") || ""))}</span></span>
         <span class="d">${h.identity}% · ${h.query_cover}%</span></li>`).join("")}</ul>`;
-        $("clearHits").onclick = () => { hits = new Map(); highlightHitComms = false; recomputeHitCommunities(); select(null); };
+        $("clearHits").onclick = () => {
+          hits = new Map(); highlightHitComms = false; activeGraphJobMeta = null;
+          recomputeHitCommunities(); updateGraphActiveJobPill(); select(null);
+        };
         $("togglePanelHitComms").onclick = () => {
           highlightHitComms = !highlightHitComms;
           renderer.refresh();
@@ -4450,7 +5615,13 @@
           else frameNodes(collectHighlightedIds(), 0.4, 0.08);
           showHitsPanel();
         };
-        $("reopenBlast").onclick = openBlast;
+        $("reopenBlast").onclick = () => {
+          if (activeGraphJobMeta && activeGraphJobMeta.jobId) {
+            navigateTo(`#/jobs/${encodeURIComponent(activeGraphJobMeta.jobId)}`);
+          } else {
+            navigateTo("#/jobs");
+          }
+        };
         $("openMap").onclick = showHitsMap;
         $("exportPanelHitsTsv").onclick = exportBestHitsTsv;
         info.querySelectorAll("li[data-id]").forEach(li => li.onclick = (e) => {
@@ -4459,26 +5630,43 @@
         });
       }
 
-      function showHitsInGraph(focusId, withComms) {
+      function showHitsInGraph(focusId, withComms, customHitList, jobMeta) {
         if (typeof withComms === "boolean") highlightHitComms = withComms;
         hits = new Map();
-        shownHits(lastResult).forEach((h, i) => {
-          if (h.in_graph && graph.hasNode(h.plasmid)) {
+        const sourceList = Array.isArray(customHitList) ? customHitList : (lastResult ? shownHits(lastResult) : []);
+        sourceList.forEach((h, i) => {
+          if (h.in_graph && graph.hasNode(h.plasmid) && !hits.has(h.plasmid)) {
             hits.set(h.plasmid, Object.assign({ rank: i + 1 }, h));
           }
         });
-        recomputeHitCommunities();
-        closeModal($("blastModal"));
-        if (focusId && graph.hasNode(focusId)) {
-          select(focusId, true);
-          return;
+        if (jobMeta) {
+          activeGraphJobMeta = jobMeta;
+        } else if (currentRouteJobId) {
+          const j = getJobById(currentRouteJobId);
+          if (j) activeGraphJobMeta = { jobId: j.id, label: j.label };
         }
-        select(null);
-        const toFrame = collectHighlightedIds();
-        if (toFrame.length && viewMode === "network") frameNodes(toFrame, 0.4, 0.10);
+        recomputeHitCommunities();
+        updateGraphActiveJobPill();
+
+        const applyGraphReveal = () => {
+          if (focusId && graph.hasNode(focusId)) {
+            select(focusId, true);
+            return;
+          }
+          select(null);
+          const toFrame = collectHighlightedIds();
+          if (toFrame.length && viewMode === "network") frameNodes(toFrame, 0.4, 0.10);
+        };
+
+        if (currentTab !== "graph") {
+          navigateTo("#/graph", { pendingGraphAction: applyGraphReveal });
+        } else {
+          applyGraphReveal();
+        }
       }
 
-      function renderResults(res) {
+      function renderIsolateResultsInto(container, res, jobContext) {
+        if (!container || !res) return;
         const qEntries = distinctQueriesOf(res);
         if (activeQueryFilter && !qEntries.some(([q]) => q === activeQueryFilter)) {
           activeQueryFilter = "";
@@ -4506,20 +5694,20 @@
             return String(vx).localeCompare(String(vy)) * hitSortDir;
           });
         }
+
         const inGraph = displayHits.filter(h => h.in_graph && graph.hasNode(h.plasmid)).length;
         const isMash = res.method !== "blastn";
         const showQueryCol = !!(res.multi_query || qEntries.length > 1);
-        $("blastStatus").className = "hint";
         const filt = (res.min_identity || res.min_coverage)
-          ? ` · filters: identity ≥ ${res.min_identity}%, cover/hashes ≥ ${res.min_coverage}% (${res.before_filter} hits before filtering)` : "";
+          ? ` · thresholds: identity ≥ ${res.min_identity}%, cover/hashes ≥ ${res.min_coverage}% (${res.before_filter} raw hits)` : "";
         const capNote = filtered.totalAfterFilter > displayHits.length
           ? ` (top ${filtered.maxHits} of ${filtered.totalAfterFilter})` : "";
         const recNote = res.record_count && res.record_count > 1 ? `${res.record_count} records, ` : "";
         const qLen = +(res.query_length || 0);
         const totalRawHits = (res.all_hits || res.hits || []).length;
-        $("blastStatus").textContent = (displayHits.length
-          ? `Query ${recNote}${qLen.toLocaleString()} bp (${res.method}) · ${displayHits.length} hits${capNote} (${inGraph} in the graph), best first`
-          : `Query ${recNote}${qLen.toLocaleString()} bp (${res.method}) · no hits pass thresholds/filters`) + filt +
+        const statusSummary = (displayHits.length
+          ? `Query ${recNote}${qLen.toLocaleString()} bp (${methodLabel(res.method)}) · ${displayHits.length} hits${capNote} (${inGraph} in the graph), best first`
+          : `Query ${recNote}${qLen.toLocaleString()} bp (${methodLabel(res.method)}) · no hits pass thresholds/filters`) + filt +
           (filtered.notInDbHidden ? ` · ${filtered.notInDbHidden} non-DB hit${filtered.notInDbHidden > 1 ? "s" : ""} excluded` : "") +
           (filtered.hubsHidden ? ` · ${filtered.hubsHidden} hub plasmid${filtered.hubsHidden > 1 ? "s" : ""} hidden` : "") + ".";
 
@@ -4531,14 +5719,21 @@
           </select>
         </label>`
           : "";
-        const hitFilterHtml = `<input id="blastHitFilter" type="text" value="${esc(hitFilterText)}" placeholder="Filter hits table…" style="width:155px;font-size:12.5px">`;
+        const hitFilterHtml = `<input id="blastHitFilter" type="text" value="${esc(hitFilterText)}" placeholder="Filter hits table…" style="width:165px;font-size:12.5px">`;
+
+        const filterControlsHtml = `<div class="row" style="margin-top:8px">
+          <label style="color:var(--muted);font-size:12.5px"><input id="jobNoHub" type="checkbox"${$("blastNoHub").checked ? " checked" : ""}> Hide hub plasmids</label>
+          <label style="color:var(--muted);font-size:12.5px"><input id="jobInDbOnly" type="checkbox"${$("blastInDbOnly").checked ? " checked" : ""}> Exclude hits not in DB</label>
+          <label style="color:var(--muted);font-size:12.5px">Max hits <input id="jobMaxHits" type="number" min="1" max="10000" value="${esc($("blastMax").value)}" style="width:72px"></label>
+          ${hitFilterHtml}
+          ${querySelHtml}
+        </div>`;
+
+        const statusBarHtml = `<p class="hint" id="jobIsoResultStatus" style="margin:0 0 8px">${esc(statusSummary)}</p>`;
 
         if (!displayHits.length) {
-          $("blastResults").innerHTML = `<div class="row">${hitFilterHtml}${querySelHtml}</div>`;
-          const qSelEmpty = $("blastQuerySel");
-          if (qSelEmpty) qSelEmpty.onchange = e => { activeQueryFilter = e.target.value; refreshSearchView(); };
-          const hfEmpty = $("blastHitFilter");
-          if (hfEmpty) hfEmpty.oninput = e => { hitFilterText = e.target.value; renderResults(lastResult); const el = $("blastHitFilter"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+          container.innerHTML = statusBarHtml + filterControlsHtml;
+          wireResultControls(container, res, jobContext, false);
           return;
         }
 
@@ -4547,90 +5742,130 @@
         const g = id => graph.hasNode(id) ? graph.getNodeAttributes(id) : null;
         const arrow = k => hitSortKey === k ? (hitSortDir > 0 ? " ▲" : " ▼") : "";
 
-        $("blastResults").innerHTML =
+        container.innerHTML =
+          statusBarHtml +
           renderFamilyBannerHtml(famSummary) +
-          `<div class="row">
-        <button class="btn" id="showHits" type="button"${inGraph ? "" : " disabled"}>Show all ${inGraph} hits in the graph</button>
-        <button class="btn ghost" id="showHitComms" type="button"${nonHubCommCount ? "" : " disabled"} title="Light up both the direct hits and all members of their matched PLING communities">Highlight hit communities (${nonHubCommCount})</button>
-        <button class="btn ghost" id="mapHits" type="button">Show hits on world map</button>
-        <button class="btn ghost" id="exportHitsTsv" type="button">Export best hits (.tsv)</button>
-        ${hitFilterHtml}
-        ${querySelHtml}
-      </div>
-      <table class="hits"><thead><tr>
-        <th>#</th>${showQueryCol ? "<th>Query</th>" : ""}<th data-hsort="plasmid">Plasmid${arrow("plasmid")}</th><th data-hsort="identity">Identity${arrow("identity")}</th>
-        <th data-hsort="cover">${isMash ? "Shared hashes" : "Query cover"}${arrow("cover")}</th>
-        <th>${isMash ? "P-value" : "E-value"}</th>
-        <th data-hsort="dist">${isMash ? "Mash dist" : "Bit score"}${arrow("dist")}</th>
-        <th data-hsort="length">Length${arrow("length")}</th><th data-hsort="verdict">Verdict${arrow("verdict")}</th><th data-hsort="host">Host${arrow("host")}</th><th data-hsort="country">Country${arrow("country")}</th><th data-hsort="year">Year${arrow("year")}</th>
-        <th>PLING community</th>
-      </tr></thead><tbody>
-      ${displayHits.map((h) => {
+          `<div class="row" style="margin-top:10px">
+            <button class="btn" id="showHits" type="button"${inGraph ? "" : " disabled"}>View all ${inGraph} hits in Graph</button>
+            <button class="btn ghost" id="showHitComms" type="button"${nonHubCommCount ? "" : " disabled"} title="Light up both the direct hits and all members of their matched PLING communities">Highlight hit communities (${nonHubCommCount})</button>
+            <button class="btn ghost" id="mapHits" type="button">Hits World Map</button>
+            <button class="btn ghost" id="exportHitsTsv" type="button">Export best hits (.tsv)</button>
+          </div>` +
+          filterControlsHtml +
+          `<div style="overflow-x:auto"><table class="hits"><thead><tr>
+            <th>#</th>${showQueryCol ? "<th>Query</th>" : ""}<th data-hsort="plasmid">Plasmid${arrow("plasmid")}</th><th data-hsort="identity">Identity${arrow("identity")}</th>
+            <th data-hsort="cover">${isMash ? "Shared hashes" : "Query cover"}${arrow("cover")}</th>
+            <th>${isMash ? "P-value" : "E-value"}</th>
+            <th data-hsort="dist">${isMash ? "Mash dist" : "Bit score"}${arrow("dist")}</th>
+            <th data-hsort="length">Length${arrow("length")}</th><th data-hsort="verdict">Verdict${arrow("verdict")}</th><th data-hsort="host">Host${arrow("host")}</th><th data-hsort="country">Country${arrow("country")}</th><th data-hsort="year">Year${arrow("year")}</th>
+            <th>PLING community</th>
+            <th>Graph</th>
+          </tr></thead><tbody>
+          ${displayHits.map((h) => {
             const a = g(h.plasmid);
             const verdictTxt = a ? (a.verdict || "") : "";
-            return `<tr class="${a ? "go" : ""}" data-id="${esc(h.plasmid)}" title="${a ? "Show in graph" : "Not in the graph"}">
-          <td>${h._origRank}</td>${showQueryCol ? `<td>${esc(h.query_id || "—")}</td>` : ""}<td class="mono">${esc(h.plasmid)}</td><td class="num">${esc(h.identity)}%</td>
-          <td class="num">${isMash && h.shared_hashes ? esc(h.shared_hashes) : esc(h.query_cover) + "%"}</td>
-          <td class="num">${fmtE(h.evalue)}</td>
-          <td class="num">${isMash ? esc(h.mash_dist) : Number(h.bitscore).toLocaleString()}</td>
-          <td class="num mono">${((a && +a.length_bp) || h.subject_length || 0).toLocaleString()}</td>
-          <td>${verdictTxt ? verdictPillHtml(verdictTxt) : '<span class="hint">—</span>'}</td>
-          <td>${fmtSpeciesHtml(a ? a.host || "" : h.host || "")}</td>
-          <td>${esc(a ? normCountry(a.country) || a.country || "" : normCountry(h.country) || h.country || "")}</td>
-          <td class="num">${esc(a ? (a.collection_date || "").slice(0, 4) : (h.year || ""))}</td>
-          <td>${a ? esc(fmtComm(a.community)) : '<span class="hint">not in graph</span>'}</td></tr>`;
+            return `<tr class="${a ? "go" : ""}" data-id="${esc(h.plasmid)}" title="${a ? "View in Graph" : "Not in the graph"}">
+              <td>${h._origRank}</td>${showQueryCol ? `<td>${esc(h.query_id || "—")}</td>` : ""}<td class="mono">${esc(h.plasmid)}</td><td class="num">${esc(h.identity)}%</td>
+              <td class="num">${isMash && h.shared_hashes ? esc(h.shared_hashes) : esc(h.query_cover) + "%"}</td>
+              <td class="num">${fmtE(h.evalue)}</td>
+              <td class="num">${isMash ? esc(h.mash_dist) : Number(h.bitscore).toLocaleString()}</td>
+              <td class="num mono">${((a && +a.length_bp) || h.subject_length || 0).toLocaleString()}</td>
+              <td>${verdictTxt ? verdictPillHtml(verdictTxt) : '<span class="hint">—</span>'}</td>
+              <td>${fmtSpeciesHtml(a ? a.host || "" : h.host || "")}</td>
+              <td>${esc(a ? normCountry(a.country) || a.country || "" : normCountry(h.country) || h.country || "")}</td>
+              <td class="num">${esc(a ? (a.collection_date || "").slice(0, 4) : (h.year || ""))}</td>
+              <td>${a ? esc(fmtComm(a.community)) : '<span class="hint">not in graph</span>'}</td>
+              <td>${a ? `<button type="button" class="btn ghost sm row-view-graph" data-gid="${esc(h.plasmid)}">View →</button>` : '<span class="hint">—</span>'}</td>
+            </tr>`;
           }).join("")}
-      </tbody></table>`;
+          </tbody></table></div>`;
 
-        const qSel = $("blastQuerySel");
-        if (qSel) qSel.onchange = e => { activeQueryFilter = e.target.value; refreshSearchView(); };
-        const hf = $("blastHitFilter");
+        wireResultControls(container, res, jobContext, true, inGraph, nonHubCommCount);
+      }
+
+      function wireResultControls(container, res, jobContext, hasHits, inGraph, nonHubCommCount) {
+        const reRender = () => renderIsolateResultsInto(container, res, jobContext);
+
+        const qSel = container.querySelector("#blastQuerySel");
+        if (qSel) qSel.onchange = e => { activeQueryFilter = e.target.value; refreshSearchView(container); };
+
+        const hf = container.querySelector("#blastHitFilter");
         if (hf) hf.oninput = e => {
           hitFilterText = e.target.value;
-          renderResults(lastResult);
-          const el = $("blastHitFilter");
+          reRender();
+          const el = container.querySelector("#blastHitFilter");
           if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
         };
-        $("blastResults").querySelectorAll("th[data-hsort]").forEach(th => {
+
+        const jNoHub = container.querySelector("#jobNoHub");
+        if (jNoHub) jNoHub.onchange = e => { $("blastNoHub").checked = e.target.checked; refreshSearchView(container); };
+        const jInDb = container.querySelector("#jobInDbOnly");
+        if (jInDb) jInDb.onchange = e => { $("blastInDbOnly").checked = e.target.checked; refreshSearchView(container); };
+        const jMax = container.querySelector("#jobMaxHits");
+        if (jMax) jMax.onchange = e => { $("blastMax").value = e.target.value; refreshSearchView(container); };
+
+        if (!hasHits) return;
+        const isMash = res.method !== "blastn";
+        const jobMeta = jobContext ? { jobId: jobContext.jobId, label: jobContext.label } : null;
+
+        container.querySelectorAll("th[data-hsort]").forEach(th => {
           th.onclick = () => {
             const k = th.dataset.hsort;
             if (hitSortKey === k) hitSortDir = -hitSortDir;
             else { hitSortKey = k; hitSortDir = (k === "plasmid" || k === "host" || k === "country" || k === "dist" && isMash) ? 1 : -1; }
-            renderResults(lastResult);
+            reRender();
           };
         });
-        const fbFilter = $("fbFilterComm");
+
+        const fbFilter = container.querySelector("#fbFilterComm");
         if (fbFilter) fbFilter.onclick = e => {
           e.stopPropagation();
           const cid = fbFilter.dataset.comm;
-          closeModal($("blastModal"));
-          hits = new Map(); highlightHitComms = false; recomputeHitCommunities();
+          hits = new Map(); highlightHitComms = false; activeGraphJobMeta = null;
+          recomputeHitCommunities(); updateGraphActiveJobPill();
           clearFilters(true);
           $("fltCommunity").value = fmtComm(cid);
           setFilterBarOpen(true);
-          applyFilters(true);
+          const doFilter = () => applyFilters(true);
+          if (currentTab !== "graph") navigateTo("#/graph", { pendingGraphAction: doFilter });
+          else doFilter();
         };
-        const fbMap = $("fbCommMap");
+        const fbMap = container.querySelector("#fbCommMap");
         if (fbMap) fbMap.onclick = e => { e.stopPropagation(); showCommunityMap(fbMap.dataset.comm); };
-        const fbTl = $("fbCommTl");
-        if (fbTl) fbTl.onclick = e => { e.stopPropagation(); closeModal($("blastModal")); showTimeline(fbTl.dataset.comm); };
+        const fbTl = container.querySelector("#fbCommTl");
+        if (fbTl) fbTl.onclick = e => { e.stopPropagation(); showTimeline(fbTl.dataset.comm); };
 
-        $("mapHits").onclick = e => { e.stopPropagation(); showHitsMap(); };
-        $("exportHitsTsv").onclick = e => { e.stopPropagation(); exportBestHitsTsv(); };
-        $("showHits").onclick = e => {
+        const mapBtn = container.querySelector("#mapHits");
+        if (mapBtn) mapBtn.onclick = e => { e.stopPropagation(); showHitsMap(); };
+        const expBtn = container.querySelector("#exportHitsTsv");
+        if (expBtn) expBtn.onclick = e => { e.stopPropagation(); exportBestHitsTsv(); };
+        const showBtn = container.querySelector("#showHits");
+        if (showBtn) showBtn.onclick = e => {
           e.stopPropagation();
-          if (inGraph) showHitsInGraph(null, false);
+          if (inGraph) showHitsInGraph(null, false, null, jobMeta);
         };
-        $("showHitComms").onclick = e => {
+        const commsBtn = container.querySelector("#showHitComms");
+        if (commsBtn) commsBtn.onclick = e => {
           e.stopPropagation();
-          if (nonHubCommCount) showHitsInGraph(null, true);
+          if (nonHubCommCount) showHitsInGraph(null, true, null, jobMeta);
         };
-        $("blastResults").querySelectorAll("tr.go").forEach(tr => {
+        container.querySelectorAll("tr.go").forEach(tr => {
           tr.onclick = e => {
             e.stopPropagation();
-            showHitsInGraph(tr.dataset.id, highlightHitComms);
+            showHitsInGraph(tr.dataset.id, highlightHitComms, null, jobMeta);
           };
         });
+        container.querySelectorAll(".row-view-graph").forEach(btn => {
+          btn.onclick = e => {
+            e.stopPropagation();
+            showHitsInGraph(btn.dataset.gid, highlightHitComms, null, jobMeta);
+          };
+        });
+      }
+
+      function renderResults(res) {
+        const slot = $("jobResultsBody") || $("jobIsolateDetail");
+        if (slot) renderIsolateResultsInto(slot, res, currentRouteJobId ? { jobId: currentRouteJobId, label: (getJobById(currentRouteJobId) || {}).label || "" } : null);
       }
 
       async function readPlsdbResponse(response, stage) {
@@ -4678,28 +5913,379 @@
         return q;
       }
 
+      function detectMethodFromRows(rows, fallbackMethod) {
+        if (fallbackMethod && fallbackMethod !== "auto") return fallbackMethod;
+        const sample = rows && rows[0];
+        if (!sample) return "mash_dist";
+        if (sample.pident !== undefined || sample.bitscore !== undefined || sample.bit_score !== undefined || sample.qcovs !== undefined) {
+          return "blastn";
+        }
+        if (sample.shared_hashes !== undefined || sample["shared-hashes"] !== undefined || sample.distance !== undefined || sample.mash_dist !== undefined) {
+          return "mash_dist";
+        }
+        return "mash_dist";
+      }
+
+      function parsePlsdbJobResults(jobData, methodOpt, minId, minCov, maxHits, records, queryLenOverride) {
+        let resultTable = jobData.results;
+        if (typeof resultTable === "string") {
+          try {
+            resultTable = JSON.parse(resultTable);
+          } catch (error) {
+            throw new Error(
+              `PLSDB returned results as invalid JSON: ${error.message}. ` +
+              `Response: ${String(jobData.results).slice(0, 2000)}`
+            );
+          }
+        }
+
+        let rows = [];
+        if (Array.isArray(resultTable)) {
+          rows = resultTable;
+        } else if (resultTable && Array.isArray(resultTable.result)) {
+          rows = resultTable.result;
+        } else if (resultTable && Array.isArray(resultTable.data) && Array.isArray(resultTable.columns)) {
+          rows = resultTable.data.map(values => {
+            const row = {};
+            resultTable.columns.forEach((column, i) => { row[column] = values[i]; });
+            return row;
+          });
+        } else if (resultTable && Array.isArray(resultTable.results)) {
+          rows = resultTable.results;
+        } else {
+          console.error("Unrecognized successful PLSDB response:", jobData);
+          throw new Error(
+            `PLSDB marked the job finished but returned an unrecognized results format. ` +
+            `Full response: ${JSON.stringify(jobData, null, 2).slice(0, 5000)}`
+          );
+        }
+
+        const searchType = detectMethodFromRows(rows, methodOpt);
+        const formattedHits = [];
+
+        rows.forEach(row => {
+          const rawAcc = String(
+            row.NUCCORE_ACC || row.ACCESSION || row.accession ||
+            row.sseqid || row.subject_accession || ""
+          ).trim();
+          if (!rawAcc) return;
+
+          const baseAcc = rawAcc.split(".")[0];
+          const graphId = graphBaseAccessions.get(baseAcc);
+          const nodeAttrs = graphId ? graph.getNodeAttributes(graphId) : null;
+          const queryId = extractRowQueryId(row, searchType, rawAcc, records || []);
+
+          let rawIdentity = 0;
+          let rawQueryCover = 100;
+          let evalue = 0;
+          let bitscore = 0;
+          let mashDist = "";
+          let rawMashDist = Infinity;
+          let sharedHashes = "";
+
+          if (searchType === "blastn") {
+            rawIdentity = +(row.pident ?? row.identity ?? 0);
+            rawQueryCover = +(row.qcovs ?? row.qcovhsp ?? row.query_cover ?? 100);
+            evalue = +(row.evalue ?? 0);
+            bitscore = +(row.bitscore ?? row.bit_score ?? 0);
+          } else {
+            const idRaw = row.identity !== undefined ? +row.identity : undefined;
+            const id01 = idRaw !== undefined && Number.isFinite(idRaw)
+              ? (idRaw > 1 ? idRaw / 100 : idRaw)
+              : undefined;
+            const rawDist = row.distance !== undefined
+              ? +row.distance
+              : (row.mash_dist !== undefined
+                ? +row.mash_dist
+                : (id01 !== undefined ? Math.max(0, 1 - id01) : 0));
+            rawMashDist = Number.isFinite(rawDist) ? rawDist : 0;
+            mashDist = rawMashDist.toFixed(4);
+            rawIdentity = id01 !== undefined
+              ? id01 * 100
+              : Math.max(0, (1 - rawMashDist) * 100);
+            evalue = +(row.pvalue ?? row.p_value ?? 0);
+            sharedHashes = String(row.shared_hashes || row["shared-hashes"] || "");
+            if (sharedHashes.includes("/")) {
+              const [shared, total] = sharedHashes.split("/").map(Number);
+              if (total > 0) rawQueryCover = (shared / total) * 100;
+            }
+            bitscore = Math.round(rawQueryCover * 10) / 10;
+          }
+
+          if (rawIdentity >= minId && rawQueryCover >= minCov) {
+            const yearMatch = String(
+              row.NUCCORE_CreateDate || row.create_date || row.BIOSAMPLE_collection_date || ""
+            ).match(/\b(19|20)\d{2}\b/);
+            formattedHits.push({
+              plasmid: graphId || rawAcc,
+              raw_accession: rawAcc,
+              query_id: queryId,
+              in_graph: !!graphId,
+              raw_identity: rawIdentity,
+              raw_query_cover: rawQueryCover,
+              raw_mash_dist: rawMashDist,
+              identity: rawIdentity.toFixed(1),
+              query_cover: rawQueryCover.toFixed(1),
+              shared_hashes: sharedHashes,
+              mash_dist: mashDist,
+              evalue,
+              bitscore,
+              subject_length: +(
+                row.NUCCORE_Length || row.LENGTH || row.length ||
+                (nodeAttrs && nodeAttrs.length_bp) || 0
+              ),
+              host: String(row.TAXONOMY_species || row.BIOSAMPLE_host || "").replace(/_/g, " ").trim(),
+              country: normCountry(row.LOC_country || row.LOCATION_name || "") || String(row.LOC_country || row.LOCATION_name || "").trim(),
+              year: yearMatch ? yearMatch[0] : "",
+              rep_type: String(row.plasmidfinder || row["rep_type(s)"] || row.rep_types || "").trim(),
+              mobility: String(row.predicted_mobility || row.mobility || "").trim(),
+              amr_genes: String(row.amr_genes || "").trim()
+            });
+          }
+        });
+
+        formattedHits.sort((a, b) => {
+          if (searchType !== "blastn") {
+            return (a.raw_mash_dist - b.raw_mash_dist) ||
+              (b.raw_identity - a.raw_identity) ||
+              (b.raw_query_cover - a.raw_query_cover) ||
+              (a.evalue - b.evalue);
+          }
+          return (b.raw_identity - a.raw_identity) ||
+            (b.bitscore - a.bitscore) ||
+            (a.evalue - b.evalue);
+        });
+
+        const recs = records || [];
+        const qLen = queryLenOverride !== undefined
+          ? queryLenOverride
+          : recs.reduce((sum, r) => sum + r.length, 0);
+
+        return {
+          method: searchType,
+          all_hits: formattedHits,
+          hits: formattedHits.slice(0, maxHits),
+          max_hits: maxHits,
+          query_length: qLen,
+          record_count: recs.length || 1,
+          multi_query: recs.length > 1,
+          min_identity: minId,
+          min_coverage: minCov,
+          before_filter: rows.length
+        };
+      }
+
+      function extractTop5MashHits(res) {
+        if (!res || res.method === "blastn") return [];
+        const list = (res.all_hits || res.hits || []);
+        const seen = new Set();
+        const top5 = [];
+        for (const h of list) {
+          const acc = h.raw_accession || h.plasmid;
+          if (!acc || seen.has(acc)) continue;
+          seen.add(acc);
+          top5.push({
+            accession: acc,
+            plasmid: h.plasmid,
+            in_graph: !!h.in_graph,
+            mash_dist: h.mash_dist,
+            identity: h.identity,
+            shared_hashes: h.shared_hashes,
+            subject_length: h.subject_length || 0
+          });
+          if (top5.length >= 5) break;
+        }
+        return top5;
+      }
+
+      function notifyJobUiUpdate(job) {
+        saveJobsToStorage();
+        if (currentTab === "submit") renderSubmitRecentJobs();
+        if (currentTab === "jobs") {
+          if (currentRouteJobId === job.id) renderJobDetail(job.id);
+          else if (!currentRouteJobId) renderJobsList();
+        }
+      }
+
+      async function pollIsolateUntilDone(job, iso, initialData) {
+        const token = Symbol("poll");
+        activePollTokens.set(iso.id, token);
+        const startTime = iso.startedAt || Date.now();
+        const timeoutMs = 10 * 60 * 1000;
+        let jobData = initialData || null;
+        const p = job.params || {};
+        const records = iso.queryFasta ? parseFastaRecords(iso.queryFasta) : [];
+
+        try {
+          if (!jobData) {
+            const resp0 = await fetch(
+              `${PLSDB_SEQ_URL}?job_id=${encodeURIComponent(iso.plsdbJobId)}`,
+              { method: "GET", headers: { Accept: "application/json" } }
+            );
+            jobData = await readPlsdbResponse(resp0, `PLSDB polling (job ${iso.plsdbJobId})`);
+            plsdbJobError(jobData, `job ${iso.plsdbJobId}`);
+          }
+
+          while (String(jobData.label || "").toLowerCase() !== "finished") {
+            if (activePollTokens.get(iso.id) !== token || !getJobById(job.id)) return;
+            if (Date.now() - startTime > timeoutMs) {
+              throw new Error(`PLSDB search timed out after ${timeoutMs / 60000} minutes (job ${iso.plsdbJobId}).`);
+            }
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            if (activePollTokens.get(iso.id) !== token || !getJobById(job.id)) return;
+
+            const response = await fetch(
+              `${PLSDB_SEQ_URL}?job_id=${encodeURIComponent(iso.plsdbJobId)}`,
+              { method: "GET", headers: { Accept: "application/json" } }
+            );
+            jobData = await readPlsdbResponse(response, `PLSDB polling (job ${iso.plsdbJobId})`);
+            plsdbJobError(jobData, `job ${iso.plsdbJobId}`);
+
+            const state = String(jobData.label || jobData.status || "").toLowerCase();
+            if (state && !["finished", "running", "pending", "queued", "processing", "started"].includes(state)) {
+              throw new Error(
+                `Unexpected PLSDB job status: ${state}. Full response: ` +
+                JSON.stringify(jobData, null, 2).slice(0, 5000)
+              );
+            }
+            notifyJobUiUpdate(job);
+          }
+
+          if (activePollTokens.get(iso.id) !== token || !getJobById(job.id)) return;
+          const res = parsePlsdbJobResults(
+            jobData,
+            job.method,
+            p.minId || 0,
+            p.minCov || 0,
+            p.maxHits || 50,
+            records,
+            iso.queryLength || undefined
+          );
+          if (job.method === "auto") job.method = res.method;
+          iso.result = res;
+          iso.queryLength = res.query_length || iso.queryLength;
+          iso.top5MashHits = extractTop5MashHits(res);
+          iso.status = "finished";
+          iso.error = "";
+          iso.finishedAt = Date.now();
+          recomputeJobStatus(job);
+          notifyJobUiUpdate(job);
+        } catch (err) {
+          if (activePollTokens.get(iso.id) !== token || !getJobById(job.id)) return;
+          console.error(`PLSDB isolate ${iso.name} error:`, err);
+          iso.status = "failed";
+          iso.error = String(err && err.message ? err.message : err);
+          iso.finishedAt = Date.now();
+          recomputeJobStatus(job);
+          notifyJobUiUpdate(job);
+        }
+      }
+
+      function resumeIsolatePolling(job, iso) {
+        if (!iso.plsdbJobId || activePollTokens.has(iso.id)) return;
+        pollIsolateUntilDone(job, iso, null);
+      }
+
+      async function submitAndPollIsolate(job, iso) {
+        const fasta = iso.queryFasta || inMemoryFastaByIsolateId.get(iso.id) || "";
+        if (!fasta) {
+          iso.status = "failed";
+          iso.error = "FASTA sequence is no longer in memory for retry.";
+          recomputeJobStatus(job);
+          notifyJobUiUpdate(job);
+          return;
+        }
+        iso.status = "submitting";
+        iso.error = "";
+        iso.startedAt = Date.now();
+        recomputeJobStatus(job);
+        notifyJobUiUpdate(job);
+
+        try {
+          const p = job.params || {};
+          const formData = new FormData();
+          formData.append("fasta_file", new Blob([fasta], { type: "text/plain" }), iso.filename || "query.fasta");
+          formData.append("search_type", job.method);
+          formData.append("mash_max_v", "1");
+          formData.append("mash_max_d", "1");
+          formData.append("mash_min_i", "0");
+          formData.append("mash_screen_w", p.winnerTakesAll ? "true" : "false");
+          formData.append("mash_dist_i", p.mashIndividual ? "true" : "false");
+          formData.append("blastn_min_i", String(p.minId || 0));
+          formData.append("blastn_min_c", String(p.minCov || 0));
+          formData.append("tblastn_min_c", "90");
+
+          const response = await fetch(PLSDB_SEQ_URL, { method: "POST", body: formData });
+          const jobData = await readPlsdbResponse(response, "PLSDB submission");
+          plsdbJobError(jobData, "submission");
+
+          const plsdbId = jobData.job_id || "";
+          if (!plsdbId && String(jobData.label || "").toLowerCase() !== "finished") {
+            throw new Error(
+              "PLSDB did not return a job ID. Full response: " +
+              JSON.stringify(jobData, null, 2).slice(0, 5000)
+            );
+          }
+          iso.plsdbJobId = plsdbId;
+          iso.status = "running";
+          recomputeJobStatus(job);
+          notifyJobUiUpdate(job);
+          await pollIsolateUntilDone(job, iso, jobData);
+        } catch (err) {
+          console.error(`PLSDB submit error (${iso.name}):`, err);
+          iso.status = "failed";
+          iso.error = String(err && err.message ? err.message : err);
+          iso.finishedAt = Date.now();
+          recomputeJobStatus(job);
+          notifyJobUiUpdate(job);
+        }
+      }
+
+      async function runBatchJob(job) {
+        const pending = (job.isolates || []).filter(i => i.status === "queued");
+        if (!pending.length) return;
+        let cursor = 0;
+        const workerCount = Math.min(MAX_CONCURRENT_ISOLATES, pending.length);
+        const workers = Array.from({ length: workerCount }, async () => {
+          while (cursor < pending.length) {
+            if (!getJobById(job.id)) return;
+            const iso = pending[cursor++];
+            await submitAndPollIsolate(job, iso);
+          }
+        });
+        await Promise.all(workers);
+      }
+
+      function collectSubmissionIsolates() {
+        const items = [];
+        uploadQueue.forEach(item => {
+          let raw = String(item.rawText || "").trim();
+          if (raw && !raw.startsWith(">")) raw = `>${item.filename.replace(/\.[^.]+$/, "") || "query_plasmid"}\n` + raw;
+          items.push({
+            filename: item.filename,
+            name: item.filename.replace(/\.(fa|fasta|fna|fas|txt|seq)$/i, "") || item.filename,
+            rawText: raw
+          });
+        });
+        let pasted = $("blastSeq").value.trim();
+        if (pasted) {
+          if (!pasted.startsWith(">")) pasted = ">query_plasmid\n" + pasted;
+          const recs = parseFastaRecords(pasted);
+          const firstName = (recs[0] && recs[0].id) ? recs[0].id : "pasted_sequence";
+          items.push({
+            filename: `${firstName}.fasta`,
+            name: firstName,
+            rawText: pasted
+          });
+        }
+        return items;
+      }
+
       async function runBlast() {
-        let raw = $("blastSeq").value.trim();
-        if (!raw) {
+        const rawItems = collectSubmissionIsolates();
+        if (!rawItems.length) {
           $("blastStatus").className = "err";
-          $("blastStatus").textContent = "Paste a sequence or choose a file first.";
-          return;
-        }
-
-        if (!raw.startsWith(">")) raw = ">query_plasmid\n" + raw;
-        const records = parseFastaRecords(raw);
-        const queryLen = records.reduce((sum, r) => sum + r.length, 0);
-
-        if (!records.length || queryLen === 0) {
-          $("blastStatus").className = "err";
-          $("blastStatus").textContent = "No valid DNA bases found in sequence.";
-          return;
-        }
-
-        const emptyIdx = records.findIndex(r => r.length === 0);
-        if (emptyIdx !== -1) {
-          $("blastStatus").className = "err";
-          $("blastStatus").textContent = `FASTA record ${emptyIdx + 1} (${records[emptyIdx].id}) has 0 DNA bases.`;
+          $("blastStatus").textContent = "Add at least one FASTA file or paste a sequence first.";
           return;
         }
 
@@ -4713,253 +6299,447 @@
         const searchType = $("blastMethod").value;
         const minId = +$("blastMinId").value || 0;
         const minCov = +$("blastMinCov").value || 0;
-
-        if (searchType === "blastn") {
-          if (records.length > 10) {
-            $("blastStatus").className = "err";
-            $("blastStatus").textContent =
-              "BLASTn accepts a maximum of 10 FASTA records per submission.";
-            return;
-          }
-          const invalid = records.findIndex(r => r.length < 100 || r.length > 5000);
-          if (invalid !== -1) {
-            $("blastStatus").className = "err";
-            $("blastStatus").textContent =
-              `BLASTn record ${invalid + 1} (${records[invalid].id}) is ${records[invalid].length} bp. Each record must be 100–5000 bp. Use Mash for whole plasmids or contigs > 5 kb.`;
-            return;
-          }
-        }
-
         const winnerTakesAll = searchType === "mash_screen" && $("mashWinner").checked;
         const mashIndividual = searchType === "mash_dist" && $("mashIndiv").checked;
+        const noHub = $("blastNoHub").checked;
+        const inDbOnly = $("blastInDbOnly").checked;
 
-        $("blastRun").disabled = true;
+        const preparedIsolates = [];
+        for (let idx = 0; idx < rawItems.length; idx++) {
+          const item = rawItems[idx];
+          const records = parseFastaRecords(item.rawText);
+          const queryLen = records.reduce((sum, r) => sum + r.length, 0);
+          if (!records.length || queryLen === 0) {
+            $("blastStatus").className = "err";
+            $("blastStatus").textContent = `No valid DNA bases found in ${item.filename}.`;
+            return;
+          }
+          const emptyIdx = records.findIndex(r => r.length === 0);
+          if (emptyIdx !== -1) {
+            $("blastStatus").className = "err";
+            $("blastStatus").textContent = `${item.filename}: FASTA record ${emptyIdx + 1} (${records[emptyIdx].id}) has 0 DNA bases.`;
+            return;
+          }
+          if (searchType === "blastn") {
+            if (records.length > 10) {
+              $("blastStatus").className = "err";
+              $("blastStatus").textContent = `${item.filename}: BLASTn accepts a maximum of 10 FASTA records per isolate.`;
+              return;
+            }
+            const invalid = records.findIndex(r => r.length < 100 || r.length > 5000);
+            if (invalid !== -1) {
+              $("blastStatus").className = "err";
+              $("blastStatus").textContent =
+                `${item.filename}: BLASTn record ${invalid + 1} (${records[invalid].id}) is ${records[invalid].length} bp. Each record must be 100–5000 bp. Use Mash for whole plasmids or contigs > 5 kb.`;
+              return;
+            }
+          }
+          const isoId = `iso-${Date.now().toString(36)}-${idx}`;
+          inMemoryFastaByIsolateId.set(isoId, item.rawText);
+          preparedIsolates.push({
+            id: isoId,
+            name: item.name,
+            filename: item.filename,
+            queryLength: queryLen,
+            recordCount: records.length,
+            queryFasta: item.rawText,
+            plsdbJobId: "",
+            status: "queued",
+            error: "",
+            startedAt: null,
+            finishedAt: null,
+            top5MashHits: [],
+            result: null
+          });
+        }
+
+        const customLabel = ($("submitJobLabel") && $("submitJobLabel").value || "").trim();
+        const autoLabel = preparedIsolates.length === 1
+          ? preparedIsolates[0].name
+          : `${preparedIsolates[0].name} + ${preparedIsolates.length - 1} more`;
+
+        const job = {
+          id: "ps-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+          label: customLabel || autoLabel,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          method: searchType,
+          params: { maxHits, minId, minCov, winnerTakesAll, mashIndividual, noHub, inDbOnly },
+          status: "running",
+          isolates: preparedIsolates
+        };
+
+        jobsStore.unshift(job);
+        if (jobsStore.length > MAX_SAVED_JOBS) jobsStore = jobsStore.slice(0, MAX_SAVED_JOBS);
+        saveJobsToStorage();
+
+        // Reset input form state while preserving parameters
+        uploadQueue = [];
+        $("blastSeq").value = "";
+        if ($("submitJobLabel")) $("submitJobLabel").value = "";
         $("blastStatus").className = "hint";
-        $("blastStatus").textContent =
-          `Submitting ${records.length} FASTA record${records.length === 1 ? "" : "s"} (${queryLen.toLocaleString()} bp) to PLSDB (${searchType})...`;
-        $("blastResults").innerHTML = "";
+        $("blastStatus").textContent = "";
+        updateBlastQc();
+        renderUploadQueue();
+
         activeQueryFilter = "";
         hitFilterText = "";
         hitSortKey = "";
+        activeIsolateIndex = 0;
 
-        try {
-          const formData = new FormData();
-          formData.append("fasta_file", new Blob([raw], { type: "text/plain" }), "query.fasta");
-          formData.append("search_type", searchType);
-          formData.append("mash_max_v", "1");
-          formData.append("mash_max_d", "1");
-          formData.append("mash_min_i", "0");
-          formData.append("mash_screen_w", winnerTakesAll ? "true" : "false");
-          formData.append("mash_dist_i", mashIndividual ? "true" : "false");
-          formData.append("blastn_min_i", String(minId));
-          formData.append("blastn_min_c", String(minCov));
-          formData.append("tblastn_min_c", "90");
+        navigateTo(`#/jobs/${encodeURIComponent(job.id)}`);
+        runBatchJob(job);
+      }
 
-          let response = await fetch(PLSDB_SEQ_URL, {
-            method: "POST",
-            body: formData
-          });
-          let jobData = await readPlsdbResponse(response, "PLSDB submission");
-          plsdbJobError(jobData, "submission");
-
-          const jobId = jobData.job_id;
-          if (!jobId && String(jobData.label || "").toLowerCase() !== "finished") {
-            console.error("PLSDB submission returned no job ID:", jobData);
-            throw new Error(
-              "PLSDB did not return a job ID. Full response: " +
-              JSON.stringify(jobData, null, 2).slice(0, 5000)
-            );
+      async function lookupPlsdbJob(rawJobId, methodOpt = "auto", customLabel = "") {
+        const plsdbId = String(rawJobId || "").trim();
+        if (!plsdbId) {
+          if ($("plsdbLookupStatus")) {
+            $("plsdbLookupStatus").className = "err";
+            $("plsdbLookupStatus").textContent = "Enter a PLSDB job_id first.";
           }
-
-          const startTime = Date.now();
-          const timeoutMs = 10 * 60 * 1000;
-
-          while (String(jobData.label || "").toLowerCase() !== "finished") {
-            if (Date.now() - startTime > timeoutMs) {
-              throw new Error(`PLSDB search timed out after ${timeoutMs / 60000} minutes (job ${jobId}).`);
-            }
-
-            const elapsed = Math.round((Date.now() - startTime) / 1000);
-            $("blastStatus").textContent =
-              `Searching PLSDB (${searchType}, ${elapsed}s; job ${jobId})...`;
-
-            await new Promise(resolve => setTimeout(resolve, 3000));
-
-            response = await fetch(
-              `${PLSDB_SEQ_URL}?job_id=${encodeURIComponent(jobId)}`,
-              { method: "GET", headers: { Accept: "application/json" } }
-            );
-            jobData = await readPlsdbResponse(response, `PLSDB polling (job ${jobId})`);
-            plsdbJobError(jobData, `job ${jobId}`);
-
-            const state = String(jobData.label || jobData.status || "").toLowerCase();
-            if (state && !["finished", "running", "pending", "queued", "processing", "started"].includes(state)) {
-              console.error("Unexpected PLSDB job status; complete response:", jobData);
-              throw new Error(
-                `Unexpected PLSDB job status: ${state}. Full response: ` +
-                JSON.stringify(jobData, null, 2).slice(0, 5000)
-              );
-            }
-          }
-
-          let resultTable = jobData.results;
-          if (typeof resultTable === "string") {
-            try {
-              resultTable = JSON.parse(resultTable);
-            } catch (error) {
-              throw new Error(
-                `PLSDB returned results as invalid JSON: ${error.message}. ` +
-                `Response: ${String(jobData.results).slice(0, 2000)}`
-              );
-            }
-          }
-
-          let rows = [];
-          if (Array.isArray(resultTable)) {
-            rows = resultTable;
-          } else if (resultTable && Array.isArray(resultTable.result)) {
-            rows = resultTable.result;
-          } else if (
-            resultTable &&
-            Array.isArray(resultTable.data) &&
-            Array.isArray(resultTable.columns)
-          ) {
-            rows = resultTable.data.map(values => {
-              const row = {};
-              resultTable.columns.forEach((column, i) => {
-                row[column] = values[i];
-              });
-              return row;
-            });
-          } else if (resultTable && Array.isArray(resultTable.results)) {
-            rows = resultTable.results;
-          } else {
-            console.error("Unrecognized successful PLSDB response:", jobData);
-            throw new Error(
-              `PLSDB marked the job finished but returned an unrecognized results format. ` +
-              `Full response: ${JSON.stringify(jobData, null, 2).slice(0, 5000)}`
-            );
-          }
-
-          const formattedHits = [];
-
-          rows.forEach(row => {
-            const rawAcc = String(
-              row.NUCCORE_ACC || row.ACCESSION || row.accession ||
-              row.sseqid || row.subject_accession || ""
-            ).trim();
-            if (!rawAcc) return;
-
-            const baseAcc = rawAcc.split(".")[0];
-            const graphId = graphBaseAccessions.get(baseAcc);
-            const nodeAttrs = graphId ? graph.getNodeAttributes(graphId) : null;
-            const queryId = extractRowQueryId(row, searchType, rawAcc, records);
-
-            let rawIdentity = 0;
-            let rawQueryCover = 100;
-            let evalue = 0;
-            let bitscore = 0;
-            let mashDist = "";
-            let rawMashDist = Infinity;
-            let sharedHashes = "";
-
-            if (searchType === "blastn") {
-              rawIdentity = +(row.pident ?? row.identity ?? 0);
-              rawQueryCover = +(row.qcovs ?? row.qcovhsp ?? row.query_cover ?? 100);
-              evalue = +(row.evalue ?? 0);
-              bitscore = +(row.bitscore ?? row.bit_score ?? 0);
-            } else {
-              const idRaw = row.identity !== undefined ? +row.identity : undefined;
-              const id01 = idRaw !== undefined && Number.isFinite(idRaw)
-                ? (idRaw > 1 ? idRaw / 100 : idRaw)
-                : undefined;
-              const rawDist = row.distance !== undefined
-                ? +row.distance
-                : (row.mash_dist !== undefined
-                  ? +row.mash_dist
-                  : (id01 !== undefined ? Math.max(0, 1 - id01) : 0));
-              rawMashDist = Number.isFinite(rawDist) ? rawDist : 0;
-              mashDist = rawMashDist.toFixed(4);
-              rawIdentity = id01 !== undefined
-                ? id01 * 100
-                : Math.max(0, (1 - rawMashDist) * 100);
-              evalue = +(row.pvalue ?? row.p_value ?? 0);
-              sharedHashes = String(row.shared_hashes || row["shared-hashes"] || "");
-              if (sharedHashes.includes("/")) {
-                const [shared, total] = sharedHashes.split("/").map(Number);
-                if (total > 0) rawQueryCover = (shared / total) * 100;
-              }
-              bitscore = Math.round(rawQueryCover * 10) / 10;
-            }
-
-            if (rawIdentity >= minId && rawQueryCover >= minCov) {
-              const yearMatch = String(
-                row.NUCCORE_CreateDate || row.create_date || row.BIOSAMPLE_collection_date || ""
-              ).match(/\b(19|20)\d{2}\b/);
-              formattedHits.push({
-                plasmid: graphId || rawAcc,
-                query_id: queryId,
-                in_graph: !!graphId,
-                raw_identity: rawIdentity,
-                raw_query_cover: rawQueryCover,
-                raw_mash_dist: rawMashDist,
-                identity: rawIdentity.toFixed(1),
-                query_cover: rawQueryCover.toFixed(1),
-                shared_hashes: sharedHashes,
-                mash_dist: mashDist,
-                evalue,
-                bitscore,
-                subject_length: +(
-                  row.NUCCORE_Length || row.LENGTH || row.length ||
-                  (nodeAttrs && nodeAttrs.length_bp) || 0
-                ),
-                host: String(row.TAXONOMY_species || row.BIOSAMPLE_host || "").replace(/_/g, " ").trim(),
-                country: normCountry(row.LOC_country || row.LOCATION_name || "") || String(row.LOC_country || row.LOCATION_name || "").trim(),
-                year: yearMatch ? yearMatch[0] : "",
-                rep_type: String(row.plasmidfinder || row["rep_type(s)"] || row.rep_types || "").trim(),
-                mobility: String(row.predicted_mobility || row.mobility || "").trim(),
-                amr_genes: String(row.amr_genes || "").trim()
-              });
-            }
-          });
-
-          formattedHits.sort((a, b) => {
-            if (searchType !== "blastn") {
-              return (a.raw_mash_dist - b.raw_mash_dist) ||
-                (b.raw_identity - a.raw_identity) ||
-                (b.raw_query_cover - a.raw_query_cover) ||
-                (a.evalue - b.evalue);
-            }
-            return (b.raw_identity - a.raw_identity) ||
-              (b.bitscore - a.bitscore) ||
-              (a.evalue - b.evalue);
-          });
-
-          const res = {
-            method: searchType,
-            all_hits: formattedHits,
-            hits: formattedHits.slice(0, maxHits),
-            max_hits: maxHits,
-            query_length: queryLen,
-            record_count: records.length,
-            multi_query: records.length > 1,
-            min_identity: minId,
-            min_coverage: minCov,
-            before_filter: rows.length
-          };
-
-          lastResult = res;
-          saveSearchToHistory(res, `${records[0].id} (${searchType})`);
-          renderResults(res);
-
-        } catch (e) {
-          console.error("PLSDB search error:", e);
-          $("blastStatus").className = "err";
-          $("blastStatus").textContent =
-            "PLSDB search failed: " + String(e && e.message ? e.message : e);
-        } finally {
-          $("blastRun").disabled = false;
+          return null;
         }
+
+        // Reuse existing job if already saved
+        const existing = jobsStore.find(j => (j.isolates || []).some(i => i.plsdbJobId === plsdbId));
+        if (existing) {
+          const isoIdx = Math.max(0, existing.isolates.findIndex(i => i.plsdbJobId === plsdbId));
+          activeIsolateIndex = isoIdx;
+          navigateTo(`#/jobs/${encodeURIComponent(existing.id)}`);
+          return existing;
+        }
+
+        const isoId = `iso-lookup-${Date.now().toString(36)}`;
+        const job = {
+          id: "plsdb-" + plsdbId.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24) + "-" + Date.now().toString(36).slice(-4),
+          label: customLabel || `PLSDB ${plsdbId}`,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          method: methodOpt || "auto",
+          params: {
+            maxHits: parseMaxHits() || 50,
+            minId: +$("blastMinId").value || 0,
+            minCov: +$("blastMinCov").value || 0,
+            winnerTakesAll: false,
+            mashIndividual: false,
+            noHub: $("blastNoHub").checked,
+            inDbOnly: $("blastInDbOnly").checked
+          },
+          status: "running",
+          isolates: [{
+            id: isoId,
+            name: plsdbId,
+            filename: `PLSDB_${plsdbId}`,
+            queryLength: 0,
+            recordCount: 1,
+            queryFasta: "",
+            plsdbJobId: plsdbId,
+            status: "running",
+            error: "",
+            startedAt: Date.now(),
+            finishedAt: null,
+            top5MashHits: [],
+            result: null
+          }]
+        };
+        jobsStore.unshift(job);
+        if (jobsStore.length > MAX_SAVED_JOBS) jobsStore = jobsStore.slice(0, MAX_SAVED_JOBS);
+        saveJobsToStorage();
+        activeIsolateIndex = 0;
+        navigateTo(`#/jobs/${encodeURIComponent(job.id)}`);
+        pollIsolateUntilDone(job, job.isolates[0], null);
+        return job;
+      }
+
+      function deleteJobById(jobId) {
+        const job = getJobById(jobId);
+        if (job) {
+          (job.isolates || []).forEach(iso => activePollTokens.delete(iso.id));
+        }
+        jobsStore = jobsStore.filter(j => j.id !== jobId);
+        saveJobsToStorage();
+        if (activeGraphJobMeta && activeGraphJobMeta.jobId === jobId) {
+          activeGraphJobMeta = null;
+          updateGraphActiveJobPill();
+        }
+      }
+
+      function clearAllJobs() {
+        activePollTokens.clear();
+        jobsStore = [];
+        saveJobsToStorage();
+        activeGraphJobMeta = null;
+        updateGraphActiveJobPill();
+        if (currentTab === "jobs") {
+          if (currentRouteJobId) navigateTo("#/jobs");
+          else renderJobsList();
+        } else if (currentTab === "submit") {
+          renderSubmitRecentJobs();
+        }
+      }
+
+      function collectJobBatchHits(job) {
+        const merged = [];
+        const seen = new Set();
+        (job.isolates || []).forEach(iso => {
+          if (iso.status !== "finished" || !iso.result) return;
+          const list = iso.result.all_hits || iso.result.hits || [];
+          list.forEach(h => {
+            if (!h.in_graph || !graph.hasNode(h.plasmid)) return;
+            if (seen.has(h.plasmid)) return;
+            seen.add(h.plasmid);
+            merged.push(Object.assign({}, h, { query_id: iso.name }));
+          });
+        });
+        return merged;
+      }
+
+      function renderJobsList() {
+        const wrap = $("jobsTableWrap");
+        if (!wrap) return;
+        $("jobsListView").hidden = false;
+        $("jobDetailView").hidden = true;
+        $("jobsClearAllBtn").disabled = jobsStore.length === 0;
+
+        if (!jobsStore.length) {
+          wrap.innerHTML = `<div style="padding:20px 0;text-align:center">
+            <h3 style="margin-bottom:6px">No saved jobs yet</h3>
+            <p class="hint" style="margin:0 0 12px">Submit one or more FASTA plasmids in the Submit tab, or retrieve an existing PLSDB <span class="mono">job_id</span> above.</p>
+            <a class="btn" href="#/submit">Go to Submit →</a>
+          </div>`;
+          return;
+        }
+
+        wrap.innerHTML = `<div style="overflow-x:auto"><table class="jobs-tbl">
+          <thead><tr>
+            <th>Job ID</th>
+            <th>Label / Filenames</th>
+            <th>Isolates</th>
+            <th>Method</th>
+            <th>Submitted</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody>
+            ${jobsStore.map(job => {
+              const isos = job.isolates || [];
+              const fin = isos.filter(i => i.status === "finished").length;
+              const filesSummary = isos.slice(0, 3).map(i => i.filename || i.name).join(", ") +
+                (isos.length > 3 ? ` (+${isos.length - 3} more)` : "");
+              const batchHitsCount = collectJobBatchHits(job).length;
+              return `<tr>
+                <td class="mono" style="font-size:12px"><a href="#/jobs/${encodeURIComponent(job.id)}" style="color:var(--accent);font-weight:600;text-decoration:none">${esc(job.id)}</a></td>
+                <td>
+                  <div style="font-weight:600">${esc(job.label || "Untitled job")}</div>
+                  <div class="hint mono" style="font-size:11.5px">${esc(filesSummary)}</div>
+                </td>
+                <td class="mono">${fin}/${isos.length}</td>
+                <td><span class="chip">${esc(methodLabel(job.method))}</span></td>
+                <td class="hint" style="white-space:nowrap">${esc(fmtRelTime(job.createdAt))}</td>
+                <td><span class="status-pill st-${esc(job.status)}"><span class="st-dot"></span>${esc(job.status)}</span></td>
+                <td style="white-space:nowrap">
+                  <a class="btn ghost sm" href="#/jobs/${encodeURIComponent(job.id)}" style="text-decoration:none">Open</a>
+                  <button type="button" class="btn ghost sm job-graph-btn" data-jid="${esc(job.id)}"${batchHitsCount ? "" : " disabled"}>View in Graph</button>
+                  <button type="button" class="btn ghost sm job-del-btn" data-jid="${esc(job.id)}" title="Delete job">Delete</button>
+                </td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table></div>`;
+
+        wrap.querySelectorAll(".job-graph-btn").forEach(btn => {
+          btn.onclick = () => {
+            const job = getJobById(btn.dataset.jid);
+            if (!job) return;
+            const batchHits = collectJobBatchHits(job);
+            const firstIso = (job.isolates || []).find(i => i.result);
+            if (firstIso) lastResult = firstIso.result;
+            showHitsInGraph(null, false, batchHits, { jobId: job.id, label: job.label });
+          };
+        });
+        wrap.querySelectorAll(".job-del-btn").forEach(btn => {
+          btn.onclick = () => {
+            deleteJobById(btn.dataset.jid);
+            renderJobsList();
+          };
+        });
+      }
+
+      function renderJobDetail(jobId) {
+        $("jobsListView").hidden = true;
+        $("jobDetailView").hidden = false;
+        const job = getJobById(jobId);
+
+        if (!job) {
+          $("jobDetailHeader").innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+              <div>
+                <a href="#/jobs" class="btn ghost sm" style="text-decoration:none;margin-bottom:8px">← Back to Your Jobs</a>
+                <h2 style="margin:4px 0">Job not found in local history: <span class="mono">${esc(jobId)}</span></h2>
+                <p class="hint" style="margin:0">If <span class="mono">${esc(jobId)}</span> is a PLSDB job_id from another browser or session, you can fetch it directly from PLSDB.</p>
+              </div>
+              <button type="button" class="btn" id="fetchUnknownPlsdbBtn">Fetch PLSDB job ${esc(jobId)}</button>
+            </div>`;
+          $("jobBatchSummary").innerHTML = "";
+          $("jobIsolateSwitcher").innerHTML = "";
+          $("jobIsolateDetail").innerHTML = `<p class="hint" style="margin:0">No cached isolate results for this ID.</p>`;
+          const fb = $("fetchUnknownPlsdbBtn");
+          if (fb) fb.onclick = () => lookupPlsdbJob(jobId, "auto");
+          return;
+        }
+
+        const isos = job.isolates || [];
+        if (activeIsolateIndex < 0 || activeIsolateIndex >= isos.length) activeIsolateIndex = 0;
+
+        $("jobDetailHeader").innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px">
+                <a href="#/jobs" class="btn ghost sm" style="text-decoration:none">← Your Jobs</a>
+                <span class="status-pill st-${esc(job.status)}"><span class="st-dot"></span>${esc(job.status)}</span>
+                <span class="chip">${esc(methodLabel(job.method))}</span>
+                <span class="hint mono" style="font-size:12px">${esc(job.id)}</span>
+              </div>
+              <h2 style="margin:0">${esc(job.label || "PlasmidSurfer Job")}</h2>
+              <p class="hint" style="margin:2px 0 0">Submitted ${esc(fmtRelTime(job.createdAt))} · ${isos.length} isolate${isos.length === 1 ? "" : "s"}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="btn" id="jobViewAllBatchInGraph"${collectJobBatchHits(job).length ? "" : " disabled"}>View in Graph (batch hits)</button>
+              <button type="button" class="btn ghost" id="jobExportBatchTsv"${collectJobBatchHits(job).length ? "" : " disabled"}>Export batch (.tsv)</button>
+              <button type="button" class="btn ghost" id="jobDeleteThisBtn">Delete job</button>
+            </div>
+          </div>`;
+
+        // Batch summary strip across all isolates
+        const finIsos = isos.filter(i => i.status === "finished" && i.result);
+        const batchGraphHits = collectJobBatchHits(job);
+        const batchComms = new Set();
+        const verdictRank = { "High concern": 4, "Concerning": 3, "Monitor": 2, "Low concern": 1 };
+        let worstVerdict = "";
+        let totalRawHits = 0;
+        finIsos.forEach(i => { totalRawHits += (i.result.all_hits || i.result.hits || []).length; });
+        batchGraphHits.forEach(h => {
+          const a = graph.getNodeAttributes(h.plasmid);
+          if (a && a.community && a.community !== "hub plasmid" && !isPlingHub(a)) batchComms.add(a.community);
+          if (a && a.verdict && (verdictRank[a.verdict] || 0) > (verdictRank[worstVerdict] || 0)) {
+            worstVerdict = a.verdict;
+          }
+        });
+
+        $("jobBatchSummary").innerHTML = `
+          <div class="batch-stat"><div class="bs-k">Isolates</div><div class="bs-v mono">${finIsos.length} / ${isos.length} done</div></div>
+          <div class="batch-stat"><div class="bs-k">Total Hits</div><div class="bs-v mono">${totalRawHits.toLocaleString()} (${batchGraphHits.length} in graph)</div></div>
+          <div class="batch-stat"><div class="bs-k">PLING Lineages</div><div class="bs-v mono">${batchComms.size}</div></div>
+          <div class="batch-stat"><div class="bs-k">Peak Hit Verdict</div><div class="bs-v">${worstVerdict ? verdictPillHtml(worstVerdict) : '<span class="hint">—</span>'}</div></div>`;
+
+        $("jobViewAllBatchInGraph").onclick = () => {
+          if (finIsos.length) lastResult = finIsos[0].result;
+          showHitsInGraph(null, false, batchGraphHits, { jobId: job.id, label: job.label });
+        };
+        $("jobExportBatchTsv").onclick = () => {
+          if (!batchGraphHits.length) return;
+          triggerTextDownload(buildHitsTsv(batchGraphHits), `${job.id}_batch_hits.tsv`, "text/tab-separated-values;charset=utf-8");
+        };
+        $("jobDeleteThisBtn").onclick = () => {
+          deleteJobById(job.id);
+          navigateTo("#/jobs");
+        };
+
+        // Isolate Switcher tabs/pills
+        $("jobIsolateSwitcher").innerHTML = isos.map((iso, idx) => {
+          const isAct = idx === activeIsolateIndex;
+          const hitCnt = iso.result ? (iso.result.all_hits || iso.result.hits || []).length : 0;
+          const kbTxt = iso.queryLength ? `${(iso.queryLength / 1000).toFixed(1)} kb` : "—";
+          return `<button type="button" role="tab" aria-selected="${isAct ? "true" : "false"}" class="iso-pill${isAct ? " active" : ""}" data-iso-idx="${idx}">
+            <span class="status-pill st-${esc(iso.status)}" style="padding:1px 6px;font-size:11px"><span class="st-dot"></span>${esc(iso.status)}</span>
+            <span class="mono">${esc(iso.filename || iso.name)}</span>
+            <span class="hint">${kbTxt}${iso.status === "finished" ? ` · ${hitCnt} hits` : ""}</span>
+          </button>`;
+        }).join("");
+
+        $("jobIsolateSwitcher").querySelectorAll("[data-iso-idx]").forEach(btn => {
+          btn.onclick = () => selectJobIsolate(job.id, Number(btn.dataset.isoIdx));
+        });
+
+        // Render selected isolate detail card
+        const iso = isos[activeIsolateIndex];
+        const detailEl = $("jobIsolateDetail");
+        const canRetry = !!(iso.queryFasta || inMemoryFastaByIsolateId.get(iso.id));
+
+        const isoMetaHtml = `<div class="iso-meta-bar">
+          <div>
+            <h3 style="margin:0 0 2px">${esc(iso.filename || iso.name)}</h3>
+            <span class="hint mono" style="font-size:12px">${iso.recordCount || 1} ${(iso.recordCount || 1) === 1 ? "record" : "records"} · ${(iso.queryLength || 0).toLocaleString()} bp</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            ${iso.plsdbJobId ? `<span class="chip mono" title="Upstream PLSDB job_id">PLSDB job_id: ${esc(iso.plsdbJobId)}</span>
+              <button type="button" class="btn ghost sm" id="copyPlsdbJobIdBtn">Copy ID</button>` : '<span class="hint">PLSDB job_id pending…</span>'}
+            ${iso.status === "failed" && canRetry ? `<button type="button" class="btn sm" id="retryIsolateBtn">Retry isolate</button>` : ""}
+          </div>
+        </div>`;
+
+        if (iso.status === "queued" || iso.status === "submitting" || iso.status === "running") {
+          const elapsed = iso.startedAt ? Math.max(0, Math.round((Date.now() - iso.startedAt) / 1000)) : 0;
+          detailEl.innerHTML = isoMetaHtml + `
+            <div style="padding:18px 0">
+              <span class="status-pill st-running"><span class="st-dot"></span>${iso.status === "queued" ? "Queued in batch" : iso.status === "submitting" ? "Submitting FASTA to PLSDB…" : `Polling PLSDB (${elapsed}s)…`}</span>
+              <p class="hint" style="margin:10px 0 0">Results will appear automatically when PLSDB finishes. You can switch isolates or explore the Graph while this runs.</p>
+            </div>`;
+        } else if (iso.status === "failed") {
+          detailEl.innerHTML = isoMetaHtml + `
+            <div class="server-off" style="margin-top:0">
+              <b>Isolate search failed:</b> ${esc(iso.error || "Unknown error")}
+            </div>`;
+        } else if (iso.result) {
+          lastResult = iso.result;
+          // Sync default filter checkboxes from job.params only when switching isolates
+          if (job.params) {
+            if (typeof job.params.noHub === "boolean" && detailEl.dataset.syncedIso !== iso.id) {
+              $("blastNoHub").checked = job.params.noHub;
+            }
+            if (typeof job.params.inDbOnly === "boolean" && detailEl.dataset.syncedIso !== iso.id) {
+              $("blastInDbOnly").checked = job.params.inDbOnly;
+            }
+            if (job.params.maxHits && detailEl.dataset.syncedIso !== iso.id) {
+              $("blastMax").value = String(job.params.maxHits);
+            }
+          }
+          detailEl.dataset.syncedIso = iso.id;
+          detailEl.innerHTML = isoMetaHtml + `<div id="jobResultsBody"></div>`;
+          renderIsolateResultsInto($("jobResultsBody"), iso.result, { jobId: job.id, label: `${job.label} (${iso.name})` });
+        } else {
+          detailEl.innerHTML = isoMetaHtml + `<p class="hint">No results available for this isolate.</p>`;
+        }
+
+        const copyBtn = $("copyPlsdbJobIdBtn");
+        if (copyBtn && iso.plsdbJobId) {
+          copyBtn.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(iso.plsdbJobId).then(() => { copyBtn.textContent = "Copied ✓"; });
+            }
+          };
+        }
+        const retryBtn = $("retryIsolateBtn");
+        if (retryBtn) {
+          retryBtn.onclick = () => submitAndPollIsolate(job, iso);
+        }
+      }
+
+      function selectJobIsolate(jobId, idx) {
+        activeIsolateIndex = idx;
+        activeQueryFilter = "";
+        hitFilterText = "";
+        hitSortKey = "";
+        if (currentTab === "jobs" && currentRouteJobId === jobId) {
+          renderJobDetail(jobId);
+        }
+      }
+
+      function renderJobsTab(jobId) {
+        currentRouteJobId = jobId || null;
+        if (jobId) renderJobDetail(jobId);
+        else renderJobsList();
       }
 
       // ---------- GRAPH & SVG / PNG EXPORTS ----------
@@ -5269,7 +7049,6 @@
         $("mapList").innerHTML = `<p class="hint">Countries, most ${view.what}s first:</p><ul class="nb">${placed.concat(offMap)
           .map(([c, n]) => `<li data-c="${esc(c)}"><span>${esc(c)}</span><span class="d">${n.toLocaleString()}</span></li>`).join("")}</ul>`;
         $("mapList").querySelectorAll("li[data-c]").forEach(li => li.onclick = () => countryDetail(li.dataset.c));
-        closeModal($("blastModal"));
         openModal($("mapModal"));
       }
 
@@ -5556,7 +7335,9 @@
             clearFilters(true);
             $("fltCommunity").value = fmtComm(cid);
             setFilterBarOpen(true);
-            applyFilters(true);
+            const runF = () => applyFilters(true);
+            if (currentTab !== "graph") navigateTo("#/graph", { pendingGraphAction: runF });
+            else runF();
           };
         });
       }
@@ -5745,11 +7526,16 @@
         $("graphZoomOut").disabled = isScatter;
         $("dcjPopoverBtn").disabled = isScatter;
         $("exportGraphSvg").disabled = isScatter;
+        if (currentTab !== "graph") return;
         if (isScatter) {
           setDisplayPopoverOpen(false);
           requestAnimationFrame(drawScatter);
         } else {
-          requestAnimationFrame(() => renderer && renderer.refresh());
+          requestAnimationFrame(() => {
+            if (typeof renderer.resize === "function") renderer.resize(true);
+            renderer && renderer.refresh({ skipIndexation: false });
+            if (!graphEverFitted) fitGraph();
+          });
         }
       }
       $("viewNetworkBtn").onclick = () => setViewMode("network");
@@ -5770,6 +7556,7 @@
         }
         recolour();
         if (!selected && !hits.size && groupSel === null && !activeFilterCount) showInfo(null);
+        if (currentTab === "jobs" && currentRouteJobId) renderJobDetail(currentRouteJobId);
         if (persist) {
           try { localStorage.setItem("psurfer_theme", currentTheme); } catch (_) { }
           syncUrlState();
@@ -5784,14 +7571,14 @@
         btn.classList.toggle("ghost", !cbSafeMode);
         recolour();
         if (!selected && !hits.size && groupSel === null && !activeFilterCount) showInfo(null);
-        if (lastResult && !$("blastModal").hidden) renderResults(lastResult);
+        if (currentTab === "jobs" && currentRouteJobId) renderJobDetail(currentRouteJobId);
         if (persist) syncUrlState();
       }
 
       $("themeToggle").onclick = () => setTheme(currentTheme === "dark" ? "light" : "dark");
       $("cbPaletteBtn").onclick = () => setCbSafeMode(!cbSafeMode);
 
-      // ---------- Accessible Modal Focus Management + Methods + Guided Tour ----------
+      // ---------- Accessible Modal Focus Management + Help/About/Tour ----------
       let lastFocusedEl = null;
 
       function openModal(modalEl) {
@@ -5814,11 +7601,8 @@
         }
       }
 
-      function openMethods() { openModal($("methodsModal")); }
-      $("methodsBtn").onclick = openMethods;
-      $("methodsClose").onclick = () => closeModal($("methodsModal"));
-      $("methodsModal").onclick = e => { if (e.target.id === "methodsModal") closeModal($("methodsModal")); };
-      $("methodsStartTour").onclick = () => { closeModal($("methodsModal")); startTour(); };
+      function openMethods() { navigateTo("#/help"); }
+      function openBlast() { navigateTo("#/submit"); }
 
       // Guided clinical walkthrough (5 steps)
       let tourStepIdx = -1;
@@ -5832,7 +7616,8 @@
           run: () => {
             closeModal($("compareModal")); closeModal($("mapModal"));
             setViewMode("network");
-            clearFilters(true); hits = new Map(); groupSel = null; selected = null;
+            clearFilters(true); hits = new Map(); activeGraphJobMeta = null; updateGraphActiveJobPill();
+            groupSel = null; selected = null;
             colorBy.value = "verdict"; recolour(); applyFilters(false); fitGraph();
           }
         },
@@ -5890,13 +7675,20 @@
         s.run();
       }
 
-      function startTour() { renderTourStep(0); }
+      function startTour() {
+        if (currentTab !== "graph") {
+          navigateTo("#/graph", { pendingGraphAction: () => renderTourStep(0) });
+        } else {
+          renderTourStep(0);
+        }
+      }
       function stopTour() {
         tourStepIdx = -1;
         $("tourCard").hidden = true;
       }
 
       $("tourBtn").onclick = startTour;
+      if ($("helpStartTourBtn")) $("helpStartTourBtn").onclick = startTour;
       $("tourClose").onclick = stopTour;
       $("tourPrev").onclick = () => { if (tourStepIdx > 0) renderTourStep(tourStepIdx - 1); };
       $("tourNext").onclick = () => {
@@ -5904,21 +7696,18 @@
         else renderTourStep(tourStepIdx + 1);
       };
 
-      function openBlast() { openModal($("blastModal")); if (!lastResult) $("blastSeq").focus(); }
-      $("blastBtn").onclick = openBlast;
-      $("blastClose").onclick = () => closeModal($("blastModal"));
-      $("blastModal").onclick = e => { if (e.target.id === "blastModal") closeModal($("blastModal")); };
-
       document.addEventListener("keydown", e => {
-        const openModals = ["methodsModal", "commModal", "compareModal", "timeModal", "mapModal", "blastModal"]
-          .map(id => $(id)).filter(el => !el.hidden);
+        const openModals = ["commModal", "compareModal", "timeModal", "mapModal"]
+          .map(id => $(id)).filter(el => el && !el.hidden);
 
         if (e.key === "Escape") {
           if (!$("tourCard").hidden) { stopTour(); return; }
           if (openModals.length) { closeModal(openModals[0]); return; }
-          if (!$("canvasDisplayPopover").hidden) { setDisplayPopoverOpen(false); return; }
-          if (selected !== null) { select(null); return; }
-          if (groupSel !== null) { selectGroup(groupSel); return; }
+          if (currentTab === "graph") {
+            if (!$("canvasDisplayPopover").hidden) { setDisplayPopoverOpen(false); return; }
+            if (selected !== null) { select(null); return; }
+            if (groupSel !== null) { selectGroup(groupSel); return; }
+          }
           return;
         }
 
@@ -5939,67 +7728,111 @@
         const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || tag === "select" || e.ctrlKey || e.metaKey || e.altKey) return;
 
+        if (e.key === "b") { e.preventDefault(); navigateTo("#/submit"); return; }
+        if (e.key === "d") { e.preventDefault(); setTheme(currentTheme === "dark" ? "light" : "dark"); return; }
+        if (e.key === "?") { e.preventDefault(); navigateTo("#/help"); return; }
+
+        if (currentTab !== "graph") return;
         if (e.key === "/") { e.preventDefault(); $("search").focus(); }
         else if (e.key === "f") { e.preventDefault(); setFilterBarOpen($("filterBar").hidden); }
         else if (e.key === "r") { e.preventDefault(); if (viewMode === "scatter") drawScatter(); else fitGraph(); }
-        else if (e.key === "b") { e.preventDefault(); openBlast(); }
         else if (e.key === "c") { e.preventDefault(); openCommunityExplorer(); }
         else if (e.key === "v") { e.preventDefault(); setViewMode(viewMode === "scatter" ? "network" : "scatter"); }
-        else if (e.key === "d") { e.preventDefault(); setTheme(currentTheme === "dark" ? "light" : "dark"); }
-        else if (e.key === "?") { e.preventDefault(); openMethods(); }
         else if ((e.key === "+" || e.key === "=") && viewMode === "network") { $("graphZoomIn").click(); }
         else if (e.key === "-" && viewMode === "network") { $("graphZoomOut").click(); }
       });
 
       $("blastRun").onclick = runBlast;
 
-      function refreshSearchView() {
+      function refreshSearchView(containerEl) {
         if (!lastResult) return;
-        renderResults(lastResult);
+        const slot = containerEl || $("jobResultsBody") || $("jobIsolateDetail");
+        if (slot) {
+          const j = currentRouteJobId ? getJobById(currentRouteJobId) : null;
+          renderIsolateResultsInto(slot, lastResult, j ? { jobId: j.id, label: j.label } : null);
+        }
         if (hits.size) {
           hits = new Map();
           shownHits(lastResult).forEach((h, i) => {
             if (h.in_graph && graph.hasNode(h.plasmid)) hits.set(h.plasmid, Object.assign({ rank: i + 1 }, h));
           });
           recomputeHitCommunities();
+          updateGraphActiveJobPill();
           select(null);
         }
       }
-      $("blastNoHub").onchange = refreshSearchView;
-      $("blastInDbOnly").onchange = refreshSearchView;
-      $("blastMax").onchange = refreshSearchView;
+      $("blastNoHub").onchange = () => refreshSearchView();
+      $("blastInDbOnly").onchange = () => refreshSearchView();
+      $("blastMax").onchange = () => refreshSearchView();
 
-      $("blastSeq").addEventListener("input", updateBlastQc);
+      $("blastSeq").addEventListener("input", () => {
+        updateBlastQc();
+        updateBatchSubmitUi();
+      });
 
-      function loadFastaFile(file) {
-        if (!file) return;
-        const rd = new FileReader();
-        rd.onload = () => {
-          $("blastSeq").value = rd.result;
+      if ($("queuePasteBtn")) {
+        $("queuePasteBtn").onclick = () => {
+          let raw = $("blastSeq").value.trim();
+          if (!raw) return;
+          if (!raw.startsWith(">")) raw = ">pasted_plasmid\n" + raw;
+          const recs = parseFastaRecords(raw);
+          const name = ((recs[0] && recs[0].id) || "pasted_plasmid").replace(/[^A-Za-z0-9_.-]/g, "_") + ".fasta";
+          addFastaTextToQueue(name, raw);
+          $("blastSeq").value = "";
           updateBlastQc();
+          updateBatchSubmitUi();
         };
-        rd.readAsText(file);
+      }
+      if ($("clearPasteBtn")) {
+        $("clearPasteBtn").onclick = () => {
+          $("blastSeq").value = "";
+          updateBlastQc();
+          updateBatchSubmitUi();
+        };
       }
 
-      $("blastFile").onchange = e => loadFastaFile(e.target.files[0]);
+      $("blastFile").onchange = e => {
+        if (e.target.files && e.target.files.length) {
+          addFilesToQueue(e.target.files);
+          e.target.value = "";
+        }
+      };
 
       (function initBlastDropzone() {
         const dz = $("blastDropzone");
-        const dlg = $("blastModal").querySelector(".dialog");
-        [dz, dlg].forEach(target => {
-          target.addEventListener("dragenter", e => { e.preventDefault(); dz.classList.add("dragover"); });
-          target.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
-          target.addEventListener("dragleave", e => {
-            if (e.target === dz || e.target === dlg) dz.classList.remove("dragover");
-          });
-          target.addEventListener("drop", e => {
-            e.preventDefault();
-            dz.classList.remove("dragover");
-            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-            if (file) loadFastaFile(file);
-          });
+        if (!dz) return;
+        dz.addEventListener("dragenter", e => { e.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragleave", e => {
+          if (e.target === dz) dz.classList.remove("dragover");
+        });
+        dz.addEventListener("drop", e => {
+          e.preventDefault();
+          dz.classList.remove("dragover");
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length) addFilesToQueue(files);
         });
       })();
+
+      if ($("plsdbLookupBtn")) {
+        $("plsdbLookupBtn").onclick = () => {
+          lookupPlsdbJob($("plsdbLookupInput").value, $("plsdbLookupMethod").value, $("plsdbLookupLabel").value.trim());
+        };
+      }
+      if ($("plsdbLookupInput")) {
+        $("plsdbLookupInput").addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            lookupPlsdbJob($("plsdbLookupInput").value, $("plsdbLookupMethod").value, $("plsdbLookupLabel").value.trim());
+          }
+        });
+      }
+      if ($("jobsClearAllBtn")) {
+        $("jobsClearAllBtn").onclick = () => {
+          if (!jobsStore.length) return;
+          clearAllJobs();
+        };
+      }
 
       // ---------- example FASTA presets ----------
       async function loadExamplePreset() {
@@ -6010,7 +7843,7 @@
             if (rg.ok) {
               $("blastSeq").value = await rg.text();
               $("blastMethod").value = "blastn";
-              syncBlastMethodOptions(); updateBlastQc();
+              syncBlastMethodOptions(); updateBlastQc(); updateBatchSubmitUi();
               return;
             }
           }
@@ -6019,13 +7852,30 @@
             if (rm.ok) {
               $("blastSeq").value = await rm.text();
               $("blastMethod").value = "blastn";
-              syncBlastMethodOptions(); updateBlastQc();
+              syncBlastMethodOptions(); updateBlastQc(); updateBatchSubmitUi();
               return;
             }
           }
           const r = await fetch("example_query.fasta");
           if (!r.ok) return;
           const fullText = await r.text();
+          if (preset === "batch_2files") {
+            uploadQueue = [];
+            addFastaTextToQueue("pOXA-48.fasta", fullText);
+            const recs = parseFastaRecords(fullText);
+            if (recs.length && recs[0].seq.length >= 13844) {
+              const trimmed = recs[0].seq.slice(0, 8204) + recs[0].seq.slice(13844);
+              const trimmedFasta = `>pOXA-48_noAMR (${trimmed.length} bp) Accession: NZ_CP124829 [5640 bp AMR locus excised]\n${wrapFastaSeq(trimmed)}\n`;
+              addFastaTextToQueue("pOXA-48_noAMR_trimmed.fasta", trimmedFasta);
+            }
+            $("blastSeq").value = "";
+            if ($("submitJobLabel") && !$("submitJobLabel").value.trim()) {
+              $("submitJobLabel").value = "pOXA-48 + wave backbone batch";
+            }
+            $("blastMethod").value = "mash_dist";
+            syncBlastMethodOptions(); updateBlastQc(); updateBatchSubmitUi();
+            return;
+          }
           if (preset === "noamr") {
             const recs = parseFastaRecords(fullText);
             if (recs.length && recs[0].seq.length >= 13844) {
@@ -6034,7 +7884,7 @@
                 `>pOXA-48_noAMR (${trimmed.length} bp) Accession: NZ_CP124829 [5640 bp AMR locus excised]\n` +
                 wrapFastaSeq(trimmed) + "\n";
               $("blastMethod").value = "mash_dist";
-              syncBlastMethodOptions(); updateBlastQc();
+              syncBlastMethodOptions(); updateBlastQc(); updateBatchSubmitUi();
               return;
             }
           } else if (preset === "gene") {
@@ -6043,7 +7893,7 @@
               const cds = recs[0].seq.slice(10402, 11200);
               $("blastSeq").value = `>blaOXA-48 (798 bp) from pOXA-48\n${wrapFastaSeq(cds)}\n`;
               $("blastMethod").value = "blastn";
-              syncBlastMethodOptions(); updateBlastQc();
+              syncBlastMethodOptions(); updateBlastQc(); updateBatchSubmitUi();
               return;
             }
           } else if (preset === "multifasta") {
@@ -6055,13 +7905,13 @@
                 `>contig_1_blaOXA48 (798 bp)\n${wrapFastaSeq(c1)}\n` +
                 `>contig_2_IncL_backbone (1200 bp)\n${wrapFastaSeq(c2)}\n`;
               $("blastMethod").value = "blastn";
-              syncBlastMethodOptions(); updateBlastQc();
+              syncBlastMethodOptions(); updateBlastQc(); updateBatchSubmitUi();
               return;
             }
           }
           $("blastSeq").value = fullText;
           $("blastMethod").value = "mash_dist";
-          syncBlastMethodOptions(); updateBlastQc();
+          syncBlastMethodOptions(); updateBlastQc(); updateBatchSubmitUi();
         } catch (_) { }
       }
 
@@ -6193,7 +8043,12 @@
               ? p
               : (byAcc.get(pl) || graphBaseAccessions.get(p.split(".")[0]) || null);
             if (node) {
-              select(node, true);
+              if ($("view-graph").hidden) {
+                selected = node; setFocus(); showInfo(node); renderer.refresh();
+                pendingGraphAction = () => select(node, true);
+              } else {
+                select(node, true);
+              }
               suppressUrlSync = false;
               return { framed: true, plasmid: node };
             }
@@ -6202,9 +8057,11 @@
           showInfo(null);
           renderer.refresh();
           if (groupSel !== null && viewMode === "network") {
-            frameNodes(groupMembers(), 0.45, 0.02);
+            if ($("view-graph").hidden) pendingGraphAction = () => frameNodes(groupMembers(), 0.45, 0.02);
+            else frameNodes(groupMembers(), 0.45, 0.02);
           } else if (activeFilterCount > 0 && filteredNodes.size > 0 && viewMode === "network") {
-            frameNodes([...filteredNodes], 0.45, 0.02);
+            if ($("view-graph").hidden) pendingGraphAction = () => frameNodes([...filteredNodes], 0.45, 0.02);
+            else frameNodes([...filteredNodes], 0.45, 0.02);
           }
         } finally {
           suppressUrlSync = false;
@@ -6213,9 +8070,13 @@
       }
 
       function select(n, move) {
+        if (n && move && currentTab !== "graph") {
+          navigateTo("#/graph", { pendingGraphAction: () => select(n, true) });
+          return;
+        }
         selected = n; setFocus(); showInfo(n); renderer.refresh();
         if (viewMode === "scatter") drawScatter();
-        if (n && move && graph.hasNode(n) && viewMode === "network") {
+        if (n && move && graph.hasNode(n) && viewMode === "network" && !$("view-graph").hidden) {
           const p = renderer.getNodeDisplayData(n);
           if (p) {
             let span = 0;
@@ -6342,12 +8203,119 @@
         if (partialNode) select(partialNode, true);
       };
 
-      loadSearchHistory();
+      // ---------- 5-Tab Hash Router (#/submit, #/jobs, #/graph, #/help, #/about) ----------
+      const VALID_TABS = new Set(["submit", "jobs", "graph", "help", "about"]);
+      const TAB_VIEW_IDS = {
+        submit: "view-submit",
+        jobs: "view-jobs",
+        graph: "view-graph",
+        help: "view-help",
+        about: "view-about"
+      };
+      const TAB_NAV_IDS = {
+        submit: "navTabSubmit",
+        jobs: "navTabJobs",
+        graph: "navTabGraph",
+        help: "navTabHelp",
+        about: "navTabAbout"
+      };
 
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        fitGraph();
-        applyUrlState();
-      }));
+      function parseHashRoute(rawHash) {
+        const cleaned = String(rawHash || "").replace(/^#\/?/, "").replace(/\/+$/, "");
+        if (!cleaned) return { tab: "submit", jobId: null, isolateIdx: null };
+        const parts = cleaned.split("/").map(p => {
+          try { return decodeURIComponent(p); } catch (_) { return p; }
+        });
+        const tab = VALID_TABS.has(parts[0]) ? parts[0] : "submit";
+        if (tab === "jobs" && parts[1]) {
+          const isoIdx = parts[2] !== undefined && /^\d+$/.test(parts[2]) ? Number(parts[2]) : null;
+          return { tab: "jobs", jobId: parts[1], isolateIdx: isoIdx };
+        }
+        return { tab, jobId: null, isolateIdx: null };
+      }
+
+      function applyRoute() {
+        const route = parseHashRoute(window.location.hash);
+        const prevTab = currentTab;
+        currentTab = route.tab;
+
+        if (prevTab === "graph" && currentTab !== "graph") {
+          setDisplayPopoverOpen(false);
+          hideHoverCard();
+          if (tourStepIdx >= 0) stopTour();
+        }
+
+        Object.entries(TAB_VIEW_IDS).forEach(([tabKey, viewId]) => {
+          const el = $(viewId);
+          if (el) el.hidden = tabKey !== currentTab;
+        });
+        Object.entries(TAB_NAV_IDS).forEach(([tabKey, navId]) => {
+          const nav = $(navId);
+          if (nav) {
+            const isAct = tabKey === currentTab;
+            nav.classList.toggle("active", isAct);
+            if (isAct) nav.setAttribute("aria-current", "page");
+            else nav.removeAttribute("aria-current");
+          }
+        });
+
+        if (currentTab === "submit") {
+          currentRouteJobId = null;
+          renderSubmitRecentJobs();
+          renderUploadQueue();
+          updateBatchSubmitUi();
+        } else if (currentTab === "jobs") {
+          if (route.isolateIdx !== null) activeIsolateIndex = route.isolateIdx;
+          renderJobsTab(route.jobId);
+        } else if (currentTab === "graph") {
+          currentRouteJobId = null;
+          updateGraphActiveJobPill();
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (currentTab !== "graph") return;
+            if (typeof renderer.resize === "function") renderer.resize(true);
+            renderer.refresh({ skipIndexation: false });
+            if (pendingGraphAction) {
+              if (!graphEverFitted) fitGraph();
+              const fn = pendingGraphAction;
+              pendingGraphAction = null;
+              fn();
+            } else if (viewMode === "scatter") {
+              drawScatter();
+            } else {
+              fitGraph();
+            }
+          }));
+        } else {
+          currentRouteJobId = null;
+        }
+      }
+
+      function navigateTo(targetHash, opts = {}) {
+        const normalized = String(targetHash || "#/submit").startsWith("#")
+          ? String(targetHash)
+          : "#/" + String(targetHash).replace(/^\/+/, "");
+        if (typeof opts.pendingGraphAction === "function") {
+          pendingGraphAction = opts.pendingGraphAction;
+        }
+        if (window.location.hash === normalized) {
+          applyRoute();
+        } else {
+          window.location.hash = normalized;
+        }
+      }
+
+      window.addEventListener("hashchange", applyRoute);
+
+      loadJobsFromStorage();
+      applyUrlState();
+      if (!window.location.hash || window.location.hash === "#" || window.location.hash === "#/") {
+        try {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search + "#/submit");
+        } catch (_) {
+          window.location.hash = "#/submit";
+        }
+      }
+      applyRoute();
 
       window.explorer = {
         graph,
@@ -6386,6 +8354,7 @@
         shortestGraphPath,
         openCommunityExplorer,
         openMethods,
+        openBlast,
         startTour,
         stopTour,
         renderHoverCardHtml,
@@ -6393,7 +8362,61 @@
         getFilteredNodes: () => new Set(filteredNodes),
         getHitCommunities: () => new Set(hitCommunities),
         isHighlightHitComms: () => highlightHitComms,
-        setLastResultForTest: r => { activeQueryFilter = ""; hitFilterText = ""; hitSortKey = ""; lastResult = r; renderResults(r); }
+        navigateTo,
+        getCurrentTab: () => currentTab,
+        getUploadQueue: () => uploadQueue.map(x => Object.assign({}, x)),
+        addFileToQueue: (filename, rawText) => addFastaTextToQueue(filename, rawText),
+        clearUploadQueue: () => { uploadQueue = []; renderUploadQueue(); },
+        getJobs: () => jobsStore.slice(),
+        getJob: id => getJobById(id),
+        deleteJob: id => { deleteJobById(id); if (currentTab === "jobs") renderJobsTab(currentRouteJobId === id ? null : currentRouteJobId); },
+        clearAllJobs,
+        selectJobIsolate,
+        lookupPlsdbJob,
+        setLastResultForTest: r => {
+          activeQueryFilter = "";
+          hitFilterText = "";
+          hitSortKey = "";
+          lastResult = r;
+          const testJobId = "test-job";
+          let testJob = getJobById(testJobId);
+          const isoObj = {
+            id: "test-iso-0",
+            name: "test_query",
+            filename: "test_query.fasta",
+            queryLength: (r && r.query_length) || 0,
+            recordCount: (r && r.record_count) || 1,
+            queryFasta: "",
+            plsdbJobId: "test-plsdb-1",
+            status: "finished",
+            error: "",
+            startedAt: Date.now(),
+            finishedAt: Date.now(),
+            top5MashHits: extractTop5MashHits(r),
+            result: r
+          };
+          if (!testJob) {
+            testJob = {
+              id: testJobId,
+              label: "Test Search Job",
+              createdAt: Date.now(),
+              updatedAt: Date.now(),
+              method: (r && r.method) || "mash_dist",
+              params: { maxHits: (r && r.max_hits) || 50, minId: (r && r.min_identity) || 0, minCov: (r && r.min_coverage) || 0, noHub: false, inDbOnly: false },
+              status: "finished",
+              isolates: [isoObj]
+            };
+            jobsStore.unshift(testJob);
+          } else {
+            testJob.method = (r && r.method) || testJob.method;
+            testJob.isolates = [isoObj];
+            testJob.status = "finished";
+          }
+          saveJobsToStorage();
+          activeIsolateIndex = 0;
+          currentRouteJobId = testJobId;
+          renderJobDetail(testJobId);
+        }
       };
 
       $("summary").innerHTML = summary();
